@@ -432,6 +432,16 @@
                             <span class="font-extrabold text-white">📦 ZIP Maker &amp; Extract</span>
                             <span class="text-[10px] text-slate-400">Create or Unzip Archives</span>
                         </button>
+                        <button type="button" data-tool-cat="converter" onclick="openStudioTool('quotecard')" id="tabQuotecard" class="studio-tool-card btn-pro-secondary p-4 rounded-2xl flex flex-col items-center text-center gap-2 hover:border-pink-400">
+                            <div class="w-10 h-10 rounded-xl bg-pink-500/20 text-pink-400 flex items-center justify-center text-lg"><i class="fa-solid fa-quote-left"></i></div>
+                            <span class="font-extrabold text-white">✨ Quote &amp; Status Card</span>
+                            <span class="text-[10px] text-slate-400">Instagram / WhatsApp HD Card</span>
+                        </button>
+                        <button type="button" data-tool-cat="converter" onclick="openStudioTool('invoicecard')" id="tabInvoicecard" class="studio-tool-card btn-pro-secondary p-4 rounded-2xl flex flex-col items-center text-center gap-2 hover:border-emerald-400">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-lg"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+                            <span class="font-extrabold text-white">🧾 Invoice &amp; Visiting Card</span>
+                            <span class="text-[10px] text-slate-400">Creator Bill PDF &amp; ID Card</span>
+                        </button>
                     </div>
                 </div>
 
@@ -1259,7 +1269,7 @@
                     <div class="bg-[#070914] p-4 rounded-2xl border border-slate-800 space-y-3">
                         <div>
                             <label class="block font-bold text-indigo-300 mb-1">1. Upload Manuscript (.docx, .txt, .md) OR Paste Text Below:</label>
-                            <input type="file" id="kdpIntFileInput" accept=".docx,.txt,.md" class="w-full text-slate-300" />
+                            <input type="file" id="kdpIntFileInput" accept=".docx,.txt,.md,.pdf" class="w-full text-slate-300" />
                         </div>
                         <textarea id="kdpIntTextInput" rows="5" placeholder="Or paste your book text here... (Start lines with 'Chapter 1' or 'அத்தியாயம் 1' or '# ' for automatic chapter page breaks)" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-white"></textarea>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1311,6 +1321,73 @@
                         <div class="text-sm font-extrabold text-emerald-300" id="kdpIntSummaryText">✅ Interior PDF Ready!</div>
                         <p class="text-[11px] text-slate-400">இதே Page Count &amp; Trim Size-ஐ வச்சு இப்போ உங்க Book Cover-ஐயும் உடனே Calculate பண்ணலாம்:</p>
                         <button type="button" onclick="sendPageCountToKdpCover()" class="btn-pro-primary w-full py-2.5 rounded-xl font-extrabold">📐 Open Cover Calculator with This Page Count</button>
+                    </div>
+                </div>
+
+                <!-- ==================== TAB 23: BOOK QUOTE & STATUS CARD DESIGNER ==================== -->
+                <div id="panelQuotecard" class="hidden space-y-4 text-xs">
+                    <h3 class="text-sm sm:text-base font-extrabold text-pink-300">✨ Book Quote &amp; Status Card Designer</h3>
+                    <div class="bg-[#070914] p-4 rounded-2xl border border-slate-800 space-y-3">
+                        <textarea id="qcQuoteInput" rows="3" oninput="renderQuoteCardPreview()" placeholder="Type your Book Quote, Lyrics, or Motivational Line (Tamil / English)..." class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-white">உன்னை நீயே ஆளும் அறிவியல் மற்றும் உளவியல் வழிகாட்டி</textarea>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <input type="text" id="qcAuthorInput" value="Yugamugesh N" oninput="renderQuoteCardPreview()" placeholder="Author / Book Name" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-white" />
+                            <input type="text" id="qcBrandInput" value="audio.fixrservice.in" oninput="renderQuoteCardPreview()" placeholder="Brand / Website Handle" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-white" />
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <select id="qcSizeSelect" onchange="renderQuoteCardPreview()" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-white">
+                                <option value="1080x1080">Instagram Post (1080 × 1080)</option>
+                                <option value="1080x1920">WhatsApp / Reels Status (1080 × 1920)</option>
+                                <option value="1200x675">YouTube / Facebook Banner (1200 × 675)</option>
+                            </select>
+                            <select id="qcThemeSelect" onchange="renderQuoteCardPreview()" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-white">
+                                <option value="indigo">Midnight Indigo</option>
+                                <option value="gold">Royal Dark Gold</option>
+                                <option value="emerald">Emerald Night</option>
+                                <option value="rose">Sunset Crimson</option>
+                                <option value="paper">Classic Cream Paper</option>
+                            </select>
+                        </div>
+                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 flex justify-center">
+                            <canvas id="qcPreviewCanvas" class="max-h-72 w-auto rounded-lg shadow-lg"></canvas>
+                        </div>
+                        <button type="button" onclick="downloadQuoteCardPng()" class="btn-pro-primary w-full py-3 rounded-xl font-extrabold">🖼️ Download Quote Card (.PNG)</button>
+                    </div>
+                </div>
+
+                <!-- ==================== TAB 24: CREATOR INVOICE & VISITING CARD MAKER ==================== -->
+                <div id="panelInvoicecard" class="hidden space-y-4 text-xs">
+                    <h3 class="text-sm sm:text-base font-extrabold text-emerald-300">🧾 Creator Invoice &amp; Digital Visiting Card Maker</h3>
+
+                    <!-- Section 1: Invoice / Bill PDF -->
+                    <div class="bg-[#070914] p-4 rounded-2xl border border-slate-800 space-y-3">
+                        <div class="font-extrabold text-indigo-300">1. Creator Bill / Invoice PDF:</div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <input type="text" id="invFromInput" value="Yugamugesh AI Audio Studio" placeholder="Your Business / Name" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-white" />
+                            <input type="text" id="invToInput" placeholder="Client Name / Company" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-white" />
+                            <input type="text" id="invNumInput" value="INV-001" placeholder="Invoice Number" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-white" />
+                            <input type="text" id="invUpiInput" placeholder="UPI ID / Payment Note (Optional)" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-white" />
+                        </div>
+                        <textarea id="invItemsInput" rows="3" placeholder="Items (one per line: Service Name - Amount)&#10;Audio Mixing &amp; Mastering - 2500&#10;YouTube Thumbnail &amp; SEO - 800" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-white">Audio Mixing &amp; Mastering - 2500
+YouTube AI SEO &amp; Thumbnail - 800</textarea>
+                        <button type="button" onclick="downloadCreatorInvoicePdf()" class="btn-pro-emerald w-full py-2.5 rounded-xl font-extrabold">🧾 Generate &amp; Download Invoice (.PDF)</button>
+                    </div>
+
+                    <!-- Section 2: Digital Visiting Card -->
+                    <div class="bg-[#070914] p-4 rounded-2xl border border-slate-800 space-y-3">
+                        <div class="font-extrabold text-amber-300">2. Digital Visiting Card (PNG &amp; PDF):</div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <input type="text" id="vcNameInput" value="Yugamugesh N" oninput="renderVisitingCardPreview()" placeholder="Full Name" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-white" />
+                            <input type="text" id="vcRoleInput" value="Music Director &amp; Author" oninput="renderVisitingCardPreview()" placeholder="Role / Title" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-white" />
+                            <input type="text" id="vcPhoneInput" placeholder="Phone / WhatsApp" oninput="renderVisitingCardPreview()" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-white" />
+                            <input type="text" id="vcWebInput" value="https://audio.fixrservice.in" oninput="renderVisitingCardPreview()" placeholder="Website / Email" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-white" />
+                        </div>
+                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 flex justify-center">
+                            <canvas id="vcPreviewCanvas" class="max-w-full h-auto rounded-lg shadow-lg"></canvas>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <button type="button" onclick="downloadVisitingCardPng()" class="btn-pro-primary w-full py-2.5 rounded-xl font-extrabold">🪪 Download Card (.PNG)</button>
+                            <button type="button" onclick="downloadVisitingCardPdf()" class="btn-pro-secondary w-full py-2.5 rounded-xl font-extrabold text-amber-300">📄 Download Card (.PDF)</button>
+                        </div>
                     </div>
                 </div>
 
@@ -2719,7 +2796,7 @@
         }
 
         function backToStudioToolGrid() {
-            const tabs = ["upload", "cutter", "tts", "visualizer", "record", "hookfinder", "autoduck", "audiofx", "joiner", "recorderpro", "videotools", "pdfmerge", "pdfedit", "epubconv", "anytopdf", "pdftojpg", "wordpdf", "kdpcover", "kdpinterior", "audioconv", "imageconv", "zipconv"];
+            const tabs = ["upload", "cutter", "tts", "visualizer", "record", "hookfinder", "autoduck", "audiofx", "joiner", "recorderpro", "videotools", "pdfmerge", "pdfedit", "epubconv", "anytopdf", "pdftojpg", "wordpdf", "kdpcover", "kdpinterior", "audioconv", "imageconv", "zipconv", "quotecard", "invoicecard"];
             tabs.forEach(t => {
                 const p = document.getElementById("panel" + capitalize(t));
                 if (p) p.classList.add("hidden");
@@ -2739,7 +2816,7 @@
         }
 
         function switchTab(tab) {
-            const tabs = ["upload", "cutter", "tts", "visualizer", "record", "hookfinder", "autoduck", "audiofx", "joiner", "recorderpro", "videotools", "pdfmerge", "pdfedit", "epubconv", "anytopdf", "pdftojpg", "wordpdf", "kdpcover", "kdpinterior", "audioconv", "imageconv", "zipconv"];
+            const tabs = ["upload", "cutter", "tts", "visualizer", "record", "hookfinder", "autoduck", "audiofx", "joiner", "recorderpro", "videotools", "pdfmerge", "pdfedit", "epubconv", "anytopdf", "pdftojpg", "wordpdf", "kdpcover", "kdpinterior", "audioconv", "imageconv", "zipconv", "quotecard", "invoicecard"];
             const labels = {
                 upload: "Transcribe (Audio / Video)",
                 cutter: "Studio Audio Cutter",
@@ -2760,6 +2837,8 @@
                 wordpdf: "Word ↔ PDF",
                 kdpcover: "KDP Print Cover Calculator",
                 kdpinterior: "KDP Book Interior PDF Maker",
+                quotecard: "Quote & Status Card Designer",
+                invoicecard: "Creator Invoice & Visiting Card",
                 audioconv: "Audio Converter (MP3/WAV/Ringtone)",
                 imageconv: "Image Converter (JPG/PNG/WEBP)",
                 zipconv: "ZIP Maker & Extractor"
@@ -6002,10 +6081,10 @@
         let lastKdpInteriorMeta = { pages: 0, trim: "6x9" };
 
         async function generateKdpInteriorPdfNow() {
-            if (!window.html2pdf) return showToast("⚠️ PDF generator loading, wait 2s...", "info");
+            if (!window.PDFLib) return showToast("⚠️ PDF engine loading, wait 2s...", "info");
             const file = document.getElementById("kdpIntFileInput").files?.[0];
             const pasted = (document.getElementById("kdpIntTextInput").value || "").trim();
-            if (!file && !pasted) return showToast("⚠️ Upload a .docx/.txt file or paste book text!", "error");
+            if (!file && !pasted) return showToast("⚠️ Upload a .docx/.txt/.pdf file or paste book text!", "error");
 
             const btn = document.getElementById("btnGenKdpIntNow");
             btn.disabled = true; btn.textContent = "⏳ Formatting KDP Interior PDF...";
@@ -6019,71 +6098,160 @@
                 const addTitlePage = document.getElementById("kdpIntTitlePageCheck").checked;
                 const addPageNums = document.getElementById("kdpIntPageNumCheck").checked;
 
-                let bodyHtml = "";
-                if (file && file.name.toLowerCase().endsWith(".docx")) {
-                    if (!window.mammoth) throw new Error("Word engine loading");
-                    const res = await window.mammoth.convertToHtml({ arrayBuffer: await file.arrayBuffer() });
-                    bodyHtml = res.value || "<p>(Empty Document)</p>";
+                let rawText = "";
+                if (file) {
+                    const lower = file.name.toLowerCase();
+                    if (lower.endsWith(".docx")) {
+                        if (!window.mammoth) throw new Error("Word engine loading");
+                        const res = await window.mammoth.extractRawText({ arrayBuffer: await file.arrayBuffer() });
+                        rawText = res.value || "";
+                    } else if (lower.endsWith(".pdf")) {
+                        if (!ensurePdfJsWorker()) throw new Error("PDF reader loading");
+                        const pagesData = await extractPdfPagesData(file);
+                        rawText = pagesData.map(p => p.text).filter(Boolean).join("\n\n");
+                    } else {
+                        rawText = await file.text();
+                    }
                 } else {
-                    const raw = file ? await file.text() : pasted;
-                    const lines = raw.split(/\r?\n/);
-                    bodyHtml = lines.map((line, idx) => {
-                        const t = line.trim();
-                        if (!t) return "<p style='height:8px;margin:0;'></p>";
-                        const isChap = /^(chapter|அத்தியாயம்|பகுதி|#)\s*/i.test(t);
-                        if (isChap) {
-                            const cleanH = t.replace(/^#+\s*/, "");
-                            const brk = idx > 0 ? "page-break-before:always;" : "";
-                            return `<h2 style="${brk}font-size:${fontPt + 6}pt;font-weight:800;text-align:center;margin:28pt 0 16pt 0;color:#111827;">${escapeXmlText(cleanH)}</h2>`;
-                        }
-                        return `<p style="margin:0 0 8pt 0;text-align:justify;">${escapeXmlText(t)}</p>`;
-                    }).join("");
+                    rawText = pasted;
                 }
 
-                const titlePageHtml = addTitlePage ? `
-                    <div style="page-break-after:always;text-align:center;padding-top:32%;">
-                        <h1 style="font-size:${fontPt + 12}pt;font-weight:800;margin:0 0 14pt 0;color:#111827;">${escapeXmlText(title)}</h1>
-                        <p style="font-size:${fontPt + 2}pt;color:#475569;margin:0;">By ${escapeXmlText(author)}</p>
-                    </div>
-                ` : "";
+                if (!rawText.trim()) {
+                    showToast("⚠️ No readable text found in file (if scanned PDF, paste text directly).", "error");
+                    return;
+                }
 
-                const containerWidthPx = Math.round((trimW - 1.3) * 96);
-                const container = document.createElement("div");
-                container.style.cssText = `position:fixed;left:-9999px;top:0;width:${containerWidthPx}px;background:#ffffff;color:#111827;font-family:'Noto Sans Tamil','Inter',serif;font-size:${fontPt}pt;line-height:${lineH};`;
-                container.innerHTML = titlePageHtml + bodyHtml;
-                document.body.appendChild(container);
+                // Render crisp 180 DPI pages directly on Canvas -> PDFLib (never blank on mobile/desktop!)
+                const dpi = 180;
+                const pageWpx = Math.round(trimW * dpi);
+                const pageHpx = Math.round(trimH * dpi);
+                const marginX = Math.round(0.7 * dpi);
+                const marginTop = Math.round(0.75 * dpi);
+                const marginBot = Math.round(0.75 * dpi);
+                const maxLineW = pageWpx - marginX * 2;
+                const fontPx = Math.round((fontPt / 72) * dpi);
+                const lineStep = Math.round(fontPx * lineH);
+                const headPx = Math.round(((fontPt + 6) / 72) * dpi);
 
-                try {
-                    const worker = window.html2pdf().set({
-                        margin: [0.7, 0.65, 0.75, 0.65],
-                        filename: `${title.replace(/[^a-zA-Z0-9_-]/g, "_")}-KDP-Interior-${trimVal}.pdf`,
-                        image: { type: "jpeg", quality: 0.96 },
-                        html2canvas: { scale: 2, useCORS: true, backgroundColor: "#ffffff" },
-                        jsPDF: { unit: "in", format: [trimW, trimH], orientation: "portrait" },
-                        pagebreak: { mode: ["css", "legacy"] }
-                    }).from(container).toPdf();
+                const pdfDoc = await PDFLib.PDFDocument.create();
 
-                    const pdf = await worker.get("pdf");
-                    const totalPages = pdf.internal.getNumberOfPages();
-                    if (addPageNums) {
-                        const startIdx = addTitlePage ? 2 : 1;
-                        for (let i = startIdx; i <= totalPages; i++) {
-                            pdf.setPage(i);
-                            pdf.setFontSize(9);
-                            pdf.setTextColor(80, 80, 80);
-                            const label = String(addTitlePage ? (i - 1) : i);
-                            pdf.text(label, trimW / 2, trimH - 0.38, { align: "center" });
+                function makePageCanvas() {
+                    const c = document.createElement("canvas");
+                    c.width = pageWpx; c.height = pageHpx;
+                    const cx = c.getContext("2d");
+                    cx.fillStyle = "#ffffff";
+                    cx.fillRect(0, 0, pageWpx, pageHpx);
+                    cx.fillStyle = "#111827";
+                    cx.textBaseline = "top";
+                    return { c, cx };
+                }
+
+                async function commitCanvasPage(c, pageNumberLabel) {
+                    if (addPageNums && pageNumberLabel) {
+                        const cx = c.getContext("2d");
+                        cx.fillStyle = "#475569";
+                        cx.font = `${Math.round((9 / 72) * dpi)}px 'Inter', sans-serif`;
+                        cx.textAlign = "center";
+                        cx.fillText(String(pageNumberLabel), pageWpx / 2, pageHpx - Math.round(0.45 * dpi));
+                    }
+                    const jpgBlob = await new Promise(r => c.toBlob(r, "image/jpeg", 0.93));
+                    const img = await pdfDoc.embedJpg(await jpgBlob.arrayBuffer());
+                    const page = pdfDoc.addPage([trimW * 72, trimH * 72]);
+                    page.drawImage(img, { x: 0, y: 0, width: trimW * 72, height: trimH * 72 });
+                }
+
+                if (addTitlePage) {
+                    const { c, cx } = makePageCanvas();
+                    cx.textAlign = "center";
+                    cx.fillStyle = "#111827";
+                    cx.font = `bold ${Math.round(((fontPt + 12) / 72) * dpi)}px 'Noto Sans Tamil', 'Inter', sans-serif`;
+                    cx.fillText(title, pageWpx / 2, Math.round(pageHpx * 0.36), maxLineW);
+                    cx.fillStyle = "#475569";
+                    cx.font = `${Math.round(((fontPt + 2) / 72) * dpi)}px 'Noto Sans Tamil', 'Inter', sans-serif`;
+                    cx.fillText("By " + author, pageWpx / 2, Math.round(pageHpx * 0.44), maxLineW);
+                    await commitCanvasPage(c, null);
+                }
+
+                let { c, cx } = makePageCanvas();
+                let y = marginTop;
+                let contentPageNum = 1;
+                const paragraphs = rawText.split(/\r?\n/);
+
+                for (let pIdx = 0; pIdx < paragraphs.length; pIdx++) {
+                    const rawLine = paragraphs[pIdx].trim();
+                    if (!rawLine) {
+                        y += Math.round(lineStep * 0.55);
+                        if (y > pageHpx - marginBot) {
+                            await commitCanvasPage(c, contentPageNum++);
+                            ({ c, cx } = makePageCanvas());
+                            y = marginTop;
+                        }
+                        continue;
+                    }
+
+                    const isChap = /^(chapter|அத்தியாயம்|பகுதி|#)\s*/i.test(rawLine);
+                    if (isChap) {
+                        if (y > marginTop + lineStep) {
+                            await commitCanvasPage(c, contentPageNum++);
+                            ({ c, cx } = makePageCanvas());
+                            y = marginTop;
+                        }
+                        cx.font = `bold ${headPx}px 'Noto Sans Tamil', 'Inter', sans-serif`;
+                        cx.textAlign = "center";
+                        cx.fillStyle = "#111827";
+                        cx.fillText(rawLine.replace(/^#+\s*/, ""), pageWpx / 2, y + Math.round(headPx * 0.3), maxLineW);
+                        y += Math.round(headPx * 2.1);
+                        continue;
+                    }
+
+                    cx.font = `${fontPx}px 'Noto Sans Tamil', 'Inter', sans-serif`;
+                    cx.textAlign = "left";
+                    cx.fillStyle = "#111827";
+
+                    const words = rawLine.split(/\s+/);
+                    let line = "";
+                    for (const w of words) {
+                        const test = line ? (line + " " + w) : w;
+                        if (cx.measureText(test).width > maxLineW && line) {
+                            if (y + lineStep > pageHpx - marginBot) {
+                                await commitCanvasPage(c, contentPageNum++);
+                                ({ c, cx } = makePageCanvas());
+                                cx.font = `${fontPx}px 'Noto Sans Tamil', 'Inter', sans-serif`;
+                                cx.textAlign = "left";
+                                cx.fillStyle = "#111827";
+                                y = marginTop;
+                            }
+                            cx.fillText(line, marginX, y);
+                            y += lineStep;
+                            line = w;
+                        } else {
+                            line = test;
                         }
                     }
-                    pdf.save(`${title.replace(/[^a-zA-Z0-9_-]/g, "_")}-KDP-Interior-${trimVal}.pdf`);
-
-                    lastKdpInteriorMeta = { pages: totalPages, trim: trimVal };
-                    document.getElementById("kdpIntSummaryText").textContent = `✅ Interior PDF Ready! Trim: ${trimW}" × ${trimH}" | Total Pages: ${totalPages}`;
-                    document.getElementById("kdpIntResultBox").classList.remove("hidden");
-                    showToast(`📖 KDP Interior PDF Downloaded (${totalPages} pages)!`, "success");
-                } finally {
-                    container.remove();
+                    if (line) {
+                        if (y + lineStep > pageHpx - marginBot) {
+                            await commitCanvasPage(c, contentPageNum++);
+                            ({ c, cx } = makePageCanvas());
+                            cx.font = `${fontPx}px 'Noto Sans Tamil', 'Inter', sans-serif`;
+                            cx.textAlign = "left";
+                            cx.fillStyle = "#111827";
+                            y = marginTop;
+                        }
+                        cx.fillText(line, marginX, y);
+                        y += Math.round(lineStep * 1.25);
+                    }
                 }
+                await commitCanvasPage(c, contentPageNum);
+
+                const totalPages = pdfDoc.getPageCount();
+                const pdfBytes = await pdfDoc.save();
+                const safeName = (title.replace(/[^a-zA-Z0-9_-]/g, "_") || "KDP_Book") + `-KDP-Interior-${trimVal}.pdf`;
+                triggerBlobDownload(new Blob([pdfBytes], { type: "application/pdf" }), safeName);
+
+                lastKdpInteriorMeta = { pages: totalPages, trim: trimVal };
+                document.getElementById("kdpIntSummaryText").textContent = `✅ Interior PDF Ready! Trim: ${trimW}" × ${trimH}" | Total Pages: ${totalPages}`;
+                document.getElementById("kdpIntResultBox").classList.remove("hidden");
+                showToast(`📖 KDP Interior PDF Downloaded (${totalPages} pages)!`, "success");
             } catch (err) {
                 console.error(err);
                 showToast("⚠️ KDP Interior generation failed: " + (err.message || "Check file"), "error");
@@ -6104,8 +6272,242 @@
             calculateKdpCoverNow(false);
         }
 
+        // --- 17. BOOK QUOTE & STATUS CARD DESIGNER ---
+        function drawQuoteCardToCanvas(canvas) {
+            const [w, h] = (document.getElementById("qcSizeSelect")?.value || "1080x1080").split("x").map(Number);
+            const theme = document.getElementById("qcThemeSelect")?.value || "indigo";
+            const quote = (document.getElementById("qcQuoteInput")?.value || "").trim() || "Your Book Quote Here";
+            const author = (document.getElementById("qcAuthorInput")?.value || "").trim();
+            const brand = (document.getElementById("qcBrandInput")?.value || "").trim();
+
+            canvas.width = w; canvas.height = h;
+            const ctx = canvas.getContext("2d");
+
+            const themes = {
+                indigo: { c1: "#0f172a", c2: "#312e81", text: "#f8fafc", accent: "#a5b4fc" },
+                gold: { c1: "#09090b", c2: "#451a03", text: "#fef3c7", accent: "#f59e0b" },
+                emerald: { c1: "#022c22", c2: "#064e3b", text: "#ecfdf5", accent: "#34d399" },
+                rose: { c1: "#1f0812", c2: "#881337", text: "#fff1f2", accent: "#fb7185" },
+                paper: { c1: "#fefce8", c2: "#fef3c7", text: "#1e293b", accent: "#b45309" }
+            };
+            const t = themes[theme] || themes.indigo;
+            const grad = ctx.createLinearGradient(0, 0, w, h);
+            grad.addColorStop(0, t.c1); grad.addColorStop(1, t.c2);
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, w, h);
+
+            // Subtle frame
+            const pad = Math.round(Math.min(w, h) * 0.06);
+            ctx.strokeStyle = t.accent;
+            ctx.lineWidth = 4;
+            ctx.strokeRect(pad, pad, w - pad * 2, h - pad * 2);
+
+            // Quote mark
+            ctx.fillStyle = t.accent;
+            ctx.textAlign = "center";
+            ctx.font = `bold ${Math.round(Math.min(w, h) * 0.12)}px serif`;
+            ctx.fillText("“", w / 2, h * 0.28);
+
+            // Wrap quote text
+            const fontSize = Math.round(Math.min(w, h) * 0.052);
+            ctx.font = `bold ${fontSize}px 'Noto Sans Tamil', 'Inter', sans-serif`;
+            ctx.fillStyle = t.text;
+            const maxW = w - pad * 3.2;
+            const words = quote.split(/\s+/);
+            const lines = [];
+            let cur = "";
+            for (const wd of words) {
+                const test = cur ? (cur + " " + wd) : wd;
+                if (ctx.measureText(test).width > maxW && cur) { lines.push(cur); cur = wd; }
+                else cur = test;
+            }
+            if (cur) lines.push(cur);
+
+            const lineH = fontSize * 1.45;
+            let startY = (h / 2) - ((lines.length - 1) * lineH) / 2;
+            lines.forEach((ln, i) => ctx.fillText(ln, w / 2, startY + i * lineH));
+
+            if (author) {
+                ctx.fillStyle = t.accent;
+                ctx.font = `bold ${Math.round(fontSize * 0.65)}px 'Noto Sans Tamil', 'Inter', sans-serif`;
+                ctx.fillText("— " + author, w / 2, startY + lines.length * lineH + fontSize * 0.7);
+            }
+            if (brand) {
+                ctx.fillStyle = t.text;
+                ctx.globalAlpha = 0.7;
+                ctx.font = `600 ${Math.round(fontSize * 0.48)}px 'Inter', sans-serif`;
+                ctx.fillText(brand, w / 2, h - pad * 1.45);
+                ctx.globalAlpha = 1;
+            }
+        }
+
+        function renderQuoteCardPreview() {
+            const c = document.getElementById("qcPreviewCanvas");
+            if (c) drawQuoteCardToCanvas(c);
+        }
+
+        function downloadQuoteCardPng() {
+            const c = document.createElement("canvas");
+            drawQuoteCardToCanvas(c);
+            c.toBlob(b => {
+                triggerBlobDownload(b, `yugamugesh-quote-${Date.now()}.png`);
+                showToast("✨ Quote Card (.PNG) Downloaded!", "success");
+            }, "image/png");
+        }
+
+        // --- 18. CREATOR INVOICE & DIGITAL VISITING CARD MAKER ---
+        async function downloadCreatorInvoicePdf() {
+            if (!window.PDFLib) return showToast("⚠️ PDF engine loading, wait 2s...", "info");
+            const fromName = (document.getElementById("invFromInput").value || "Yugamugesh Studio").trim();
+            const toName = (document.getElementById("invToInput").value || "Valued Client").trim();
+            const invNum = (document.getElementById("invNumInput").value || "INV-001").trim();
+            const upi = (document.getElementById("invUpiInput").value || "").trim();
+            const rawItems = (document.getElementById("invItemsInput").value || "").split(/\r?\n/).filter(Boolean);
+
+            const items = rawItems.map(line => {
+                const parts = line.split("-");
+                const amt = parseFloat(parts.pop()) || 0;
+                return { desc: parts.join("-").trim() || "Service", amt };
+            });
+            const total = items.reduce((s, it) => s + it.amt, 0);
+
+            const c = document.createElement("canvas");
+            c.width = 1240; c.height = 1754; // A4 @ 150 DPI
+            const ctx = c.getContext("2d");
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, c.width, c.height);
+
+            // Header bar
+            ctx.fillStyle = "#0f172a";
+            ctx.fillRect(0, 0, c.width, 220);
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "bold 44px 'Inter', sans-serif";
+            ctx.fillText(fromName, 70, 105);
+            ctx.fillStyle = "#a5b4fc";
+            ctx.font = "bold 28px 'Inter', sans-serif";
+            ctx.fillText(`INVOICE: ${invNum}   |   Date: ${new Date().toLocaleDateString()}`, 70, 165);
+
+            ctx.fillStyle = "#334155";
+            ctx.font = "bold 26px 'Inter', sans-serif";
+            ctx.fillText("Bill To:", 70, 290);
+            ctx.fillStyle = "#0f172a";
+            ctx.font = "bold 32px 'Noto Sans Tamil', 'Inter', sans-serif";
+            ctx.fillText(toName, 70, 335);
+
+            // Table header
+            ctx.fillStyle = "#f1f5f9";
+            ctx.fillRect(70, 410, c.width - 140, 64);
+            ctx.fillStyle = "#0f172a";
+            ctx.font = "bold 24px 'Inter', sans-serif";
+            ctx.fillText("Service Description", 95, 450);
+            ctx.textAlign = "right";
+            ctx.fillText("Amount (INR)", c.width - 95, 450);
+            ctx.textAlign = "left";
+
+            let y = 520;
+            items.forEach(it => {
+                ctx.fillStyle = "#1e293b";
+                ctx.font = "24px 'Noto Sans Tamil', 'Inter', sans-serif";
+                ctx.fillText(it.desc, 95, y);
+                ctx.textAlign = "right";
+                ctx.fillText("Rs. " + it.amt.toFixed(2), c.width - 95, y);
+                ctx.textAlign = "left";
+                ctx.strokeStyle = "#e2e8f0";
+                ctx.beginPath(); ctx.moveTo(70, y + 25); ctx.lineTo(c.width - 70, y + 25); ctx.stroke();
+                y += 72;
+            });
+
+            ctx.fillStyle = "#0f172a";
+            ctx.font = "bold 34px 'Inter', sans-serif";
+            ctx.textAlign = "right";
+            ctx.fillText("TOTAL: Rs. " + total.toFixed(2), c.width - 95, y + 50);
+            ctx.textAlign = "left";
+
+            if (upi) {
+                ctx.fillStyle = "#475569";
+                ctx.font = "bold 24px 'Inter', sans-serif";
+                ctx.fillText("Payment / UPI: " + upi, 70, y + 130);
+            }
+
+            const jpgBlob = await new Promise(r => c.toBlob(r, "image/jpeg", 0.94));
+            const pdfDoc = await PDFLib.PDFDocument.create();
+            const img = await pdfDoc.embedJpg(await jpgBlob.arrayBuffer());
+            const page = pdfDoc.addPage([595.28, 841.89]);
+            page.drawImage(img, { x: 0, y: 0, width: 595.28, height: 841.89 });
+            triggerBlobDownload(new Blob([await pdfDoc.save()], { type: "application/pdf" }), `${invNum}-${toName.replace(/\s+/g, "_")}.pdf`);
+            showToast("🧾 Invoice PDF Downloaded!", "success");
+        }
+
+        function drawVisitingCardToCanvas(c) {
+            c.width = 1050; c.height = 600; // Standard 3.5" x 2" @ 300 DPI
+            const ctx = c.getContext("2d");
+            const grad = ctx.createLinearGradient(0, 0, 1050, 600);
+            grad.addColorStop(0, "#070913"); grad.addColorStop(1, "#1e1b4b");
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, 1050, 600);
+
+            ctx.strokeStyle = "#818cf8";
+            ctx.lineWidth = 6;
+            ctx.strokeRect(24, 24, 1002, 552);
+
+            const name = (document.getElementById("vcNameInput")?.value || "Yugamugesh N").trim();
+            const role = (document.getElementById("vcRoleInput")?.value || "Creator").trim();
+            const phone = (document.getElementById("vcPhoneInput")?.value || "").trim();
+            const web = (document.getElementById("vcWebInput")?.value || "").trim();
+
+            // Brand emblem
+            ctx.fillStyle = "#818cf8";
+            ctx.beginPath(); ctx.roundRect(70, 75, 86, 86, 20); ctx.fill();
+            ctx.fillStyle = "#070913";
+            ctx.font = "bold 52px 'Inter', sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillText(name.charAt(0).toUpperCase() || "Y", 113, 136);
+
+            ctx.textAlign = "left";
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "bold 48px 'Noto Sans Tamil', 'Inter', sans-serif";
+            ctx.fillText(name, 180, 120);
+            ctx.fillStyle = "#a5b4fc";
+            ctx.font = "bold 26px 'Inter', sans-serif";
+            ctx.fillText(role, 180, 162);
+
+            ctx.fillStyle = "#e2e8f0";
+            ctx.font = "28px 'Inter', sans-serif";
+            if (phone) ctx.fillText("📞 " + phone, 75, 420);
+            if (web) ctx.fillText("🌐 " + web, 75, 475);
+        }
+
+        function renderVisitingCardPreview() {
+            const c = document.getElementById("vcPreviewCanvas");
+            if (c) drawVisitingCardToCanvas(c);
+        }
+
+        function downloadVisitingCardPng() {
+            const c = document.createElement("canvas");
+            drawVisitingCardToCanvas(c);
+            c.toBlob(b => {
+                triggerBlobDownload(b, `yugamugesh-visiting-card.png`);
+                showToast("🪪 Visiting Card (.PNG) Downloaded!", "success");
+            }, "image/png");
+        }
+
+        async function downloadVisitingCardPdf() {
+            if (!window.PDFLib) return showToast("⚠️ PDF engine loading...", "info");
+            const c = document.createElement("canvas");
+            drawVisitingCardToCanvas(c);
+            const jpgBlob = await new Promise(r => c.toBlob(r, "image/jpeg", 0.95));
+            const pdfDoc = await PDFLib.PDFDocument.create();
+            const img = await pdfDoc.embedJpg(await jpgBlob.arrayBuffer());
+            const page = pdfDoc.addPage([252, 144]); // 3.5" x 2" in points
+            page.drawImage(img, { x: 0, y: 0, width: 252, height: 144 });
+            triggerBlobDownload(new Blob([await pdfDoc.save()], { type: "application/pdf" }), `yugamugesh-visiting-card.pdf`);
+            showToast("📄 Visiting Card (.PDF) Downloaded!", "success");
+        }
+
         window.addEventListener("DOMContentLoaded", () => {
             drawIdleVisualizerCanvas();
+            renderQuoteCardPreview();
+            renderVisitingCardPreview();
         });
     </script>
     <!-- ==================== MUSIC DIRECTOR HUB ENGINE (SCOPED) ==================== -->
