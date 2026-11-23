@@ -304,6 +304,10 @@
 
                 <!-- PROFESSIONAL 4-CATEGORY STUDIO LAUNCHER (Click a Category to reveal its Tools!) -->
                 <div id="studioToolMenuGrid" class="mb-4 space-y-4">
+                    <div class="relative">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                        <input type="text" id="studioQuickSearchInput" oninput="searchStudioToolsNow(this.value)" placeholder="🔍 Search 35+ tools (e.g., KDP, EPUB, Passport, Voice, EMI, OCR, PDF)..." class="w-full pl-9 pr-3 py-2.5 rounded-xl border border-indigo-500/30 bg-[#070914] text-xs text-white focus:outline-none focus:border-indigo-400" />
+                    </div>
                     <div id="studioCategoriesPrompt" class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
                         <button type="button" onclick="filterStudioCategory('audio')" id="catBtnAudio" class="btn-pro-secondary p-4 rounded-2xl flex flex-col items-center gap-2 hover:border-indigo-400">
                             <span class="text-2xl">🎵</span>
@@ -3199,6 +3203,26 @@ YouTube AI SEO &amp; Thumbnail - 800</textarea>
             switchView("studio");
         }
 
+        function searchStudioToolsNow(q) {
+            const query = (q || "").trim().toLowerCase();
+            const prompt = document.getElementById("studioCategoriesPrompt");
+            const backRow = document.getElementById("studioCategoryBackRow");
+            const container = document.getElementById("studioToolCardsContainer");
+            const titleEl = document.getElementById("studioActiveCategoryTitle");
+            if (!query) {
+                backToStudioCategories();
+                return;
+            }
+            if (prompt) prompt.classList.add("hidden");
+            if (backRow) { backRow.classList.remove("hidden"); backRow.classList.add("flex"); }
+            if (titleEl) titleEl.textContent = "🔍 Search Results";
+            if (container) container.classList.remove("hidden");
+            document.querySelectorAll(".studio-tool-card").forEach(card => {
+                const txt = (card.textContent || "").toLowerCase();
+                card.classList.toggle("hidden", !txt.includes(query));
+            });
+        }
+
         function backToStudioCategories() {
             document.getElementById("studioCategoriesPrompt").classList.remove("hidden");
             document.getElementById("studioCategoryBackRow").classList.add("hidden");
@@ -3235,6 +3259,11 @@ YouTube AI SEO &amp; Thumbnail - 800</textarea>
 
         function openStudioTool(tab) {
             switchTab(tab);
+            try {
+                const u = new URL(window.location.href);
+                u.searchParams.set("tool", tab);
+                window.history.replaceState({}, "", u.toString());
+            } catch (_) {}
         }
 
         function switchTab(tab) {
@@ -7643,6 +7672,13 @@ YouTube AI SEO &amp; Thumbnail - 800</textarea>
                 pbc.addEventListener("pointermove", e => { if (pbDrawing) applyBrushAt(e); });
                 window.addEventListener("pointerup", () => { pbDrawing = false; });
             }
+            try {
+                const tParam = new URLSearchParams(window.location.search).get("tool");
+                if (tParam && document.getElementById("panel" + capitalize(tParam))) {
+                    switchView("studio");
+                    openStudioTool(tParam);
+                }
+            } catch (_) {}
         });
     </script>
     <!-- ==================== MUSIC DIRECTOR HUB ENGINE (SCOPED) ==================== -->
