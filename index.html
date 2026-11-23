@@ -582,11 +582,16 @@
                 </div>
 
                 <!-- ACTIVE TOOL BACK BAR (Shown only when a tool is opened) -->
-                <div id="studioActiveToolBackBar" class="hidden mb-4 flex items-center justify-between border-b border-indigo-500/20 pb-3">
+                <div id="studioActiveToolBackBar" class="hidden mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-indigo-500/20 pb-3">
                     <button type="button" onclick="backToStudioToolGrid()" class="btn-pro-secondary px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-2 text-indigo-300">
                         <i class="fa-solid fa-arrow-left"></i> <span>All Studio Tools</span>
                     </button>
-                    <span id="studioActiveToolName" class="text-xs font-extrabold uppercase tracking-wider text-amber-300">Tool</span>
+                    <div class="flex items-center gap-2">
+                        <span id="studioActiveToolName" class="text-xs font-extrabold uppercase tracking-wider text-amber-300">Tool</span>
+                        <button type="button" onclick="shareCurrentStudioTool()" class="btn-pro-secondary px-2.5 py-1.5 rounded-lg text-[11px] font-bold text-emerald-300 flex items-center gap-1" title="Share Direct Tool Link">
+                            <i class="fa-solid fa-share-nodes"></i> <span>Share</span>
+                        </button>
+                    </div>
                 </div>
 
                 <!-- Language & Output Mode Selector Bar (Visible for Transcribe & Record only) -->
@@ -3386,6 +3391,23 @@ YouTube AI SEO &amp; Thumbnail - 800</textarea>
             if (backBar) backBar.classList.add("hidden");
             if (settingsBox) settingsBox.classList.add("hidden");
             if (resultSec) resultSec.classList.add("hidden");
+        }
+
+        async function shareCurrentStudioTool() {
+            const url = window.location.href;
+            const title = (document.getElementById("studioActiveToolName")?.textContent || "Yugamugesh Studio Tool") + " — Yugamugesh AI Studio";
+            try {
+                if (navigator.share) {
+                    await navigator.share({ title, url });
+                    return;
+                }
+            } catch (_) {}
+            try {
+                await navigator.clipboard.writeText(url);
+                showToast("🔗 Tool Share Link Copied!", "success");
+            } catch (_) {
+                showToast("🔗 Copy URL: " + url, "info");
+            }
         }
 
         function openStudioTool(tab) {
