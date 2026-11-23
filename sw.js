@@ -1,4 +1,4 @@
-const CACHE_NAME = 'yuga-audio-studio-v5';
+const CACHE_NAME = 'yuga-audio-studio-v6';
 const ASSETS = [
   '/',
   '/index.html',
