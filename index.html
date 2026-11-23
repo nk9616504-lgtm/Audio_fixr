@@ -403,6 +403,11 @@
                             <span class="font-extrabold text-white">📝 Transcript → Summary</span>
                             <span class="text-[10px] text-slate-400">Bullet Points (.PDF / .TXT)</span>
                         </button>
+                        <button type="button" data-tool-cat="audio" onclick="openStudioTool('soundtoart')" id="tabSoundtoart" class="studio-tool-card btn-pro-secondary p-4 rounded-2xl flex flex-col items-center text-center gap-2 hover:border-pink-400">
+                            <div class="w-10 h-10 rounded-xl bg-pink-500/20 text-pink-400 flex items-center justify-center text-lg"><i class="fa-solid fa-wand-sparkles"></i></div>
+                            <span class="font-extrabold text-white">🌈 Sound-to-Art Poster</span>
+                            <span class="text-[10px] text-slate-400">Audio → Unique HD Art</span>
+                        </button>
 
                         <!-- VIDEO TOOLS -->
                         <button type="button" data-tool-cat="video" onclick="openStudioTool('visualizer')" id="tabVisualizer" class="studio-tool-card btn-pro-secondary p-4 rounded-2xl flex flex-col items-center text-center gap-2 hover:border-emerald-400">
@@ -424,6 +429,11 @@
                             <div class="w-10 h-10 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center text-lg"><i class="fa-solid fa-compress"></i></div>
                             <span class="font-extrabold text-white">🎬 Video Size Compressor</span>
                             <span class="text-[10px] text-slate-400">WhatsApp / Upload Ready</span>
+                        </button>
+                        <button type="button" data-tool-cat="video" onclick="openStudioTool('booktoreel')" id="tabBooktoreel" class="studio-tool-card btn-pro-secondary p-4 rounded-2xl flex flex-col items-center text-center gap-2 hover:border-amber-400">
+                            <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-lg"><i class="fa-solid fa-clapperboard"></i></div>
+                            <span class="font-extrabold text-white">🎬 Book-to-Reel Studio</span>
+                            <span class="text-[10px] text-slate-400">Story + Voice + BGM Video</span>
                         </button>
 
                         <!-- PDF TOOLS -->
@@ -524,6 +534,16 @@
                             <span class="font-extrabold text-white">📸 Blur &amp; Pixelate Photo</span>
                             <span class="text-[10px] text-slate-400">Hide Faces / Watermarks</span>
                         </button>
+                        <button type="button" data-tool-cat="converter" onclick="openStudioTool('photostego')" id="tabPhotostego" class="studio-tool-card btn-pro-secondary p-4 rounded-2xl flex flex-col items-center text-center gap-2 hover:border-emerald-400">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-lg"><i class="fa-solid fa-user-secret"></i></div>
+                            <span class="font-extrabold text-white">🕵️ Secret Inside Photo</span>
+                            <span class="text-[10px] text-slate-400">Hide &amp; Unlock with Password</span>
+                        </button>
+                        <button type="button" data-tool-cat="converter" onclick="openStudioTool('timecapsule')" id="tabTimecapsule" class="studio-tool-card btn-pro-secondary p-4 rounded-2xl flex flex-col items-center text-center gap-2 hover:border-indigo-400">
+                            <div class="w-10 h-10 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center text-lg"><i class="fa-solid fa-hourglass-half"></i></div>
+                            <span class="font-extrabold text-white">⏳ Digital Time Capsule</span>
+                            <span class="text-[10px] text-slate-400">Future Date-Locked Message</span>
+                        </button>
 
                         <!-- 5. DAILY UTILITY & PHOTO STUDIO -->
                         <button type="button" data-tool-cat="utility" onclick="openStudioTool('passportphoto')" id="tabPassportphoto" class="studio-tool-card btn-pro-secondary p-4 rounded-2xl flex flex-col items-center text-center gap-2 hover:border-pink-400">
@@ -552,6 +572,11 @@
                             <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-lg"><i class="fa-solid fa-coins"></i></div>
                             <span class="font-extrabold text-white">💰 KDP Royalty Calculator</span>
                             <span class="text-[10px] text-slate-400">eBook &amp; Paperback Profit</span>
+                        </button>
+                        <button type="button" data-tool-cat="kdp" onclick="openStudioTool('copyrightshield')" id="tabCopyrightshield" class="studio-tool-card btn-pro-secondary p-4 rounded-2xl flex flex-col items-center text-center gap-2 hover:border-cyan-400">
+                            <div class="w-10 h-10 rounded-xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center text-lg"><i class="fa-solid fa-shield-halved"></i></div>
+                            <span class="font-extrabold text-white">🛡️ Copyright Shield</span>
+                            <span class="text-[10px] text-slate-400">SHA-256 Ownership PDF</span>
                         </button>
                     </div>
                 </div>
@@ -1814,6 +1839,112 @@ YouTube AI SEO &amp; Thumbnail - 800</textarea>
                             <input type="number" id="kdpRoyPages" value="150" placeholder="Page Count (Paperback)" oninput="calcKdpRoyaltyNow()" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-white" />
                         </div>
                         <div id="kdpRoyResultBox" class="bg-slate-900 p-3.5 rounded-xl border border-slate-800 text-emerald-300 font-bold"></div>
+                    </div>
+                </div>
+
+                <!-- ==================== TAB 40: 1-CLICK BOOK-TO-REEL STORYTELLER ==================== -->
+                <div id="panelBooktoreel" class="hidden space-y-4 text-xs">
+                    <h3 class="text-sm sm:text-base font-extrabold text-amber-300">🎬 1-Click "Book-to-Reel" Storyteller (Reels / Shorts Video)</h3>
+                    <div class="bg-[#070914] p-4 rounded-2xl border border-slate-800 space-y-3">
+                        <input type="text" id="btrTitleInput" value="En Vasam" placeholder="Book / Story Title" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-white" />
+                        <textarea id="btrLinesInput" rows="4" placeholder="Enter 3–6 short story lines (one per line)..." class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-white">உன்னை நீயே ஆளும் அறிவியல் மற்றும் உளவியல் வழிகாட்டி.
+ஒவ்வொரு நாளும் ஒரு புதிய தொடக்கம்.
+உன் மனதை வென்றால் உலகத்தை வெல்லலாம்.</textarea>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <select id="btrThemeSelect" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-white">
+                                <option value="indigo">Cosmic Indigo Night</option>
+                                <option value="sunset">Golden Cinema Sunset</option>
+                                <option value="emerald">Forest Peace</option>
+                            </select>
+                            <select id="btrBgmSelect" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-white">
+                                <option value="pad">Soft Ambient Synth Pad</option>
+                                <option value="rain">Gentle Rain Ambience</option>
+                                <option value="none">Silent (No BGM)</option>
+                            </select>
+                        </div>
+                        <div class="bg-slate-950 p-2 rounded-xl border border-slate-800 flex justify-center">
+                            <canvas id="btrPreviewCanvas" width="360" height="640" class="max-h-72 w-auto rounded-lg border border-slate-800"></canvas>
+                        </div>
+                        <button type="button" id="btnGenBookToReel" onclick="generateBookToReelNow()" class="btn-pro-primary w-full py-3 rounded-xl font-extrabold">🎬 Render &amp; Download Reel (.WEBM)</button>
+                    </div>
+                </div>
+
+                <!-- ==================== TAB 41: CREATOR COPYRIGHT SHIELD ==================== -->
+                <div id="panelCopyrightshield" class="hidden space-y-4 text-xs">
+                    <h3 class="text-sm sm:text-base font-extrabold text-cyan-300">🛡️ Creator Copyright Shield (SHA-256 Ownership Certificate)</h3>
+                    <div class="bg-[#070914] p-4 rounded-2xl border border-slate-800 space-y-3">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <input type="text" id="csAuthorInput" placeholder="Creator / Author Full Name *" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-white" />
+                            <input type="text" id="csTitleInput" placeholder="Song / Book / Script Title *" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-white" />
+                        </div>
+                        <label class="block font-bold text-indigo-300">Upload Original File (MP3, WAV, PDF, DOCX, TXT) OR Paste Script:</label>
+                        <input type="file" id="csFileInput" class="w-full text-slate-300" />
+                        <textarea id="csTextInput" rows="3" placeholder="Or paste original lyrics / script text here..." class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-white"></textarea>
+                        <button type="button" onclick="generateCopyrightCertPdf()" class="btn-pro-emerald w-full py-3 rounded-xl font-extrabold">🛡️ Generate SHA-256 Ownership Certificate (.PDF)</button>
+                        <div id="csHashPreview" class="hidden bg-slate-900 p-3 rounded-xl border border-slate-800 font-mono text-[11px] text-amber-300 break-all"></div>
+                    </div>
+                </div>
+
+                <!-- ==================== TAB 42: SECRET INSIDE PHOTO (STEGANOGRAPHY VAULT) ==================== -->
+                <div id="panelPhotostego" class="hidden space-y-4 text-xs">
+                    <h3 class="text-sm sm:text-base font-extrabold text-emerald-300">🕵️ "Secret Inside Photo" (Hide &amp; Unlock Secret Message)</h3>
+                    <!-- Mode 1: Create -->
+                    <div class="bg-[#070914] p-4 rounded-2xl border border-slate-800 space-y-3">
+                        <div class="font-extrabold text-indigo-300">1. 🔒 Hide Secret Message Inside Photo (Create):</div>
+                        <input type="file" id="stegoEncodeFile" accept="image/*" class="w-full text-slate-300" />
+                        <textarea id="stegoSecretMsg" rows="3" placeholder="Type your secret message, lyrics, or note (Tamil / English)..." class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-white"></textarea>
+                        <input type="password" id="stegoEncodePass" placeholder="Optional Password (Leave blank for no password)" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-white" />
+                        <button type="button" onclick="hideSecretInPhotoNow()" class="btn-pro-primary w-full py-2.5 rounded-xl font-extrabold">🔒 Create Secret Photo &amp; Download (.PNG)</button>
+                    </div>
+                    <!-- Mode 2: Unlock / Read -->
+                    <div class="bg-[#070914] p-4 rounded-2xl border border-slate-800 space-y-3">
+                        <div class="font-extrabold text-emerald-300">2. 🔓 Unlock &amp; Read Secret From Photo:</div>
+                        <input type="file" id="stegoDecodeFile" accept="image/png,image/*" class="w-full text-slate-300" />
+                        <input type="password" id="stegoDecodePass" placeholder="Enter Password (if locked with password)" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-white" />
+                        <button type="button" onclick="revealSecretFromPhotoNow()" class="btn-pro-emerald w-full py-2.5 rounded-xl font-extrabold">🔓 Unlock &amp; Show Hidden Message</button>
+                        <textarea id="stegoDecodedOut" rows="3" readonly placeholder="Hidden message will appear here..." class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-amber-200"></textarea>
+                    </div>
+                </div>
+
+                <!-- ==================== TAB 43: SOUND-TO-ART POSTER PAINTING ==================== -->
+                <div id="panelSoundtoart" class="hidden space-y-4 text-xs">
+                    <h3 class="text-sm sm:text-base font-extrabold text-pink-300">🌈 "Sound-to-Art" (Audio → Unique HD Poster Painting)</h3>
+                    <div class="bg-[#070914] p-4 rounded-2xl border border-slate-800 space-y-3">
+                        <input type="file" id="staAudioFileInput" accept="audio/*" class="w-full text-slate-300" />
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <input type="text" id="staTitleInput" placeholder="Song / Artwork Title (Optional)" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-white" />
+                            <select id="staStyleSelect" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-white">
+                                <option value="rings">Neon Circular Soundwave</option>
+                                <option value="aurora">Golden Aurora Frequency</option>
+                                <option value="bars">Cosmic Spectrum Sunburst</option>
+                            </select>
+                        </div>
+                        <button type="button" id="btnGenSoundToArt" onclick="generateSoundToArtNow()" class="btn-pro-primary w-full py-2.5 rounded-xl font-extrabold">🎨 Create Unique Art from Audio</button>
+                        <div class="bg-slate-950 p-2 rounded-xl border border-slate-800 flex justify-center">
+                            <canvas id="staPreviewCanvas" width="1080" height="1080" class="max-h-72 w-auto rounded-lg"></canvas>
+                        </div>
+                        <button type="button" onclick="downloadSoundToArtPng()" class="btn-pro-emerald w-full py-2.5 rounded-xl font-extrabold">⬇️ Download HD Poster (.PNG)</button>
+                    </div>
+                </div>
+
+                <!-- ==================== TAB 44: DIGITAL TIME CAPSULE ==================== -->
+                <div id="panelTimecapsule" class="hidden space-y-4 text-xs">
+                    <h3 class="text-sm sm:text-base font-extrabold text-indigo-300">⏳ Digital Time Capsule (Future Date-Locked Message)</h3>
+                    <div class="bg-[#070914] p-4 rounded-2xl border border-slate-800 space-y-3">
+                        <div class="font-extrabold text-amber-300">1. Create Date-Locked Time Capsule:</div>
+                        <textarea id="tcMsgInput" rows="3" placeholder="Write a message for the future..." class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-white"></textarea>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <input type="date" id="tcDateInput" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-white" />
+                            <button type="button" onclick="createTimeCapsuleNow()" class="btn-pro-primary py-2.5 rounded-xl font-extrabold">⏳ Seal Time Capsule</button>
+                        </div>
+                        <textarea id="tcCodeOut" rows="3" readonly placeholder="Sealed Time Capsule code will appear here..." class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-emerald-300 font-mono"></textarea>
+                        <button type="button" onclick="copyTimeCapsuleCode()" class="btn-pro-secondary w-full py-2 rounded-xl font-bold">📋 Copy Sealed Capsule Code</button>
+                    </div>
+                    <div class="bg-[#070914] p-4 rounded-2xl border border-slate-800 space-y-3">
+                        <div class="font-extrabold text-emerald-300">2. Open a Sealed Time Capsule:</div>
+                        <textarea id="tcOpenInput" rows="2" placeholder="Paste YUGA_CAPSULE:... code here" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-white font-mono"></textarea>
+                        <button type="button" onclick="openTimeCapsuleNow()" class="btn-pro-emerald w-full py-2.5 rounded-xl font-extrabold">🔓 Check Date &amp; Open Capsule</button>
+                        <div id="tcOpenResult" class="text-white font-bold bg-slate-900 p-3 rounded-xl border border-slate-800 hidden"></div>
                     </div>
                 </div>
 
@@ -3242,7 +3373,7 @@ YouTube AI SEO &amp; Thumbnail - 800</textarea>
         }
 
         function backToStudioToolGrid() {
-            const tabs = ["upload", "cutter", "tts", "visualizer", "record", "hookfinder", "autoduck", "audiofx", "joiner", "voicechanger", "beatpad", "transcriptsummary", "recorderpro", "videotools", "videocomp", "pdfmerge", "pdfedit", "anytopdf", "pdftojpg", "wordpdf", "ocrtool", "audioconv", "imageconv", "zipconv", "quotecard", "invoicecard", "colorpalette", "photocollage", "stylishfont", "lyricsvault", "photoblur", "passportphoto", "smartcalc", "landcalc", "typingtest", "epubconv", "kdpcover", "kdpinterior", "kdproyalty"];
+            const tabs = ["upload", "cutter", "tts", "visualizer", "record", "hookfinder", "autoduck", "audiofx", "joiner", "voicechanger", "beatpad", "transcriptsummary", "soundtoart", "recorderpro", "videotools", "videocomp", "booktoreel", "pdfmerge", "pdfedit", "anytopdf", "pdftojpg", "wordpdf", "ocrtool", "audioconv", "imageconv", "zipconv", "quotecard", "invoicecard", "colorpalette", "photocollage", "stylishfont", "lyricsvault", "photoblur", "photostego", "timecapsule", "passportphoto", "smartcalc", "landcalc", "typingtest", "epubconv", "kdpcover", "kdpinterior", "kdproyalty", "copyrightshield"];
             tabs.forEach(t => {
                 const p = document.getElementById("panel" + capitalize(t));
                 if (p) p.classList.add("hidden");
@@ -3267,7 +3398,7 @@ YouTube AI SEO &amp; Thumbnail - 800</textarea>
         }
 
         function switchTab(tab) {
-            const tabs = ["upload", "cutter", "tts", "visualizer", "record", "hookfinder", "autoduck", "audiofx", "joiner", "voicechanger", "beatpad", "transcriptsummary", "recorderpro", "videotools", "videocomp", "pdfmerge", "pdfedit", "anytopdf", "pdftojpg", "wordpdf", "ocrtool", "audioconv", "imageconv", "zipconv", "quotecard", "invoicecard", "colorpalette", "photocollage", "stylishfont", "lyricsvault", "photoblur", "passportphoto", "smartcalc", "landcalc", "typingtest", "epubconv", "kdpcover", "kdpinterior", "kdproyalty"];
+            const tabs = ["upload", "cutter", "tts", "visualizer", "record", "hookfinder", "autoduck", "audiofx", "joiner", "voicechanger", "beatpad", "transcriptsummary", "soundtoart", "recorderpro", "videotools", "videocomp", "booktoreel", "pdfmerge", "pdfedit", "anytopdf", "pdftojpg", "wordpdf", "ocrtool", "audioconv", "imageconv", "zipconv", "quotecard", "invoicecard", "colorpalette", "photocollage", "stylishfont", "lyricsvault", "photoblur", "photostego", "timecapsule", "passportphoto", "smartcalc", "landcalc", "typingtest", "epubconv", "kdpcover", "kdpinterior", "kdproyalty", "copyrightshield"];
             const labels = {
                 upload: "Transcribe (Audio / Video)",
                 cutter: "Studio Audio Cutter",
@@ -3305,6 +3436,11 @@ YouTube AI SEO &amp; Thumbnail - 800</textarea>
                 landcalc: "Land Area & Unit Converter",
                 typingtest: "1-Minute Typing Speed Test",
                 kdproyalty: "KDP Royalty & Profit Calculator",
+                booktoreel: "1-Click Book-to-Reel Studio",
+                copyrightshield: "Creator Copyright Shield",
+                photostego: "Secret Inside Photo Vault",
+                soundtoart: "Sound-to-Art Poster Studio",
+                timecapsule: "Digital Time Capsule",
                 audioconv: "Audio Converter (MP3/WAV/Ringtone)",
                 imageconv: "Image Converter (JPG/PNG/WEBP)",
                 zipconv: "ZIP Maker & Extractor"
@@ -7652,6 +7788,374 @@ YouTube AI SEO &amp; Thumbnail - 800</textarea>
                 const printCost = 1.00 + (pages * 0.012);
                 const roy = Math.max(0, (price * 0.60) - printCost);
                 out.textContent = `Est. Print Cost: $${printCost.toFixed(2)} | 60% Paperback Profit: $${roy.toFixed(2)} (~₹${(roy * 84).toFixed(0)})`;
+            }
+        }
+
+        // --- 34. 1-CLICK BOOK-TO-REEL STORYTELLER ---
+        async function generateBookToReelNow() {
+            const title = (document.getElementById("btrTitleInput").value || "Story").trim();
+            const lines = (document.getElementById("btrLinesInput").value || "").split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+            if (!lines.length) return showToast("⚠️ Enter at least 1 story line!", "error");
+            const btn = document.getElementById("btnGenBookToReel");
+            btn.disabled = true; btn.textContent = "⏳ Rendering Reel Video...";
+
+            const c = document.getElementById("btrPreviewCanvas");
+            c.width = 540; c.height = 960;
+            const ctx = c.getContext("2d");
+            const theme = document.getElementById("btrThemeSelect").value;
+            const bgm = document.getElementById("btrBgmSelect").value;
+
+            const palettes = {
+                indigo: ["#090d1f", "#312e81", "#a5b4fc"],
+                sunset: ["#1c0f0a", "#7c2d12", "#fdba74"],
+                emerald: ["#022c22", "#064e3b", "#6ee7b7"]
+            };
+            const pal = palettes[theme] || palettes.indigo;
+
+            let actx = null, bgmGain = null;
+            const stream = c.captureStream(30);
+            if (bgm !== "none") {
+                actx = new (window.AudioContext || window.webkitAudioContext)();
+                const dest = actx.createMediaStreamDestination();
+                bgmGain = actx.createGain(); bgmGain.gain.value = 0.22;
+                if (bgm === "rain") {
+                    const buf = actx.createBuffer(1, actx.sampleRate * 2, actx.sampleRate);
+                    const d = buf.getChannelData(0);
+                    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+                    const src = actx.createBufferSource(); src.buffer = buf; src.loop = true;
+                    const lp = actx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 1100;
+                    src.connect(lp); lp.connect(bgmGain); src.start();
+                } else {
+                    [130.81, 196.00, 261.63].forEach(f => {
+                        const o = actx.createOscillator(); o.type = "sine"; o.frequency.value = f;
+                        o.connect(bgmGain); o.start();
+                    });
+                }
+                bgmGain.connect(dest);
+                dest.stream.getAudioTracks().forEach(t => stream.addTrack(t));
+            }
+
+            const rec = new MediaRecorder(stream);
+            const chunks = [];
+            rec.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
+            rec.onstop = () => {
+                triggerBlobDownload(new Blob(chunks, { type: "video/webm" }), `yugamugesh-reel-${Date.now()}.webm`);
+                if (actx) actx.close().catch(() => {});
+                btn.disabled = false; btn.textContent = "🎬 Render & Download Reel (.WEBM)";
+                showToast("🎬 Book-to-Reel Video Downloaded!", "success");
+            };
+
+            // Speak via SpeechSynthesis if supported
+            try {
+                if (window.speechSynthesis) {
+                    window.speechSynthesis.cancel();
+                    const u = new SpeechSynthesisUtterance(lines.join(" "));
+                    u.rate = 0.92;
+                    window.speechSynthesis.speak(u);
+                }
+            } catch (_) {}
+
+            rec.start();
+            const secPerLine = 3.2;
+            const totalMs = lines.length * secPerLine * 1000;
+            const start = performance.now();
+
+            (function animate() {
+                const elapsed = performance.now() - start;
+                if (elapsed >= totalMs) {
+                    if (rec.state !== "inactive") rec.stop();
+                    return;
+                }
+                const idx = Math.min(lines.length - 1, Math.floor(elapsed / (secPerLine * 1000)));
+                const g = ctx.createLinearGradient(0, 0, 540, 960);
+                g.addColorStop(0, pal[0]); g.addColorStop(1, pal[1]);
+                ctx.fillStyle = g; ctx.fillRect(0, 0, 540, 960);
+
+                // Animated pulse circle
+                const r = 130 + Math.sin(elapsed / 350) * 18;
+                ctx.strokeStyle = pal[2]; ctx.globalAlpha = 0.25; ctx.lineWidth = 4;
+                ctx.beginPath(); ctx.arc(270, 320, r, 0, Math.PI * 2); ctx.stroke();
+                ctx.globalAlpha = 1;
+
+                ctx.textAlign = "center";
+                ctx.fillStyle = pal[2];
+                ctx.font = "bold 24px 'Noto Sans Tamil', 'Inter', sans-serif";
+                ctx.fillText("📖 " + title, 270, 110);
+
+                // Word wrap active line
+                ctx.fillStyle = "#ffffff";
+                ctx.font = "bold 28px 'Noto Sans Tamil', 'Inter', sans-serif";
+                const words = lines[idx].split(/\s+/);
+                const wrapped = []; let cur = "";
+                words.forEach(w => {
+                    const t = cur ? cur + " " + w : w;
+                    if (ctx.measureText(t).width > 440 && cur) { wrapped.push(cur); cur = w; } else cur = t;
+                });
+                if (cur) wrapped.push(cur);
+                wrapped.forEach((ln, wi) => ctx.fillText(ln, 270, 520 + wi * 42));
+
+                requestAnimationFrame(animate);
+            })();
+        }
+
+        // --- 35. CREATOR COPYRIGHT SHIELD (SHA-256 OWNERSHIP PDF) ---
+        async function generateCopyrightCertPdf() {
+            if (!window.PDFLib) return showToast("⚠️ PDF engine loading...", "info");
+            const author = (document.getElementById("csAuthorInput").value || "").trim();
+            const title = (document.getElementById("csTitleInput").value || "").trim();
+            const f = document.getElementById("csFileInput").files?.[0];
+            const txt = (document.getElementById("csTextInput").value || "").trim();
+            if (!author || !title || (!f && !txt)) return showToast("⚠️ Enter Author, Title & File/Text!", "error");
+
+            const buf = f ? await f.arrayBuffer() : new TextEncoder().encode(txt).buffer;
+            const hashBuf = await crypto.subtle.digest("SHA-256", buf);
+            const hashHex = Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, "0")).join("");
+            const nowUtc = new Date().toISOString();
+
+            const prev = document.getElementById("csHashPreview");
+            prev.textContent = "SHA-256: " + hashHex;
+            prev.classList.remove("hidden");
+
+            const c = document.createElement("canvas");
+            c.width = 1240; c.height = 1754;
+            const ctx = c.getContext("2d");
+            ctx.fillStyle = "#fefce8"; ctx.fillRect(0, 0, 1240, 1754);
+            ctx.strokeStyle = "#b45309"; ctx.lineWidth = 14; ctx.strokeRect(45, 45, 1150, 1664);
+            ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 3; ctx.strokeRect(65, 65, 1110, 1624);
+
+            ctx.textAlign = "center";
+            ctx.fillStyle = "#0f172a"; ctx.font = "bold 48px 'Inter', serif";
+            ctx.fillText("CERTIFICATE OF DIGITAL CREATION", 620, 220);
+            ctx.fillStyle = "#b45309"; ctx.font = "bold 24px 'Inter', sans-serif";
+            ctx.fillText("YUGAMUGESH CREATOR COPYRIGHT SHIELD", 620, 275);
+
+            ctx.fillStyle = "#334155"; ctx.font = "26px 'Inter', sans-serif";
+            ctx.fillText("This certifies that the digital work titled:", 620, 440);
+            ctx.fillStyle = "#0f172a"; ctx.font = "bold 40px 'Noto Sans Tamil', 'Inter', sans-serif";
+            ctx.fillText(title, 620, 515);
+
+            ctx.fillStyle = "#334155"; ctx.font = "26px 'Inter', sans-serif";
+            ctx.fillText("Created / Registered by:", 620, 640);
+            ctx.fillStyle = "#1e1b4b"; ctx.font = "bold 36px 'Noto Sans Tamil', 'Inter', sans-serif";
+            ctx.fillText(author, 620, 705);
+
+            ctx.fillStyle = "#334155"; ctx.font = "bold 22px 'Inter', sans-serif";
+            ctx.fillText("Timestamp (UTC): " + nowUtc, 620, 840);
+            if (f) ctx.fillText(`File: ${f.name} (${f.size} bytes)`, 620, 890);
+
+            ctx.fillStyle = "#0f172a"; ctx.font = "bold 22px 'Inter', sans-serif";
+            ctx.fillText("SHA-256 Cryptographic Fingerprint:", 620, 1020);
+            ctx.fillStyle = "#b45309"; ctx.font = "bold 20px monospace";
+            ctx.fillText(hashHex.slice(0, 32), 620, 1070);
+            ctx.fillText(hashHex.slice(32), 620, 1105);
+
+            const jpgBlob = await new Promise(r => c.toBlob(r, "image/jpeg", 0.94));
+            const pdfDoc = await PDFLib.PDFDocument.create();
+            const img = await pdfDoc.embedJpg(await jpgBlob.arrayBuffer());
+            const page = pdfDoc.addPage([595.28, 841.89]);
+            page.drawImage(img, { x: 0, y: 0, width: 595.28, height: 841.89 });
+            triggerBlobDownload(new Blob([await pdfDoc.save()], { type: "application/pdf" }), `Copyright-Shield-${title.replace(/\s+/g, "_")}.pdf`);
+            showToast("🛡️ Copyright Ownership PDF Downloaded!", "success");
+        }
+
+        // --- 36. SECRET INSIDE PHOTO (LSB STEGANOGRAPHY + OPTIONAL AES PASSWORD) ---
+        async function hideSecretInPhotoNow() {
+            const f = document.getElementById("stegoEncodeFile").files?.[0];
+            const msg = document.getElementById("stegoSecretMsg").value;
+            const pass = document.getElementById("stegoEncodePass").value;
+            if (!f || !msg) return showToast("⚠️ Upload a photo and enter a secret message!", "error");
+
+            let payloadStr = msg;
+            if (pass) {
+                const salt = crypto.getRandomValues(new Uint8Array(12));
+                const iv = crypto.getRandomValues(new Uint8Array(12));
+                const key = await deriveVaultKey(pass, salt);
+                const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, new TextEncoder().encode(msg));
+                const comb = new Uint8Array(24 + ct.byteLength);
+                comb.set(salt, 0); comb.set(iv, 12); comb.set(new Uint8Array(ct), 24);
+                payloadStr = "ENC:" + btoa(String.fromCharCode(...comb));
+            }
+            const markerBytes = new TextEncoder().encode("YGSTEG" + payloadStr + "::END::");
+            const img = new Image();
+            img.onload = () => {
+                const c = document.createElement("canvas");
+                c.width = img.width; c.height = img.height;
+                const ctx = c.getContext("2d");
+                ctx.drawImage(img, 0, 0);
+                const imgData = ctx.getImageData(0, 0, c.width, c.height);
+                const data = imgData.data;
+                if (markerBytes.length * 8 > (data.length / 4) * 3) {
+                    return showToast("⚠️ Photo too small for this message length!", "error");
+                }
+                let bitIdx = 0;
+                for (let i = 0; i < markerBytes.length; i++) {
+                    const byte = markerBytes[i];
+                    for (let b = 7; b >= 0; b--) {
+                        const bit = (byte >> b) & 1;
+                        const pxSlot = Math.floor(bitIdx / 3) * 4 + (bitIdx % 3);
+                        data[pxSlot] = (data[pxSlot] & 0xFE) | bit;
+                        bitIdx++;
+                    }
+                }
+                ctx.putImageData(imgData, 0, 0);
+                c.toBlob(blob => {
+                    triggerBlobDownload(blob, `yugamugesh-secret-photo-${Date.now()}.png`);
+                    showToast("🕵️ Secret Photo Created (.PNG)!", "success");
+                }, "image/png");
+            };
+            img.src = URL.createObjectURL(f);
+        }
+
+        async function revealSecretFromPhotoNow() {
+            const f = document.getElementById("stegoDecodeFile").files?.[0];
+            const pass = document.getElementById("stegoDecodePass").value;
+            const out = document.getElementById("stegoDecodedOut");
+            if (!f) return showToast("⚠️ Upload a secret .PNG photo!", "error");
+            const img = new Image();
+            img.onload = async () => {
+                const c = document.createElement("canvas");
+                c.width = img.width; c.height = img.height;
+                const ctx = c.getContext("2d");
+                ctx.drawImage(img, 0, 0);
+                const data = ctx.getImageData(0, 0, c.width, c.height).data;
+                const maxBytes = Math.min(32000, Math.floor(((data.length / 4) * 3) / 8));
+                const bytes = new Uint8Array(maxBytes);
+                let bitIdx = 0;
+                for (let i = 0; i < maxBytes; i++) {
+                    let byte = 0;
+                    for (let b = 0; b < 8; b++) {
+                        const pxSlot = Math.floor(bitIdx / 3) * 4 + (bitIdx % 3);
+                        byte = (byte << 1) | (data[pxSlot] & 1);
+                        bitIdx++;
+                    }
+                    bytes[i] = byte;
+                }
+                const decoded = new TextDecoder().decode(bytes);
+                if (!decoded.startsWith("YGSTEG") || !decoded.includes("::END::")) {
+                    out.value = "";
+                    return showToast("❌ No hidden Yugamugesh secret found in this photo!", "error");
+                }
+                let secret = decoded.slice(6, decoded.indexOf("::END::"));
+                if (secret.startsWith("ENC:")) {
+                    if (!pass) return showToast("🔐 This photo is password-locked! Enter password.", "info");
+                    try {
+                        const bin = Uint8Array.from(atob(secret.slice(4)), ch => ch.charCodeAt(0));
+                        const key = await deriveVaultKey(pass, bin.slice(0, 12));
+                        const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: bin.slice(12, 24) }, key, bin.slice(24));
+                        secret = new TextDecoder().decode(pt);
+                    } catch (_) {
+                        return showToast("❌ Wrong password!", "error");
+                    }
+                }
+                out.value = secret;
+                showToast("🔓 Secret Message Unlocked!", "success");
+            };
+            img.src = URL.createObjectURL(f);
+        }
+
+        // --- 37. SOUND-TO-ART POSTER PAINTING ---
+        let staGeneratedReady = false;
+        async function generateSoundToArtNow() {
+            const f = document.getElementById("staAudioFileInput").files?.[0];
+            if (!f) return showToast("⚠️ Upload an audio file (MP3/WAV)!", "error");
+            const btn = document.getElementById("btnGenSoundToArt");
+            btn.disabled = true; btn.textContent = "⏳ Painting Soundwaves...";
+            try {
+                const actx = new (window.AudioContext || window.webkitAudioContext)();
+                const decoded = await actx.decodeAudioData(await f.arrayBuffer());
+                const ch = decoded.getChannelData(0);
+                const style = document.getElementById("staStyleSelect").value;
+                const title = (document.getElementById("staTitleInput").value || f.name.replace(/\.[^.]+$/, "")).trim();
+
+                const c = document.getElementById("staPreviewCanvas");
+                c.width = 1080; c.height = 1080;
+                const ctx = c.getContext("2d");
+
+                const grad = ctx.createRadialGradient(540, 540, 40, 540, 540, 760);
+                grad.addColorStop(0, style === "aurora" ? "#1e1b4b" : "#0f172a");
+                grad.addColorStop(1, "#020617");
+                ctx.fillStyle = grad; ctx.fillRect(0, 0, 1080, 1080);
+
+                const samples = 180;
+                const step = Math.max(1, Math.floor(ch.length / samples));
+                for (let i = 0; i < samples; i++) {
+                    let amp = 0;
+                    for (let j = 0; j < 200; j++) amp += Math.abs(ch[Math.min(ch.length - 1, i * step + j)] || 0);
+                    amp = Math.min(1, (amp / 200) * 3.5);
+                    const angle = (i / samples) * Math.PI * 2;
+                    const hue = (i * 2 + Math.round(amp * 140)) % 360;
+                    ctx.strokeStyle = style === "aurora" ? `hsl(${40 + amp * 40}, 90%, 60%)` : `hsl(${hue}, 88%, 62%)`;
+                    ctx.lineWidth = style === "bars" ? 6 : 4;
+
+                    if (style === "rings") {
+                        ctx.beginPath();
+                        ctx.arc(540, 520, 80 + amp * 320, angle, angle + 0.12);
+                        ctx.stroke();
+                    } else {
+                        const r1 = 140, r2 = 160 + amp * 280;
+                        ctx.beginPath();
+                        ctx.moveTo(540 + Math.cos(angle) * r1, 520 + Math.sin(angle) * r1);
+                        ctx.lineTo(540 + Math.cos(angle) * r2, 520 + Math.sin(angle) * r2);
+                        ctx.stroke();
+                    }
+                }
+                ctx.textAlign = "center";
+                ctx.fillStyle = "#ffffff"; ctx.font = "bold 38px 'Noto Sans Tamil', 'Inter', sans-serif";
+                ctx.fillText(title, 540, 960);
+                ctx.fillStyle = "#94a3b8"; ctx.font = "20px 'Inter', sans-serif";
+                ctx.fillText("Sound-to-Art • Yugamugesh Studio", 540, 1005);
+                staGeneratedReady = true;
+                actx.close().catch(() => {});
+                showToast("🌈 Unique Sound-to-Art Poster Created!", "success");
+            } catch (err) {
+                console.error(err);
+                showToast("⚠️ Could not decode audio file.", "error");
+            } finally {
+                btn.disabled = false; btn.textContent = "🎨 Create Unique Art from Audio";
+            }
+        }
+        function downloadSoundToArtPng() {
+            if (!staGeneratedReady) return showToast("⚠️ Create Sound-to-Art first!", "error");
+            const c = document.getElementById("staPreviewCanvas");
+            c.toBlob(b => {
+                triggerBlobDownload(b, `yugamugesh-sound-art-${Date.now()}.png`);
+                showToast("⬇️ Poster Downloaded (.PNG)!", "success");
+            }, "image/png");
+        }
+
+        // --- 38. DIGITAL TIME CAPSULE ---
+        function createTimeCapsuleNow() {
+            const msg = (document.getElementById("tcMsgInput").value || "").trim();
+            const dt = document.getElementById("tcDateInput").value;
+            if (!msg || !dt) return showToast("⚠️ Enter message and unlock date!", "error");
+            const payload = JSON.stringify({ d: dt, m: msg });
+            const b64 = btoa(unescape(encodeURIComponent(payload)));
+            document.getElementById("tcCodeOut").value = "YUGA_CAPSULE:" + b64;
+            showToast(`⏳ Capsule Sealed until ${dt}!`, "success");
+        }
+        function copyTimeCapsuleCode() {
+            const v = document.getElementById("tcCodeOut").value;
+            if (!v) return;
+            navigator.clipboard?.writeText(v);
+            showToast("📋 Capsule Code Copied!", "success");
+        }
+        function openTimeCapsuleNow() {
+            const raw = (document.getElementById("tcOpenInput").value || "").trim();
+            const box = document.getElementById("tcOpenResult");
+            if (!raw.startsWith("YUGA_CAPSULE:")) return showToast("⚠️ Invalid Time Capsule code!", "error");
+            try {
+                const obj = JSON.parse(decodeURIComponent(escape(atob(raw.replace("YUGA_CAPSULE:", "")))));
+                const today = new Date().toISOString().slice(0, 10);
+                box.classList.remove("hidden");
+                if (today < obj.d) {
+                    box.className = "text-amber-300 font-bold bg-slate-900 p-3 rounded-xl border border-amber-500/40";
+                    box.textContent = `🔒 Locked! This Time Capsule will unlock on ${obj.d}.`;
+                } else {
+                    box.className = "text-emerald-300 font-bold bg-slate-900 p-3 rounded-xl border border-emerald-500/40";
+                    box.textContent = `🔓 Unlocked (${obj.d}): ${obj.m}`;
+                }
+            } catch (_) {
+                showToast("❌ Corrupted capsule code!", "error");
             }
         }
 
