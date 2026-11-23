@@ -5754,9 +5754,29 @@ YouTube AI SEO &amp; Thumbnail - 800</textarea>
 
         async function startProVideoCapture(mode) {
             try {
-                const stream = mode === "screen"
-                    ? await navigator.mediaDevices.getDisplayMedia({ video: true, audio: true })
-                    : await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+                if (!navigator.mediaDevices) {
+                    return showToast("⚠️ Camera/Screen requires HTTPS secure connection.", "error");
+                }
+                let stream = null;
+                if (mode === "screen") {
+                    if (typeof navigator.mediaDevices.getDisplayMedia !== "function") {
+                        return showToast("📱 Screen Record works on Laptop/Desktop Chrome. Use Camera Record on Mobile!", "info");
+                    }
+                    try {
+                        stream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: true });
+                    } catch (_) {
+                        stream = await navigator.mediaDevices.getDisplayMedia({ video: true });
+                    }
+                } else {
+                    if (typeof navigator.mediaDevices.getUserMedia !== "function") {
+                        return showToast("⚠️ Camera not supported in this browser.", "error");
+                    }
+                    try {
+                        stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: true });
+                    } catch (_) {
+                        stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+                    }
+                }
                 proRecChunks = [];
                 proMediaRecorder = new MediaRecorder(stream);
                 proMediaRecorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) proRecChunks.push(e.data); };
@@ -5771,7 +5791,10 @@ YouTube AI SEO &amp; Thumbnail - 800</textarea>
                 proMediaRecorder.start();
                 document.getElementById("btnStopProRec").classList.remove("hidden");
                 showToast("🔴 Recording started...", "info");
-            } catch (_) { showToast("⚠️ Permission denied or unsupported on this device.", "error"); }
+            } catch (err) {
+                console.error(err);
+                showToast("⚠️ " + (err && err.name ? err.name + ": " : "") + (err && err.message ? err.message : "Allow Camera/Mic in Chrome Android Settings"), "error");
+            }
         }
         function stopProVideoCapture() {
             if (proMediaRecorder && proMediaRecorder.state !== "inactive") proMediaRecorder.stop();
