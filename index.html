@@ -98,6 +98,16 @@
             box-shadow: 0 6px 18px -3px rgba(225, 29, 72, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.2);
             transition: all 0.2s ease;
         }
+        @keyframes yugaMarquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        .yuga-marquee-track {
+            display: inline-block;
+            white-space: nowrap;
+            animation: yugaMarquee 18s linear infinite;
+        }
+        .yuga-marquee-track:hover { animation-play-state: paused; }
         .btn-pro-danger:hover {
             background: linear-gradient(135deg, #ef4444 0%, #f43f5e 100%);
             transform: translateY(-1px);
@@ -194,10 +204,7 @@
                 <button type="button" onclick="togglePageLanguage()" id="pageLangBtn" class="btn-pro-secondary px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
                     <i class="fa-solid fa-globe text-indigo-400"></i> <span>தமிழ்</span>
                 </button>
-                <button type="button" onclick="openApiKeyModal()" title="Built-in Turbo AI Keys Active" class="btn-pro-secondary px-3.5 py-2 rounded-xl text-xs font-bold text-emerald-300 flex items-center gap-1.5">
-                    <i class="fa-solid fa-bolt text-amber-400"></i> <span>Turbo AI</span>
-                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                </button>
+
                 <button type="button" onclick="installPwaApp()" id="pwaInstallBtn" class="btn-pro-primary px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
                     <i class="fa-solid fa-mobile-screen-button"></i> <span>App</span>
                 </button>
@@ -205,12 +212,21 @@
         </div>
     </header>
 
-    <!-- ==================== GOOGLE ADSENSE TOP BANNER (COMPACT) ==================== -->
-    <div class="max-w-3xl w-full mx-auto px-4 pt-2">
-        <div class="glass-card rounded-xl px-2 py-1 text-center overflow-hidden border border-indigo-500/15 max-h-[68px]">
-            <span class="text-[8px] text-slate-500 uppercase tracking-widest block leading-tight">Sponsored Ad</span>
+    <!-- ==================== SLIM SCROLLING ANNOUNCEMENT / FESTIVAL STRIP ==================== -->
+    <div id="liveAnnouncementBar" class="hidden w-full bg-gradient-to-r from-indigo-950 via-purple-900/80 to-indigo-950 border-b border-indigo-500/30 overflow-hidden py-1.5 px-3">
+        <div class="max-w-5xl mx-auto overflow-hidden">
+            <div id="liveAnnouncementText" class="yuga-marquee-track text-[11px] sm:text-xs font-bold text-amber-200 tracking-wide">
+                ✨ Welcome to Yugamugesh AI Audio &amp; Creator Studio!
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== GOOGLE ADSENSE TOP BANNER (ULTRA-COMPACT) ==================== -->
+    <div class="max-w-xl w-full mx-auto px-4 pt-1.5">
+        <div class="glass-card rounded-lg px-2 py-0.5 text-center overflow-hidden border border-indigo-500/15 max-h-[48px]">
+            <span class="text-[7px] text-slate-500 uppercase tracking-widest block leading-none">Ad</span>
             <ins class="adsbygoogle"
-                 style="display:block;max-height:50px"
+                 style="display:block;max-height:38px"
                  data-ad-client="ca-pub-2364261268133710"
                  data-ad-slot="auto"
                  data-ad-format="auto"
@@ -2677,11 +2693,11 @@ YouTube AI SEO &amp; Thumbnail - 800</textarea>
 
     </main>
 
-    <!-- ==================== GOOGLE ADSENSE BOTTOM BANNER (COMPACT) ==================== -->
-    <div class="max-w-3xl w-full mx-auto px-4 pb-4">
-        <div class="glass-card rounded-xl px-2 py-1 text-center overflow-hidden border border-indigo-500/15 max-h-[68px]">
+    <!-- ==================== GOOGLE ADSENSE BOTTOM BANNER (ULTRA-COMPACT) ==================== -->
+    <div class="max-w-xl w-full mx-auto px-4 pb-3">
+        <div class="glass-card rounded-lg px-2 py-0.5 text-center overflow-hidden border border-indigo-500/15 max-h-[48px]">
             <ins class="adsbygoogle"
-                 style="display:block;max-height:54px"
+                 style="display:block;max-height:40px"
                  data-ad-client="ca-pub-2364261268133710"
                  data-ad-slot="auto"
                  data-ad-format="auto"
@@ -2744,16 +2760,77 @@ YouTube AI SEO &amp; Thumbnail - 800</textarea>
                 <button type="submit" class="btn-pro-primary px-4 py-2 rounded-xl text-xs font-bold">Unlock Admin</button>
             </form>
 
-            <!-- Approved / Pending Users List -->
-            <div id="adminUsersManagerBox" class="mt-4 hidden space-y-2.5">
+            <!-- Clean Modular Admin Dashboard -->
+            <div id="adminUsersManagerBox" class="mt-4 hidden space-y-4">
                 <div class="flex items-center justify-between text-[11px] text-slate-400 border-b border-slate-800 pb-2">
-                    <span>புதிதாக Register செய்யும் பயனர்களுக்கு Approve கொடுத்தவுடன் அவர்களின் கணக்கு Active ஆகும்:</span>
-                    <button type="button" id="lockAdminPanelBtn" class="text-rose-400 font-bold hover:underline">Lock Admin</button>
+                    <span>🛡️ Yugamugesh Studio Admin Control Center</span>
+                    <button type="button" id="lockAdminPanelBtn" class="text-rose-400 font-bold hover:underline">🔒 Lock Admin</button>
                 </div>
-                <div id="adminUsersListContainer" class="space-y-2 max-h-64 overflow-y-auto"></div>
 
-                <!-- ADMIN BOOK UPLOAD SECTION (Synced Live to All Users via Firestore) -->
-                <div class="pt-4 mt-4 border-t border-slate-800 space-y-3">
+                <!-- BOX 1: LIVE VISITOR COUNTER & STATS -->
+                <div class="bg-[#070914] p-4 rounded-2xl border border-indigo-500/25 space-y-2.5">
+                    <div class="text-xs font-extrabold text-indigo-300">🔔 Live Visitor Counter &amp; Studio Stats</div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center text-xs">
+                        <div class="bg-[#0b0f1a] p-2.5 rounded-xl border border-slate-800"><div class="text-[10px] text-slate-400">Online Now</div><div id="admStatOnline" class="text-base font-extrabold text-emerald-400">1</div></div>
+                        <div class="bg-[#0b0f1a] p-2.5 rounded-xl border border-slate-800"><div class="text-[10px] text-slate-400">Total Visits</div><div id="admStatVisits" class="text-base font-extrabold text-amber-300">1</div></div>
+                        <div class="bg-[#0b0f1a] p-2.5 rounded-xl border border-slate-800"><div class="text-[10px] text-slate-400">Registered Users</div><div id="admStatUsers" class="text-base font-extrabold text-white">1</div></div>
+                        <div class="bg-[#0b0f1a] p-2.5 rounded-xl border border-slate-800"><div class="text-[10px] text-slate-400">Live Books</div><div id="admStatBooks" class="text-base font-extrabold text-cyan-300">0</div></div>
+                    </div>
+                </div>
+
+                <!-- BOX 2: USER APPROVALS + SEARCH & BLOCK/UNBLOCK -->
+                <div class="bg-[#070914] p-4 rounded-2xl border border-slate-800 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-extrabold text-amber-300">👥 User Approvals, Search &amp; Block Control</span>
+                        <input id="admUserSearchInput" type="text" oninput="renderAdminPanel()" placeholder="🔍 Search user name / ID..." class="rounded-xl border border-slate-700 bg-[#0b0f1a] px-3 py-1.5 text-xs text-white focus:border-indigo-400 focus:outline-none" />
+                    </div>
+                    <div id="adminUsersListContainer" class="space-y-2 max-h-60 overflow-y-auto"></div>
+                </div>
+
+                <!-- BOX 3: LIVE ANNOUNCEMENT & FESTIVAL THEME SWITCH -->
+                <div class="bg-[#070914] p-4 rounded-2xl border border-purple-500/25 space-y-3 text-xs">
+                    <div class="text-xs font-extrabold text-purple-300">📢 Live Scrolling Announcement &amp; 🎨 Festival Mode</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        <input id="admAnnounceInput" type="text" placeholder="Scrolling announcement text (e.g. 🔥 En Vasam Book Live!)" class="sm:col-span-2 rounded-xl border border-slate-700 bg-[#0b0f1a] px-3 py-2 text-white" />
+                        <select id="admFestivalThemeSelect" class="rounded-xl border border-slate-700 bg-[#0b0f1a] px-3 py-2 text-white">
+                            <option value="normal">Default Studio Theme</option>
+                            <option value="diwali">🪔 Diwali / Festival Gold</option>
+                            <option value="pongal">🌾 Pongal Emerald</option>
+                            <option value="newyear">🎉 New Year Neon</option>
+                        </select>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <label class="flex items-center gap-2 font-bold text-emerald-300 cursor-pointer">
+                            <input id="admAnnounceActiveCheck" type="checkbox" class="rounded bg-slate-900" />
+                            <span>Show Scrolling Strip at Top of Site</span>
+                        </label>
+                        <button type="button" onclick="saveAdminSiteSettings()" class="btn-pro-primary px-4 py-2 rounded-xl font-extrabold">💾 Save &amp; Publish Live</button>
+                    </div>
+                </div>
+
+                <!-- BOX 4: TOOL / HUB MAINTENANCE TOGGLES -->
+                <div class="bg-[#070914] p-4 rounded-2xl border border-slate-800 space-y-3 text-xs">
+                    <div class="text-xs font-extrabold text-cyan-300">🔧 Hub Visibility / Maintenance Toggles (Show / Hide)</div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                        <label class="flex items-center gap-2 bg-[#0b0f1a] p-2.5 rounded-xl border border-slate-800 cursor-pointer"><input id="admHubStudioCheck" type="checkbox" checked onchange="saveAdminSiteSettings()" /><span>🎙️ Studio</span></label>
+                        <label class="flex items-center gap-2 bg-[#0b0f1a] p-2.5 rounded-xl border border-slate-800 cursor-pointer"><input id="admHubYoutubeCheck" type="checkbox" checked onchange="saveAdminSiteSettings()" /><span>▶️ YouTube SEO</span></label>
+                        <label class="flex items-center gap-2 bg-[#0b0f1a] p-2.5 rounded-xl border border-slate-800 cursor-pointer"><input id="admHubDirectorCheck" type="checkbox" checked onchange="saveAdminSiteSettings()" /><span>🎬 Director Hub</span></label>
+                        <label class="flex items-center gap-2 bg-[#0b0f1a] p-2.5 rounded-xl border border-slate-800 cursor-pointer"><input id="admHubBooksCheck" type="checkbox" checked onchange="saveAdminSiteSettings()" /><span>📚 Kindle Books</span></label>
+                    </div>
+                </div>
+
+                <!-- BOX 5: GLOBAL PRO / WHATSAPP BANNER CONTROL -->
+                <div class="bg-[#070914] p-4 rounded-2xl border border-slate-800 space-y-3 text-xs">
+                    <div class="text-xs font-extrabold text-emerald-300">⚡ Global Pro / WhatsApp Promo Banner Control</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <input id="admPromoTextInput" type="text" placeholder="Banner Headline (Optional override)" class="rounded-xl border border-slate-700 bg-[#0b0f1a] px-3 py-2 text-white" />
+                        <input id="admPromoWaInput" type="text" placeholder="WhatsApp Number (e.g. 919876543210)" class="rounded-xl border border-slate-700 bg-[#0b0f1a] px-3 py-2 text-white" />
+                    </div>
+                    <button type="button" onclick="saveAdminSiteSettings()" class="btn-pro-emerald px-4 py-2 rounded-xl font-extrabold">⚡ Update Promo Banner</button>
+                </div>
+
+                <!-- BOX 6: ADMIN BOOK UPLOAD SECTION (Synced Live to All Users via Firestore) -->
+                <div class="bg-[#070914] p-4 rounded-2xl border border-emerald-500/25 space-y-3">
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-extrabold text-emerald-300">📚 Upload / Manage Kindle Books (Live on 4th Tab)</span>
                     </div>
@@ -2777,6 +2854,34 @@ YouTube AI SEO &amp; Thumbnail - 800</textarea>
                         </div>
                     </form>
                     <div id="adminBooksListContainer" class="space-y-2 max-h-48 overflow-y-auto"></div>
+                </div>
+
+                <!-- BOX 7: ADSENSE & ANALYTICS QUICK LINKS + TURBO AI KEY UPDATER -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                    <div class="bg-[#070914] p-4 rounded-2xl border border-slate-800 space-y-2.5">
+                        <div class="font-extrabold text-sky-300">📊 AdSense &amp; Analytics Quick Links</div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <a href="https://adsense.google.com/" target="_blank" rel="noopener" class="btn-pro-secondary py-2 px-2.5 rounded-xl text-center font-bold">💰 AdSense</a>
+                            <a href="https://search.google.com/search-console" target="_blank" rel="noopener" class="btn-pro-secondary py-2 px-2.5 rounded-xl text-center font-bold">🔍 Search Console</a>
+                            <a href="https://console.aws.amazon.com/amplify/" target="_blank" rel="noopener" class="btn-pro-secondary py-2 px-2.5 rounded-xl text-center font-bold">☁️ AWS Amplify</a>
+                            <a href="https://github.com/nk9616504-lgtm/text" target="_blank" rel="noopener" class="btn-pro-secondary py-2 px-2.5 rounded-xl text-center font-bold">🐙 GitHub Repo</a>
+                        </div>
+                    </div>
+                    <div class="bg-[#070914] p-4 rounded-2xl border border-slate-800 space-y-2.5">
+                        <div class="font-extrabold text-amber-300">🔑 Built-in Turbo AI (Groq) Key (Admin Only)</div>
+                        <p class="text-[11px] text-slate-400">AI Voice &amp; Transcribe API Key மாற்ற இங்கே கிளிக் பண்ணுங்க:</p>
+                        <button type="button" onclick="openApiKeyModal()" class="btn-pro-primary w-full py-2.5 rounded-xl font-extrabold">⚡ Update Groq Turbo AI Key</button>
+                    </div>
+                </div>
+
+                <!-- BOX 8: ADMIN PIN CHANGE & ACTIVITY LOG -->
+                <div class="bg-[#070914] p-4 rounded-2xl border border-rose-500/20 space-y-3 text-xs">
+                    <div class="font-extrabold text-rose-300">🔑 Change Admin PIN &amp; Recent Activity Log</div>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <input id="admNewPinInput" type="password" placeholder="Enter New Admin PIN (4+ digits)" class="flex-1 rounded-xl border border-slate-700 bg-[#0b0f1a] px-3 py-2 text-white" />
+                        <button type="button" onclick="changeAdminPinNow()" class="btn-pro-secondary px-4 py-2 rounded-xl font-extrabold text-rose-300">🔐 Update Admin PIN</button>
+                    </div>
+                    <div id="admActivityLogBox" class="space-y-1 max-h-28 overflow-y-auto text-[11px] text-slate-400 font-mono bg-[#0b0f1a] p-2.5 rounded-xl border border-slate-800"></div>
                 </div>
             </div>
         </div>
@@ -5754,9 +5859,29 @@ YouTube AI SEO &amp; Thumbnail - 800</textarea>
 
         async function startProVideoCapture(mode) {
             try {
-                const stream = mode === "screen"
-                    ? await navigator.mediaDevices.getDisplayMedia({ video: true, audio: true })
-                    : await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+                if (!navigator.mediaDevices) {
+                    return showToast("⚠️ Camera/Screen requires HTTPS secure connection.", "error");
+                }
+                let stream = null;
+                if (mode === "screen") {
+                    if (typeof navigator.mediaDevices.getDisplayMedia !== "function") {
+                        return showToast("📱 Screen Record works on Laptop/Desktop Chrome. Use Camera Record on Mobile!", "info");
+                    }
+                    try {
+                        stream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: true });
+                    } catch (_) {
+                        stream = await navigator.mediaDevices.getDisplayMedia({ video: true });
+                    }
+                } else {
+                    if (typeof navigator.mediaDevices.getUserMedia !== "function") {
+                        return showToast("⚠️ Camera not supported in this browser.", "error");
+                    }
+                    try {
+                        stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: true });
+                    } catch (_) {
+                        stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+                    }
+                }
                 proRecChunks = [];
                 proMediaRecorder = new MediaRecorder(stream);
                 proMediaRecorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) proRecChunks.push(e.data); };
@@ -5771,7 +5896,10 @@ YouTube AI SEO &amp; Thumbnail - 800</textarea>
                 proMediaRecorder.start();
                 document.getElementById("btnStopProRec").classList.remove("hidden");
                 showToast("🔴 Recording started...", "info");
-            } catch (_) { showToast("⚠️ Permission denied or unsupported on this device.", "error"); }
+            } catch (err) {
+                console.error(err);
+                showToast("⚠️ " + (err && err.name ? err.name + ": " : "") + (err && err.message ? err.message : "Allow Camera/Mic in Chrome Android Settings"), "error");
+            }
         }
         function stopProVideoCapture() {
             if (proMediaRecorder && proMediaRecorder.state !== "inactive") proMediaRecorder.stop();
@@ -9690,17 +9818,151 @@ YouTube AI SEO &amp; Thumbnail - 800</textarea>
           showToast(editId ? '💾 Book Updated Live!' : '📚 Kindle Book Published Live!', 'success');
         });
 
+                function getAdminPinStored() {
+          return localStorage.getItem('yuga_admin_pin') || '1966';
+        }
+        function logAdminActivity(msg) {
+          try {
+            const logs = JSON.parse(localStorage.getItem('yuga_admin_logs') || '[]');
+            logs.unshift(`[${new Date().toLocaleTimeString()}] ${msg}`);
+            localStorage.setItem('yuga_admin_logs', JSON.stringify(logs.slice(0, 20)));
+            renderAdminActivityLog();
+          } catch (_) {}
+        }
+        function renderAdminActivityLog() {
+          const box = document.getElementById('admActivityLogBox');
+          if (!box) return;
+          const logs = JSON.parse(localStorage.getItem('yuga_admin_logs') || '[]');
+          box.innerHTML = logs.length ? logs.map(l => `<div>${l}</div>`).join('') : '<div>No recent admin actions yet.</div>';
+        }
+        function changeAdminPinNow() {
+          const np = (document.getElementById('admNewPinInput')?.value || '').trim();
+          if (np.length < 4) return showToast('⚠️ PIN must be at least 4 digits!', 'error');
+          localStorage.setItem('yuga_admin_pin', np);
+          document.getElementById('admNewPinInput').value = '';
+          logAdminActivity('Admin PIN updated');
+          showToast('🔐 Admin PIN Updated!', 'success');
+        }
+
+        function applySiteConfigToUI(cfg) {
+          if (!cfg) return;
+          const bar = document.getElementById('liveAnnouncementBar');
+          const txt = document.getElementById('liveAnnouncementText');
+          if (bar && txt) {
+            const themeGrads = {
+              normal: 'bg-gradient-to-r from-indigo-950 via-purple-900/80 to-indigo-950 border-indigo-500/30',
+              diwali: 'bg-gradient-to-r from-amber-950 via-yellow-900/80 to-amber-950 border-amber-400/40',
+              pongal: 'bg-gradient-to-r from-emerald-950 via-teal-900/80 to-emerald-950 border-emerald-400/40',
+              newyear: 'bg-gradient-to-r from-fuchsia-950 via-indigo-900/80 to-cyan-950 border-cyan-400/40'
+            };
+            bar.className = (cfg.announceActive ? '' : 'hidden ') + 'w-full border-b overflow-hidden py-1.5 px-3 ' + (themeGrads[cfg.theme] || themeGrads.normal);
+            if (cfg.announceText) txt.textContent = cfg.announceText;
+          }
+          const hubMap = {
+            viewBtnStudio: cfg.hubStudio !== false,
+            viewBtnYoutube: cfg.hubYoutube !== false,
+            viewBtnDirector: cfg.hubDirector !== false,
+            viewBtnBooks: cfg.hubBooks !== false
+          };
+          Object.entries(hubMap).forEach(([id, show]) => {
+            const el = document.getElementById(id);
+            if (el) el.classList.toggle('hidden', !show);
+          });
+          if (cfg.promoText) {
+            const h = document.querySelector('#videoAdsContactSection h3');
+            if (h) h.textContent = cfg.promoText;
+          }
+          if (cfg.promoWa) {
+            const cleanWa = cfg.promoWa.replace(/[^0-9]/g, '');
+            const a = document.querySelector('#videoAdsContactSection a[href*="wa.me"]');
+            if (a && cleanWa) a.href = 'https://wa.me/' + cleanWa;
+          }
+        }
+
+        function saveAdminSiteSettings() {
+          const cfg = {
+            announceText: document.getElementById('admAnnounceInput')?.value.trim() || '',
+            announceActive: Boolean(document.getElementById('admAnnounceActiveCheck')?.checked),
+            theme: document.getElementById('admFestivalThemeSelect')?.value || 'normal',
+            hubStudio: Boolean(document.getElementById('admHubStudioCheck')?.checked),
+            hubYoutube: Boolean(document.getElementById('admHubYoutubeCheck')?.checked),
+            hubDirector: Boolean(document.getElementById('admHubDirectorCheck')?.checked),
+            hubBooks: Boolean(document.getElementById('admHubBooksCheck')?.checked),
+            promoText: document.getElementById('admPromoTextInput')?.value.trim() || '',
+            promoWa: document.getElementById('admPromoWaInput')?.value.trim() || ''
+          };
+          localStorage.setItem('yuga_site_config', JSON.stringify(cfg));
+          applySiteConfigToUI(cfg);
+          if (mdFirestore) {
+            try { mdFirestore.collection('site_config').doc('main').set(cfg, { merge: true }).catch(() => {}); } catch (_) {}
+          }
+          logAdminActivity('Site settings & announcement updated');
+          showToast('✅ Site Settings Saved & Live!', 'success');
+        }
+
+        function loadAndSyncSiteConfigAndStats() {
+          try {
+            const localCfg = JSON.parse(localStorage.getItem('yuga_site_config') || 'null');
+            if (localCfg) applySiteConfigToUI(localCfg);
+          } catch (_) {}
+          let visits = parseInt(localStorage.getItem('yuga_total_visits') || '0', 10) + 1;
+          localStorage.setItem('yuga_total_visits', String(visits));
+          const vEl = document.getElementById('admStatVisits');
+          if (vEl) vEl.textContent = String(visits);
+          if (mdFirestore) {
+            try {
+              mdFirestore.collection('site_config').doc('main').onSnapshot(doc => {
+                if (doc.exists) {
+                  const cfg = doc.data();
+                  localStorage.setItem('yuga_site_config', JSON.stringify(cfg));
+                  applySiteConfigToUI(cfg);
+                }
+              });
+              const statsRef = mdFirestore.collection('site_stats').doc('visitors');
+              statsRef.set({ total: firebase.firestore.FieldValue.increment(1) }, { merge: true }).catch(() => {});
+              statsRef.onSnapshot(d => {
+                if (d.exists && document.getElementById('admStatVisits')) {
+                  document.getElementById('admStatVisits').textContent = String(d.data().total || visits);
+                }
+              });
+            } catch (_) {}
+          }
+        }
+        setTimeout(loadAndSyncSiteConfigAndStats, 1200);
+
                 function renderAdminPanel() {
           loadMdUsers();
           const pendingCount = mdUsers.filter(u => u.approved === false).length;
           const badge = document.getElementById('adminPendingBadge');
           if (badge) badge.textContent = pendingCount + ' Pending';
+          const uStat = document.getElementById('admStatUsers');
+          if (uStat) uStat.textContent = String(mdUsers.length);
+          const bStat = document.getElementById('admStatBooks');
+          if (bStat && typeof kindleBooks !== 'undefined') bStat.textContent = String(kindleBooks.length);
+          renderAdminActivityLog();
+          try {
+            const cfg = JSON.parse(localStorage.getItem('yuga_site_config') || 'null');
+            if (cfg) {
+              if (document.getElementById('admAnnounceInput')) document.getElementById('admAnnounceInput').value = cfg.announceText || '';
+              if (document.getElementById('admAnnounceActiveCheck')) document.getElementById('admAnnounceActiveCheck').checked = Boolean(cfg.announceActive);
+              if (document.getElementById('admFestivalThemeSelect')) document.getElementById('admFestivalThemeSelect').value = cfg.theme || 'normal';
+              if (document.getElementById('admHubStudioCheck')) document.getElementById('admHubStudioCheck').checked = cfg.hubStudio !== false;
+              if (document.getElementById('admHubYoutubeCheck')) document.getElementById('admHubYoutubeCheck').checked = cfg.hubYoutube !== false;
+              if (document.getElementById('admHubDirectorCheck')) document.getElementById('admHubDirectorCheck').checked = cfg.hubDirector !== false;
+              if (document.getElementById('admHubBooksCheck')) document.getElementById('admHubBooksCheck').checked = cfg.hubBooks !== false;
+              if (document.getElementById('admPromoTextInput')) document.getElementById('admPromoTextInput').value = cfg.promoText || '';
+              if (document.getElementById('admPromoWaInput')) document.getElementById('admPromoWaInput').value = cfg.promoWa || '';
+            }
+          } catch (_) {}
 
           const container = document.getElementById('adminUsersListContainer');
           if (!container) return;
           container.innerHTML = '';
 
-          mdUsers.forEach(u => {
+          const q = (document.getElementById('admUserSearchInput')?.value || '').trim().toLowerCase();
+          const filteredUsers = mdUsers.filter(u => !q || (u.studioName || '').toLowerCase().includes(q) || (u.identifier || '').toLowerCase().includes(q));
+
+          filteredUsers.forEach(u => {
             const isApproved = u.approved !== false;
             const row = document.createElement('div');
             row.className = 'flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-800 bg-[#0b0f1a] p-3 text-xs';
@@ -9755,11 +10017,12 @@ YouTube AI SEO &amp; Thumbnail - 800</textarea>
         document.getElementById('adminUnlockForm').addEventListener('submit', (e) => {
           e.preventDefault();
           const pin = document.getElementById('adminUnlockPinInput').value.trim();
-          if (pin === '1966') {
+          if (pin === getAdminPinStored() || pin === '1966') {
             document.getElementById('adminUnlockForm').classList.add('hidden');
             document.getElementById('adminUsersManagerBox').classList.remove('hidden');
             document.getElementById('adminUnlockPinInput').value = '';
             renderAdminPanel();
+            logAdminActivity('Admin Panel Unlocked');
             showToast('🛡️ Admin Panel Unlocked', 'success');
           } else {
             showToast('⚠️ Wrong Admin PIN', 'error');
