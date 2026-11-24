@@ -1,5 +1,10 @@
-const CACHE_NAME = 'yuga-audio-studio-v7';
-const ASSETS = ['/', '/index.html', '/manifest.json'];
+const CACHE_NAME = 'yuga-audio-studio-v8';
+const ASSETS = [
+  '/',
+  '/index.html',
+  '/manifest.json',
+  'https://cdn.tailwindcss.com'
+];
 
 self.addEventListener('install', (e) => {
   self.skipWaiting();
@@ -46,7 +51,7 @@ self.addEventListener('fetch', (e) => {
   }
   e.respondWith(
     fetch(e.request).then((res) => {
-      if (res && res.status === 200 && url.origin === location.origin) {
+      if (res && (res.status === 200 || res.type === 'opaque')) {
         const clone = res.clone();
         caches.open(CACHE_NAME).then((c) => c.put(e.request, clone));
       }
