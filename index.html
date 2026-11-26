@@ -3777,7 +3777,94 @@ YouTube AI SEO &amp; Thumbnail - 800</textarea>
                         <button type="button" onclick="changeAdminPinNow()" class="btn-pro-secondary px-4 py-2 rounded-xl font-extrabold text-rose-300">🔐 Update Admin PIN</button>
                     </div>
                     <div id="admActivityLogBox" class="space-y-1 max-h-28 overflow-y-auto text-[11px] text-slate-400 font-mono bg-[#0b0f1a] p-2.5 rounded-xl border border-slate-800"></div>
+                    <!-- Admin Tutorial / Demo Videos Manager -->
+                    <div class="mt-4 pt-4 border-t border-slate-800 space-y-2.5">
+                        <div class="text-xs font-extrabold text-amber-300 flex items-center gap-2">🎬 App Tutorial &amp; Demo Videos Manager</div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <input id="admVidTitle" type="text" placeholder="Video Title (e.g. How to Use AI Voice Studio)" class="rounded-xl border border-slate-700 bg-[#0b0f1a] px-3 py-2 text-xs text-white" />
+                            <input id="admVidUrl" type="url" placeholder="YouTube Link or Direct MP4 Video URL" class="rounded-xl border border-slate-700 bg-[#0b0f1a] px-3 py-2 text-xs text-white" />
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-2">
+                            <input id="admVidDesc" type="text" placeholder="Short description about this video..." class="flex-1 rounded-xl border border-slate-700 bg-[#0b0f1a] px-3 py-2 text-xs text-white" />
+                            <button type="button" onclick="addAdminTutorialVideo()" class="btn-pro-primary px-4 py-2 rounded-xl text-xs font-extrabold text-white">+ Add Video</button>
+                        </div>
+                        <div id="admVidListBox" class="space-y-1.5 max-h-40 overflow-y-auto text-xs"></div>
+                    </div>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== APP TUTORIAL & DEMO VIDEOS ==================== -->
+    <section id="publicTutorialVideosSection" class="max-w-6xl mx-auto px-4 py-8 border-t border-slate-800/80">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+            <div>
+                <h2 class="text-xl font-black text-white flex items-center gap-2">🎬 App Tutorial &amp; Demo Videos</h2>
+                <p class="text-xs text-slate-400">Step-by-step video walkthroughs for YugaMugesh AI Audio Studio, Tamil Astrology &amp; Tools</p>
+            </div>
+            <span class="text-[11px] font-bold text-indigo-300 bg-indigo-500/10 border border-indigo-500/20 px-3 py-1 rounded-full self-start">Updated by Admin</span>
+        </div>
+        <div id="publicTutorialVideosGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ==================== VISIBLE EDITORIAL GUIDES & ADSENSE COMPLIANCE ==================== -->
+    <section id="adsenseEditorialGuides" class="max-w-6xl mx-auto px-4 pb-10 space-y-6 text-slate-300">
+        <div class="rounded-2xl bg-[#0d1220] border border-slate-800 p-6 space-y-5 leading-relaxed text-sm">
+            <h2 class="text-xl font-black text-white">Complete Guide to YugaMugesh AI Studio &amp; Creator Tools</h2>
+            <p>
+                <strong>YugaMugesh AI Audio Studio</strong> (hosted at <span class="text-indigo-300">audio.fixrservice.in</span>) is a browser-based, privacy-first creative and productivity suite built for Indian content creators, educators, small business owners, and everyday users. Unlike heavy desktop software or paywalled mobile apps, every major workflow runs directly inside modern web browsers across Android, iOS, and Windows devices without forcing account walls for basic utilities.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
+                <article class="rounded-xl bg-[#111829] border border-slate-800/80 p-4 space-y-2">
+                    <h3 class="text-base font-extrabold text-indigo-300">1. AI Voice Studio &amp; Music Director Workspace</h3>
+                    <p class="text-xs text-slate-300">
+                        Our AI Voice &amp; Audio Studio helps YouTubers, podcasters, teachers, and independent music directors turn scripts into clear narration across English, Tamil, and Hindi. Users can adjust pitch, speaking rate, studio clarity, and layer voiceovers with background tracks. Within the Music Director Hub, approved studio collaborators can organize song drafts, preview arrangement ideas, and manage project notes securely.
+                    </p>
+                    <p class="text-xs text-slate-400">
+                        <strong>Best Practice Tip:</strong> Keep scripts in short sentences with natural punctuation (commas and full stops) so neural speech synthesis produces human-like pauses and clear pronunciation for Tamil and bilingual narration.
+                    </p>
+                </article>
+
+                <article class="rounded-xl bg-[#111829] border border-slate-800/80 p-4 space-y-2">
+                    <h3 class="text-base font-extrabold text-amber-300">2. Tamil Astrology, 10 Porutham &amp; Panchangam</h3>
+                    <p class="text-xs text-slate-300">
+                        The Tamil Astro &amp; Jothidam Hub offers traditional South Indian 12-box Rasi chart visualization, Star (Nakshatra) compatibility checks (10 Porutham), Numerology insights, Baby Name starting letters, and daily Panchangam / Nalla Neram references. All calculations are presented cleanly in Tamil and English so families can review charts or share summaries easily.
+                    </p>
+                    <p class="text-xs text-slate-400">
+                        <strong>Note:</strong> Astrology and numerology insights are provided for cultural, educational, and informational reference.
+                    </p>
+                </article>
+
+                <article class="rounded-xl bg-[#111829] border border-slate-800/80 p-4 space-y-2">
+                    <h3 class="text-base font-extrabold text-emerald-300">3. AI Spoken English &amp; Everyday Practice</h3>
+                    <p class="text-xs text-slate-300">
+                        Designed specifically for Tamil and regional-language learners, the AI Spoken English module breaks down real-life conversation scenarios (job interviews, customer support, travel, office meetings) into simple, polite, and professional English phrasing. Learners can practice pronunciation using Listen &amp; Repeat accuracy feedback, take quick common-mistakes quizzes, and build daily speaking confidence.
+                    </p>
+                    <p class="text-xs text-slate-400">
+                        <strong>Daily Routine:</strong> Practicing 10 minutes per day with roleplay prompts helps bridge the gap between understanding English grammar and speaking fluently in real conversations.
+                    </p>
+                </article>
+
+                <article class="rounded-xl bg-[#111829] border border-slate-800/80 p-4 space-y-2">
+                    <h3 class="text-base font-extrabold text-cyan-300">4. Privacy-First Document, PDF &amp; Utility Tools</h3>
+                    <p class="text-xs text-slate-300">
+                        Our built-in utilities—including PDF helpers, image optimization, QR/document preparation, Password Strength &amp; Scam Link Checker, Expiry Vault reminders, Thirukkural daily wisdom, and Tamil Nadu &amp; Mumbai Parks &amp; Trips discovery—run locally in your browser whenever possible. Your personal documents are processed on-device rather than stored on unknown third-party servers.
+                    </p>
+                    <p class="text-xs text-slate-400">
+                        <strong>Support &amp; Feedback:</strong> Have a feature request or bug report? Reach our team anytime at <span class="text-indigo-300">veeraadspromotions@gmail.com</span>.
+                    </p>
+                </article>
+            </div>
+
+            <div class="pt-4 border-t border-slate-800 space-y-2 text-xs text-slate-400">
+                <h3 class="text-sm font-extrabold text-white">Advertising, Cookies &amp; Editorial Transparency (AdSense Policy Notice)</h3>
+                <p>
+                    To keep YugaMugesh AI Studio free for all users, this website may display advertisements served by Google AdSense and third-party ad networks. Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites. Google's use of advertising cookies enables it and its partners to serve ads to users based on their visit to this site and/or other sites on the Internet.
+                </p>
+                <p>
+                    Users may opt out of personalized advertising by visiting Google Ads Settings (<span class="text-indigo-300">https://adssettings.google.com</span>) or <span class="text-indigo-300">www.aboutads.info</span>. We maintain strict editorial standards: all guides, tools, and calculators are original, free from misleading claims, and continuously updated for accuracy and mobile accessibility.
+                </p>
             </div>
         </div>
     </section>
@@ -13225,5 +13312,129 @@ Practice gratitude, meditation, and charity on days ruled by ${rasi.lord}.`;
       window.openMdCleanSection = openMdCleanSection;
       window.backToMdCleanMenu = backToMdCleanMenu;
     </script>
+
+<script>
+(function() {
+  const VID_STORAGE_KEY = 'ym_tutorial_videos_v1';
+
+  function getStoredTutorialVideos() {
+    try {
+      const raw = localStorage.getItem(VID_STORAGE_KEY);
+      if (raw) {
+        const arr = JSON.parse(raw);
+        if (Array.isArray(arr)) return arr;
+      }
+    } catch (e) {}
+    return [];
+  }
+
+  function saveStoredTutorialVideos(arr) {
+    try { localStorage.setItem(VID_STORAGE_KEY, JSON.stringify(arr)); } catch (e) {}
+  }
+
+  function toEmbedUrl(url) {
+    const u = String(url || '').trim();
+    const ytMatch = u.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+    if (ytMatch) return { type: 'youtube', src: 'https://www.youtube.com/embed/' + ytMatch[1] };
+    return { type: 'video', src: u };
+  }
+
+  function esc(s) {
+    return String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
+  }
+
+  window.renderTutorialVideos = function() {
+    const grid = document.getElementById('publicTutorialVideosGrid');
+    const admBox = document.getElementById('admVidListBox');
+    const vids = getStoredTutorialVideos();
+
+    if (grid) {
+      if (!vids.length) {
+        grid.innerHTML = `
+          <div class="rounded-2xl bg-[#0d1220] border border-slate-800 p-4 space-y-2">
+            <div class="aspect-video rounded-xl bg-gradient-to-br from-indigo-950 to-slate-900 flex flex-col items-center justify-center text-center p-4 border border-indigo-500/20">
+              <span class="text-3xl mb-2">🎙️</span>
+              <div class="text-xs font-bold text-white">AI Voice &amp; Tamil Audio Studio Guide</div>
+              <div class="text-[11px] text-slate-400 mt-1">Select any language (EN / தமிழ் / हिंदी), enter your script, and generate studio-clear voiceovers in seconds.</div>
+            </div>
+          </div>
+          <div class="rounded-2xl bg-[#0d1220] border border-slate-800 p-4 space-y-2">
+            <div class="aspect-video rounded-xl bg-gradient-to-br from-amber-950/60 to-slate-900 flex flex-col items-center justify-center text-center p-4 border border-amber-500/20">
+              <span class="text-3xl mb-2">🔮</span>
+              <div class="text-xs font-bold text-white">Tamil Horoscope &amp; 10 Porutham Walkthrough</div>
+              <div class="text-[11px] text-slate-400 mt-1">Enter birth details to view South Indian 12-box Rasi chart, Nakshatra compatibility, and WhatsApp share cards.</div>
+            </div>
+          </div>
+          <div class="rounded-2xl bg-[#0d1220] border border-slate-800 p-4 space-y-2">
+            <div class="aspect-video rounded-xl bg-gradient-to-br from-emerald-950/60 to-slate-900 flex flex-col items-center justify-center text-center p-4 border border-emerald-500/20">
+              <span class="text-3xl mb-2">🗣️</span>
+              <div class="text-xs font-bold text-white">AI Spoken English &amp; PDF Utilities</div>
+              <div class="text-[11px] text-slate-400 mt-1">Practice daily English conversations with mic feedback and use privacy-first browser utilities anytime.</div>
+            </div>
+          </div>`;
+      } else {
+        grid.innerHTML = vids.map(v => {
+          const media = toEmbedUrl(v.url);
+          const player = media.type === 'youtube'
+            ? `<iframe src="${esc(media.src)}" class="w-full aspect-video rounded-xl border border-slate-800" allowfullscreen loading="lazy"></iframe>`
+            : `<video src="${esc(media.src)}" controls playsinline preload="metadata" class="w-full aspect-video rounded-xl bg-black border border-slate-800"></video>`;
+          return `
+            <div class="rounded-2xl bg-[#0d1220] border border-slate-800 p-3.5 space-y-2">
+              ${player}
+              <div class="text-sm font-bold text-white">${esc(v.title)}</div>
+              ${v.desc ? `<p class="text-xs text-slate-400">${esc(v.desc)}</p>` : ''}
+            </div>`;
+        }).join('');
+      }
+    }
+
+    if (admBox) {
+      if (!vids.length) {
+        admBox.innerHTML = '<div class="text-slate-500 italic">No custom videos added yet. Paste a YouTube or MP4 link above.</div>';
+      } else {
+        admBox.innerHTML = vids.map(v => `
+          <div class="flex items-center justify-between gap-2 bg-[#0b0f1a] border border-slate-800 rounded-xl px-3 py-2">
+            <div class="min-w-0 flex-1">
+              <div class="font-bold text-white truncate">${esc(v.title)}</div>
+              <div class="text-[10px] text-slate-400 truncate">${esc(v.url)}</div>
+            </div>
+            <button type="button" onclick="deleteAdminTutorialVideo('${esc(v.id)}')" class="px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-300 font-bold text-[11px]">Delete</button>
+          </div>`).join('');
+      }
+    }
+  };
+
+  window.addAdminTutorialVideo = function() {
+    const tEl = document.getElementById('admVidTitle');
+    const uEl = document.getElementById('admVidUrl');
+    const dEl = document.getElementById('admVidDesc');
+    const title = tEl ? tEl.value.trim() : '';
+    const url = uEl ? uEl.value.trim() : '';
+    const desc = dEl ? dEl.value.trim() : '';
+    if (!title || !url) {
+      if (typeof showToast === 'function') showToast('Please enter both Video Title and URL!', 'error');
+      return;
+    }
+    const vids = getStoredTutorialVideos();
+    vids.unshift({ id: 'vid_' + Date.now(), title, url, desc });
+    saveStoredTutorialVideos(vids);
+    if (tEl) tEl.value = '';
+    if (uEl) uEl.value = '';
+    if (dEl) dEl.value = '';
+    window.renderTutorialVideos();
+    if (typeof showToast === 'function') showToast('🎬 Video added to App Tutorial section!', 'success');
+  };
+
+  window.deleteAdminTutorialVideo = function(id) {
+    const vids = getStoredTutorialVideos().filter(v => v.id !== id);
+    saveStoredTutorialVideos(vids);
+    window.renderTutorialVideos();
+    if (typeof showToast === 'function') showToast('Video removed.', 'info');
+  };
+
+  window.addEventListener('DOMContentLoaded', window.renderTutorialVideos);
+  if (document.readyState !== 'loading') window.renderTutorialVideos();
+})();
+</script>
 </body>
 </html>
