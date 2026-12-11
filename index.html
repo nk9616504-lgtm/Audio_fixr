@@ -5202,7 +5202,7 @@ YouTube AI SEO &amp; Thumbnail - 800</textarea>
         }
 
         function switchTab(tab) {
-            const tabs = ["upload", "cutter", "tts", "visualizer", "record", "hookfinder", "autoduck", "audiofx", "joiner", "voicechanger", "beatpad", "transcriptsummary", "soundtoart", "recorderpro", "videotools", "videocomp", "booktoreel", "pdfmerge", "pdfedit", "pdfunlock", "anytopdf", "pdftojpg", "wordpdf", "ocrtool", "audioconv", "imageconv", "zipconv", "quotecard", "invoicecard", "colorpalette", "photocollage", "stylishfont", "lyricsvault", "photoblur", "photostego", "timecapsule", "passportphoto", "smartcalc", "landcalc", "typingtest", "epubconv", "kdpcover", "kdpinterior", "kdproyalty", "copyrightshield", "promptgen", "scamcheck", "passcheck", "expiryvault", "medicalid", "signaturepad", "opticaltext", "thirukkural", "voiceposter", "talkingphoto", "vastu", "lifemirror", "milestone", "morsebeep"];
+            const tabs = ["upload", "cutter", "tts", "visualizer", "record", "hookfinder", "autoduck", "audiofx", "joiner", "creatorvoice", "voicechanger", "beatpad", "transcriptsummary", "soundtoart", "recorderpro", "videotools", "videocomp", "booktoreel", "pdfmerge", "pdfedit", "pdfunlock", "anytopdf", "pdftojpg", "wordpdf", "ocrtool", "audioconv", "imageconv", "zipconv", "quotecard", "invoicecard", "colorpalette", "photocollage", "stylishfont", "lyricsvault", "photoblur", "photostego", "timecapsule", "passportphoto", "smartcalc", "landcalc", "typingtest", "epubconv", "kdpcover", "kdpinterior", "kdproyalty", "copyrightshield", "promptgen", "scamcheck", "passcheck", "expiryvault", "medicalid", "signaturepad", "opticaltext", "thirukkural", "voiceposter", "talkingphoto", "vastu", "lifemirror", "milestone", "morsebeep"];
             const labels = {
                 upload: "Transcribe (Audio / Video)",
                 cutter: "Studio Audio Cutter",
@@ -15506,10 +15506,19 @@ Practice gratitude, meditation, and charity on days ruled by ${rasi.lord}.`;
 
         window.l2FilterShowcase = function (query) {
             const q = String(query || "").trim().toLowerCase();
-            document.querySelectorAll("#studioToolMenuGrid .studio-tool-card").forEach(card => {
+            document.querySelectorAll("#l2TopShowcase .grid > div").forEach(card => {
                 const txt = (card.textContent || "").toLowerCase();
                 card.style.display = (!q || txt.includes(q)) ? "" : "none";
             });
+            if (q) {
+                if (typeof searchStudioToolsNow === "function") searchStudioToolsNow(q);
+            } else {
+                if (typeof backToStudioCategories === "function") backToStudioCategories();
+                document.querySelectorAll("#studioToolMenuGrid .studio-tool-card").forEach(card => {
+                    card.classList.remove("hidden");
+                    card.style.display = "";
+                });
+            }
         };
 
         window.renderL2BooksAndCourses = function () {
@@ -15566,6 +15575,8 @@ Practice gratitude, meditation, and charity on days ruled by ${rasi.lord}.`;
         let cvRecChunks = [];
         let cvTimerInt = null;
         let cvSeconds = 0;
+        let cvBeforeUrl = null;
+        let cvAfterUrl = null;
 
         function fmtSec(s) {
             return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
@@ -15574,6 +15585,13 @@ Practice gratitude, meditation, and charity on days ruled by ${rasi.lord}.`;
             const st = document.getElementById("cvSourceStatus");
             if (st) st.textContent = msg;
             if (typeof showToast === "function") showToast(msg, type || "info");
+        }
+        function setBeforePreview(blobOrFile) {
+            const beforeEl = document.getElementById("cvAudioBefore");
+            if (!beforeEl) return;
+            if (cvBeforeUrl) { try { URL.revokeObjectURL(cvBeforeUrl); } catch (_) {} }
+            cvBeforeUrl = URL.createObjectURL(blobOrFile);
+            beforeEl.src = cvBeforeUrl;
         }
 
         window.applyCvPreset = function (preset, btn) {
@@ -15594,9 +15612,12 @@ Practice gratitude, meditation, and charity on days ruled by ${rasi.lord}.`;
             else if (preset === "podcast") { n.value = 70; d.value = 60; c.value = 85; p.checked = false; }
             else if (preset === "crisp_female") { n.value = 75; d.value = 35; c.value = 90; p.checked = false; }
             else if (preset === "reels_punch") { n.value = 80; d.value = 80; c.value = 95; p.checked = true; }
-            document.getElementById("cvNoiseVal").textContent = n.value + "%";
-            document.getElementById("cvDepthVal").textContent = d.value + "%";
-            document.getElementById("cvClarityVal").textContent = c.value + "%";
+            const nv = document.getElementById("cvNoiseVal");
+            const dv = document.getElementById("cvDepthVal");
+            const cv = document.getElementById("cvClarityVal");
+            if (nv) nv.textContent = n.value + "%";
+            if (dv) dv.textContent = d.value + "%";
+            if (cv) cv.textContent = c.value + "%";
         };
 
         window.loadCreatorVoiceFile = function (inp) {
@@ -15604,30 +15625,45 @@ Practice gratitude, meditation, and charity on days ruled by ${rasi.lord}.`;
             if (!f) return;
             cvRawBlob = f;
             notifyCv("✅ Loaded: " + f.name + " (" + (f.size / 1024).toFixed(0) + " KB) — Click 'Clean Noise & Enhance Voice'!", "success");
-            const beforeEl = document.getElementById("cvAudioBefore");
-            if (beforeEl) beforeEl.src = URL.createObjectURL(f);
+            setBeforePreview(f);
+            const resBox = document.getElementById("cvResultBox");
+            if (resBox) resBox.classList.add("hidden");
         };
 
         window.toggleCreatorVoiceRec = async function () {
             const btn = document.getElementById("cvRecBtn");
             const timerEl = document.getElementById("cvRecTimer");
             if (cvMediaRec && cvMediaRec.state === "recording") {
-                cvMediaRec.stop();
+                try { cvMediaRec.stop(); } catch (_) {}
                 clearInterval(cvTimerInt);
                 if (btn) btn.textContent = "🔴 Start Mic Record";
                 return;
             }
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                return notifyCv("⚠️ Mic recording is not supported in this browser. Please upload an audio/video file.", "error");
+            }
             try {
-                const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+                const stream = await navigator.mediaDevices.getUserMedia({
+                    audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+                });
                 cvRecChunks = [];
-                cvMediaRec = new MediaRecorder(stream);
+                const mimeCandidates = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus", "audio/ogg"];
+                const chosenMime = (typeof MediaRecorder !== "undefined" && MediaRecorder.isTypeSupported)
+                    ? (mimeCandidates.find(m => MediaRecorder.isTypeSupported(m)) || "")
+                    : "";
+                cvMediaRec = chosenMime ? new MediaRecorder(stream, { mimeType: chosenMime }) : new MediaRecorder(stream);
                 cvMediaRec.ondataavailable = e => { if (e.data && e.data.size > 0) cvRecChunks.push(e.data); };
                 cvMediaRec.onstop = () => {
                     stream.getTracks().forEach(t => t.stop());
-                    cvRawBlob = new Blob(cvRecChunks, { type: "audio/webm" });
+                    if (!cvRecChunks.length) {
+                        return notifyCv("⚠️ Recording was too short. Please record for at least 1 second.", "error");
+                    }
+                    const realMime = cvMediaRec.mimeType || (cvRecChunks[0] && cvRecChunks[0].type) || "audio/webm";
+                    cvRawBlob = new Blob(cvRecChunks, { type: realMime });
                     notifyCv("✅ Mic Recording Ready (" + fmtSec(cvSeconds) + ") — Click 'Clean Noise & Enhance Voice'!", "success");
-                    const beforeEl = document.getElementById("cvAudioBefore");
-                    if (beforeEl) beforeEl.src = URL.createObjectURL(cvRawBlob);
+                    setBeforePreview(cvRawBlob);
+                    const resBox = document.getElementById("cvResultBox");
+                    if (resBox) resBox.classList.add("hidden");
                 };
                 cvMediaRec.start(250);
                 cvSeconds = 0;
@@ -15668,23 +15704,89 @@ Practice gratitude, meditation, and charity on days ruled by ${rasi.lord}.`;
             return new Blob([buf], { type: "audio/wav" });
         }
 
+        function applyAdaptiveNoiseGate(mono, sr, noiseAmt) {
+            if (noiseAmt <= 0.05 || mono.length < sr * 0.05) return;
+            // Measure 20ms frame RMS to estimate actual background noise floor
+            const frameLen = Math.max(128, Math.floor(sr * 0.02));
+            const frameRms = [];
+            for (let i = 0; i + frameLen <= mono.length; i += frameLen) {
+                let sum = 0;
+                for (let j = 0; j < frameLen; j++) {
+                    const v = mono[i + j];
+                    sum += v * v;
+                }
+                frameRms.push(Math.sqrt(sum / frameLen));
+            }
+            if (!frameRms.length) return;
+            const sorted = frameRms.slice().sort((a, b) => a - b);
+            const noiseFloor = sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * 0.15))];
+            const speechRef = sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * 0.85))];
+            // Only gate if there is a meaningful gap between speech and background noise
+            const thresh = Math.min(speechRef * 0.45, Math.max(0.002, noiseFloor * (1.6 + noiseAmt * 1.8)));
+            const floorGain = 1 - noiseAmt * 0.82;
+            const attackCoeff = Math.exp(-1 / (sr * 0.008));
+            const releaseCoeff = Math.exp(-1 / (sr * 0.12));
+            let env = 0;
+            let gainSmooth = 1.0;
+            for (let i = 0; i < mono.length; i++) {
+                const abs = Math.abs(mono[i]);
+                env = abs > env ? (attackCoeff * env + (1 - attackCoeff) * abs) : (releaseCoeff * env + (1 - releaseCoeff) * abs);
+                let targetGain = 1.0;
+                if (env < thresh) {
+                    const ratio = thresh > 0 ? Math.max(0, env / thresh) : 1;
+                    targetGain = floorGain + (1 - floorGain) * (ratio * ratio);
+                }
+                gainSmooth = targetGain < gainSmooth ? (0.985 * gainSmooth + 0.015 * targetGain) : (0.995 * gainSmooth + 0.005 * targetGain);
+                mono[i] *= gainSmooth;
+            }
+        }
+
         window.processCreatorVoiceNow = async function () {
             if (!cvRawBlob) {
                 return notifyCv("⚠️ முதலில் Mic Record செய் அல்லது Audio/Video ஃபைல் Upload செய்!", "error");
             }
             const btn = document.getElementById("cvProcessBtn");
             if (btn) { btn.disabled = true; btn.textContent = "⏳ Cleaning Noise & Boosting Voice..."; }
-            try {
-                const arrayBuf = await cvRawBlob.arrayBuffer();
-                const tmpCtx = new (window.AudioContext || window.webkitAudioContext)();
-                const decoded = await tmpCtx.decodeAudioData(arrayBuf);
-                await tmpCtx.close();
 
-                const sr = decoded.sampleRate;
+            // Create & unlock AudioContext synchronously inside user click gesture (critical for iOS/mobile)
+            let tmpCtx = null;
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) throw new Error("Web Audio API is not supported in this browser.");
+                tmpCtx = new AudioCtx();
+                if (tmpCtx.state === "suspended") tmpCtx.resume().catch(() => {});
+
+                const arrayBuf = await cvRawBlob.arrayBuffer();
+                let decoded;
+                try {
+                    decoded = await tmpCtx.decodeAudioData(arrayBuf.slice(0));
+                } catch (decErr) {
+                    throw new Error("Could not decode audio track from this file. Try MP3, WAV, M4A, or record via mic.");
+                }
+                try { await tmpCtx.close(); } catch (_) {}
+                tmpCtx = null;
+
+                if (!decoded || decoded.length < 64 || decoded.duration < 0.05) {
+                    throw new Error("Audio is empty or too short (minimum 0.1s required).");
+                }
+
+                const sr = Math.max(8000, Math.min(96000, decoded.sampleRate || 44100));
                 const mono = new Float32Array(decoded.length);
-                for (let ch = 0; ch < decoded.numberOfChannels; ch++) {
+                const chCount = Math.max(1, decoded.numberOfChannels || 1);
+                for (let ch = 0; ch < chCount; ch++) {
                     const chData = decoded.getChannelData(ch);
-                    for (let i = 0; i < decoded.length; i++) mono[i] += chData[i] / decoded.numberOfChannels;
+                    for (let i = 0; i < decoded.length; i++) mono[i] += chData[i] / chCount;
+                }
+
+                // Pre-normalize quiet mic recordings safely so gating & compressor work uniformly
+                let prePeak = 0;
+                for (let i = 0; i < mono.length; i++) {
+                    const a = Math.abs(mono[i]);
+                    if (a > prePeak) prePeak = a;
+                }
+                if (prePeak > 0.0005 && prePeak < 0.75) {
+                    const preGain = Math.min(8, 0.75 / prePeak);
+                    for (let i = 0; i < mono.length; i++) mono[i] *= preGain;
                 }
 
                 const noiseAmt = Number(document.getElementById("cvNoiseSlider")?.value ?? 70) / 100;
@@ -15692,20 +15794,12 @@ Practice gratitude, meditation, and charity on days ruled by ${rasi.lord}.`;
                 const clarityAmt = Number(document.getElementById("cvClaritySlider")?.value ?? 75) / 100;
                 const useDeepPitch = Boolean(document.getElementById("cvDeepPitchChk")?.checked);
 
-                if (noiseAmt > 0.05) {
-                    const thresh = 0.008 + noiseAmt * 0.022;
-                    const floorGain = 1 - noiseAmt * 0.85;
-                    let env = 0;
-                    for (let i = 0; i < mono.length; i++) {
-                        const abs = Math.abs(mono[i]);
-                        env = env * 0.995 + abs * 0.005;
-                        mono[i] *= (env < thresh ? floorGain : 1.0);
-                    }
-                }
+                applyAdaptiveNoiseGate(mono, sr, noiseAmt);
 
-                const rate = useDeepPitch ? 0.935 : 1.0;
-                const outLen = Math.ceil(mono.length / rate);
-                const offCtx = new OfflineAudioContext(1, outLen, sr);
+                const rate = useDeepPitch ? 0.945 : 1.0;
+                const outLen = Math.max(128, Math.ceil(mono.length / rate));
+                const OfflineCtx = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+                const offCtx = new OfflineCtx(1, outLen, sr);
                 const inBuf = offCtx.createBuffer(1, mono.length, sr);
                 inBuf.copyToChannel(mono, 0);
 
@@ -15715,13 +15809,13 @@ Practice gratitude, meditation, and charity on days ruled by ${rasi.lord}.`;
 
                 const hpf = offCtx.createBiquadFilter();
                 hpf.type = "highpass";
-                hpf.frequency.value = 80 + noiseAmt * 55;
+                hpf.frequency.value = 85 + noiseAmt * 50;
 
                 const bass = offCtx.createBiquadFilter();
                 bass.type = "peaking";
                 bass.frequency.value = 155;
                 bass.Q.value = 1.1;
-                bass.gain.value = depthAmt * 7.5;
+                bass.gain.value = depthAmt * 7.0;
 
                 const antiNasal = offCtx.createBiquadFilter();
                 antiNasal.type = "peaking";
@@ -15759,12 +15853,18 @@ Practice gratitude, meditation, and charity on days ruled by ${rasi.lord}.`;
                 }
 
                 const wavBlob = encodeWavBuffer(rendered);
-                const url = URL.createObjectURL(wavBlob);
-                document.getElementById("cvAudioAfter").src = url;
-                document.getElementById("cvDownloadLink").href = url;
-                document.getElementById("cvResultBox").classList.remove("hidden");
+                if (cvAfterUrl) { try { URL.revokeObjectURL(cvAfterUrl); } catch (_) {} }
+                cvAfterUrl = URL.createObjectURL(wavBlob);
+
+                const afterEl = document.getElementById("cvAudioAfter");
+                const dlEl = document.getElementById("cvDownloadLink");
+                const resBox = document.getElementById("cvResultBox");
+                if (afterEl) afterEl.src = cvAfterUrl;
+                if (dlEl) dlEl.href = cvAfterUrl;
+                if (resBox) resBox.classList.remove("hidden");
                 notifyCv("✨ Studio Voice Ready! Play & Download (.WAV)", "success");
             } catch (err) {
+                if (tmpCtx) { try { tmpCtx.close(); } catch (_) {} }
                 notifyCv("⚠️ Could not process audio: " + (err?.message || err), "error");
             } finally {
                 if (btn) { btn.disabled = false; btn.textContent = "⚡ Clean Noise & Enhance Voice"; }
