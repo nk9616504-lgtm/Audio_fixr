@@ -16014,5 +16014,80 @@ Practice gratitude, meditation, and charity on days ruled by ${rasi.lord}.`;
         };
     })();
     </script>
+
+<script id="yugaMasterSiteSync">
+(function () {
+  "use strict";
+  const SITE_ID = "audio_studio";
+  const URL = "https://firestore.googleapis.com/v1/projects/yuga-cashback/databases/(default)/documents/site_configs/" + SITE_ID;
+  function esc(s) {
+    return String(s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+  }
+  function safeUrl(u) {
+    const s = String(u || "").trim();
+    return /^https?:\/\//i.test(s) ? s : "";
+  }
+  function mountLiveSlots(cfg) {
+    if (!cfg || typeof cfg !== "object") return;
+    if (SITE_ID === "fixrservice_root" && cfg.apk && cfg.apk.enabled && safeUrl(cfg.apk.url)) {
+      document.querySelectorAll('a[href*="177MmCe5P1Y9Rw7j0ET79llsbGSdwOAvz"], a[data-yuga-apk]').forEach(a => {
+        a.href = safeUrl(cfg.apk.url);
+      });
+    }
+    let host = document.getElementById("yugaLiveSyncHost");
+    if (!host) {
+      host = document.createElement("div");
+      host.id = "yugaLiveSyncHost";
+      host.style.cssText = "width:100%;max-width:1100px;margin:8px auto;padding:0 12px;z-index:40;position:relative;";
+      const mainEl = document.querySelector("main") || document.body;
+      if (mainEl && mainEl.firstChild) mainEl.insertBefore(host, mainEl.firstChild);
+      else document.body.insertBefore(host, document.body.firstChild);
+    }
+    let html = "";
+    if (cfg.banner && cfg.banner.enabled && cfg.banner.text) {
+      const bg = /^#[0-9a-fA-F]{3,8}$/.test(cfg.banner.color || "") ? cfg.banner.color : "#0284c7";
+      const link = safeUrl(cfg.banner.url);
+      html += '<div style="background:' + bg + ';color:#fff;padding:10px 14px;border-radius:12px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,0.18);">' +
+        '<span>' + esc(cfg.banner.text) + '</span>' +
+        (cfg.banner.btnText && link ? '<a href="' + esc(link) + '" target="_blank" rel="noopener" style="background:#fff;color:#0f172a;padding:5px 12px;border-radius:8px;text-decoration:none;font-weight:800;font-size:12px;">' + esc(cfg.banner.btnText) + '</a>' : '') +
+        '</div>';
+    }
+    if (cfg.promo && cfg.promo.enabled && (cfg.promo.title || cfg.promo.desc)) {
+      const link = safeUrl(cfg.promo.url);
+      html += '<div style="background:linear-gradient(135deg,#0f172a,#1e293b);border:1px solid rgba(56,189,248,0.45);color:#f8fafc;padding:14px 16px;border-radius:14px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">' +
+        '<div><div style="font-weight:800;font-size:14px;">' + esc(cfg.promo.title) + '</div><div style="font-size:12px;color:#cbd5e1;margin-top:2px;">' + esc(cfg.promo.desc) + '</div></div>' +
+        (cfg.promo.btnText && link ? '<a href="' + esc(link) + '" target="_blank" rel="noopener" style="background:#0ea5e9;color:#fff;padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:800;font-size:12px;">' + esc(cfg.promo.btnText) + '</a>' : '') +
+        '</div>';
+    }
+    if (cfg.custom && cfg.custom.enabled && cfg.custom.html) {
+      html += '<div style="margin-bottom:8px;">' + cfg.custom.html + '</div>';
+    }
+    host.innerHTML = html;
+
+    if (cfg.popup && cfg.popup.enabled && (cfg.popup.title || cfg.popup.body) && !sessionStorage.getItem("yuga_pop_closed_" + SITE_ID)) {
+      const ov = document.createElement("div");
+      ov.style.cssText = "position:fixed;inset:0;background:rgba(2,6,23,0.72);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9999;";
+      const link = safeUrl(cfg.popup.url);
+      ov.innerHTML = '<div style="background:#0f172a;border:1px solid #334155;color:#f8fafc;max-width:420px;width:100%;border-radius:18px;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,0.45);">' +
+        '<div style="font-size:16px;font-weight:800;margin-bottom:8px;">' + esc(cfg.popup.title) + '</div>' +
+        '<div style="font-size:13px;color:#cbd5e1;line-height:1.5;white-space:pre-line;margin-bottom:14px;">' + esc(cfg.popup.body) + '</div>' +
+        '<div style="display:flex;gap:8px;justify-content:flex-end;">' +
+        (cfg.popup.btnText && link ? '<a href="' + esc(link) + '" target="_blank" rel="noopener" style="background:#0ea5e9;color:#fff;padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:800;font-size:12px;">' + esc(cfg.popup.btnText) + '</a>' : '') +
+        '<button type="button" id="yugaLivePopClose" style="background:#334155;color:#fff;border:none;padding:8px 14px;border-radius:10px;font-weight:700;font-size:12px;cursor:pointer;">Close</button>' +
+        '</div></div>';
+      document.body.appendChild(ov);
+      ov.querySelector("#yugaLivePopClose").onclick = function () {
+        try { sessionStorage.setItem("yuga_pop_closed_" + SITE_ID, "1"); } catch (_) {}
+        ov.remove();
+      };
+    }
+  }
+  fetch(URL).then(r => r.ok ? r.json() : null).then(doc => {
+    if (!doc || !doc.fields || !doc.fields.configJson) return;
+    try { mountLiveSlots(JSON.parse(doc.fields.configJson.stringValue)); } catch (_) {}
+  }).catch(() => {});
+})();
+</script>
+
 </body>
 </html>
