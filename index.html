@@ -2243,10 +2243,15 @@ YouTube AI SEO &amp; Thumbnail - 800</textarea>
                     <div class="bg-[#070914] p-4 rounded-2xl border border-slate-800 space-y-3">
                         <input type="file" id="ocrFileInput" accept="image/*,application/pdf,.pdf" class="w-full text-slate-300" />
                         <select id="ocrLangSelect" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-white">
-                            <option value="eng+tam">Tamil + English (தமிழ் + English)</option>
-                            <option value="tam">Tamil Only (தமிழ்)</option>
+                            <option value="tam+eng">Tamil + English (தமிழ் முதன்மை)</option>
+                            <option value="tam">Tamil Only (தமிழ் மட்டும்)</option>
+                            <option value="eng+tam">English + Tamil</option>
                             <option value="eng">English Only</option>
                         </select>
+                        <label class="flex items-center gap-2 text-[11px] text-slate-300 select-none cursor-pointer">
+                            <input type="checkbox" id="ocrEnhanceCheck" checked class="accent-sky-400 w-4 h-4 rounded" />
+                            <span>✨ Auto-Clean Paper Shadow &amp; Boost Sharpness (போட்டோ தெளிவாக்க)</span>
+                        </label>
                         <button type="button" id="btnRunOcrNow" onclick="runBrowserOcrNow()" class="btn-pro-primary w-full py-3 rounded-xl font-extrabold">🔍 Extract Text (OCR)</button>
                         <textarea id="ocrOutputText" rows="6" placeholder="Extracted text will appear here..." class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-white"></textarea>
                         <div class="grid grid-cols-2 gap-2.5">
@@ -9243,35 +9248,116 @@ YouTube AI SEO &amp; Thumbnail - 800</textarea>
             }
         }
 
-        // --- 23. PHOTO / SCANNED PDF -> EDITABLE TEXT (OCR) ---
+        // --- 23. PHOTO / SCANNED PDF -> EDITABLE TEXT (OCR WITH CANVAS ENHANCEMENT) ---
+        async function preprocessOcrBlob(blob) {
+            let bmp = null;
+            try {
+                if (window.createImageBitmap) bmp = await createImageBitmap(blob);
+            } catch (_) {}
+            let w, h, srcCanvas = document.createElement("canvas");
+            if (bmp) {
+                w = bmp.width; h = bmp.height;
+                const scale = w < 1400 ? Math.min(2.2, 2000 / Math.max(w, 1)) : (w > 2600 ? 2600 / w : 1);
+                w = Math.round(w * scale); h = Math.round(h * scale);
+                srcCanvas.width = w; srcCanvas.height = h;
+                const sctx = srcCanvas.getContext("2d", { willReadFrequently: true });
+                sctx.imageSmoothingEnabled = true; sctx.imageSmoothingQuality = "high";
+                sctx.drawImage(bmp, 0, 0, w, h);
+                bmp.close?.();
+            } else {
+                const img = await new Promise((res, rej) => {
+                    const im = new Image();
+                    const u = URL.createObjectURL(blob);
+                    im.onload = () => { URL.revokeObjectURL(u); res(im); };
+                    im.onerror = (e) => { URL.revokeObjectURL(u); rej(e); };
+                    im.src = u;
+                });
+                w = img.naturalWidth || img.width; h = img.naturalHeight || img.height;
+                const scale = w < 1400 ? Math.min(2.2, 2000 / Math.max(w, 1)) : (w > 2600 ? 2600 / w : 1);
+                w = Math.round(w * scale); h = Math.round(h * scale);
+                srcCanvas.width = w; srcCanvas.height = h;
+                const sctx = srcCanvas.getContext("2d", { willReadFrequently: true });
+                sctx.drawImage(img, 0, 0, w, h);
+            }
+            const ctx = srcCanvas.getContext("2d", { willReadFrequently: true });
+            const imgData = ctx.getImageData(0, 0, w, h);
+            const d = imgData.data;
+            const total = w * h;
+            const gray = new Uint8Array(total);
+            let sum = 0;
+            for (let i = 0, p = 0; i < d.length; i += 4, p++) {
+                const g = Math.round(0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]);
+                gray[p] = g;
+                sum += g;
+            }
+            const mean = sum / Math.max(total, 1);
+            const darkBg = mean < 110;
+            // Soft grayscale contrast stretch (preserves anti-aliased Tamil curves & cleans paper background)
+            for (let i = 0; i < total; i++) {
+                let v = darkBg ? (255 - gray[i]) : gray[i];
+                if (v > 210) v = 255;
+                else if (v < 55) v = 0;
+                else v = Math.round(((v - 55) / 155) * 255);
+                const di = i * 4;
+                d[di] = d[di + 1] = d[di + 2] = v; d[di + 3] = 255;
+            }
+            ctx.putImageData(imgData, 0, 0);
+            return await new Promise((res) => srcCanvas.toBlob(res, "image/png", 1.0));
+        }
+
+        async function recognizeWithBestModel(blob, lang, onProg) {
+            const langs = lang.includes("+") ? lang.split("+") : lang;
+            const opts = {
+                logger: (m) => { if (m.status === "recognizing text" && typeof m.progress === "number") onProg(Math.round(m.progress * 100)); }
+            };
+            let worker = null;
+            try {
+                worker = await window.Tesseract.createWorker(langs, 1, opts);
+                await worker.setParameters({ preserve_interword_spaces: "1" });
+                const res = await worker.recognize(blob);
+                await worker.terminate();
+                return (res.data?.text || "").trim();
+            } catch (e) {
+                try { await worker?.terminate(); } catch (_) {}
+                const res = await window.Tesseract.recognize(blob, lang, opts);
+                return (res.data?.text || "").trim();
+            }
+        }
+
         async function runBrowserOcrNow() {
             if (!window.Tesseract) return showToast("⚠️ OCR engine loading, wait 2s...", "info");
             const f = document.getElementById("ocrFileInput").files?.[0];
             if (!f) return showToast("⚠️ Select an image or scanned PDF!", "error");
             const btn = document.getElementById("btnRunOcrNow");
             const out = document.getElementById("ocrOutputText");
-            btn.disabled = true; btn.textContent = "⏳ Scanning Text (OCR)...";
+            const enhance = document.getElementById("ocrEnhanceCheck")?.checked !== false;
+            btn.disabled = true; btn.textContent = "⏳ Cleaning & Scanning Text...";
             out.value = "";
             try {
-                const lang = document.getElementById("ocrLangSelect").value || "eng+tam";
-                let targetBlob = f;
+                const lang = document.getElementById("ocrLangSelect").value || "tam+eng";
                 if (f.name.toLowerCase().endsWith(".pdf")) {
                     if (!ensurePdfJsWorker()) throw new Error("PDF reader loading");
                     const pdf = await window.pdfjsLib.getDocument({ data: await f.arrayBuffer() }).promise;
                     let fullText = "";
-                    for (let i = 1; i <= Math.min(pdf.numPages, 5); i++) {
-                        btn.textContent = `⏳ OCR Page ${i}/${Math.min(pdf.numPages, 5)}...`;
+                    const maxP = Math.min(pdf.numPages, 5);
+                    for (let i = 1; i <= maxP; i++) {
+                        btn.textContent = `⏳ OCR Page ${i}/${maxP}...`;
                         const page = await pdf.getPage(i);
-                        const blob = await renderPdfPageToBlob(page, 2.0, "image/png", 1.0);
-                        const res = await window.Tesseract.recognize(blob, lang);
-                        fullText += `--- Page ${i} ---\n${(res.data?.text || "").trim()}\n\n`;
+                        let blob = await renderPdfPageToBlob(page, 2.2, "image/png", 1.0);
+                        if (enhance) blob = await preprocessOcrBlob(blob);
+                        const pageText = await recognizeWithBestModel(blob, lang, (pct) => {
+                            btn.textContent = `⏳ Page ${i}/${maxP} (${pct}%)...`;
+                        });
+                        fullText += `--- Page ${i} ---\n${pageText}\n\n`;
                     }
                     out.value = fullText.trim();
                 } else {
-                    const res = await window.Tesseract.recognize(targetBlob, lang);
-                    out.value = (res.data?.text || "").trim();
+                    const targetBlob = enhance ? await preprocessOcrBlob(f) : f;
+                    out.value = await recognizeWithBestModel(targetBlob, lang, (pct) => {
+                        btn.textContent = `⏳ Reading Text (${pct}%)...`;
+                    });
                 }
-                showToast("🔍 OCR Text Extracted!", "success");
+                showToast("🔍 Clean OCR Text Extracted!", "success");
             } catch (err) {
                 console.error(err);
                 showToast("⚠️ OCR failed: " + (err.message || "Check image"), "error");
