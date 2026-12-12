@@ -2250,8 +2250,9 @@ YouTube AI SEO &amp; Thumbnail - 800</textarea>
                         </select>
                         <label class="flex items-center gap-2 text-[11px] text-slate-300 select-none cursor-pointer">
                             <input type="checkbox" id="ocrEnhanceCheck" checked class="accent-sky-400 w-4 h-4 rounded" />
-                            <span>✨ Auto-Clean Paper Shadow &amp; Boost Sharpness (போட்டோ தெளிவாக்க)</span>
+                            <span>✨ Auto-Clean Paper Shadow &amp; Boost Sharpness (Offline Fallback)</span>
                         </label>
+                        <div id="ocrEngineBadge" class="text-[11px] text-sky-300/90">⚡ Engine: AI Vision OCR (Cloudflare Worker) + Offline Fallback</div>
                         <button type="button" id="btnRunOcrNow" onclick="runBrowserOcrNow()" class="btn-pro-primary w-full py-3 rounded-xl font-extrabold">🔍 Extract Text (OCR)</button>
                         <textarea id="ocrOutputText" rows="6" placeholder="Extracted text will appear here..." class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-white"></textarea>
                         <div class="grid grid-cols-2 gap-2.5">
@@ -9248,7 +9249,62 @@ YouTube AI SEO &amp; Thumbnail - 800</textarea>
             }
         }
 
-        // --- 23. PHOTO / SCANNED PDF -> EDITABLE TEXT (OCR WITH CANVAS ENHANCEMENT) ---
+        // --- 23. PHOTO / SCANNED PDF -> EDITABLE TEXT (AI VISION OCR + OFFLINE FALLBACK) ---
+        // Paste your deployed Cloudflare Worker URL below (e.g. "https://yuga-ocr.yourname.workers.dev")
+        const YUGA_OCR_WORKER_URL = "https://yuga-ocr.nk9616504.workers.dev";
+
+        async function blobToCompressedJpegBase64(blob, maxDim = 1600) {
+            let bmp = null;
+            try { if (window.createImageBitmap) bmp = await createImageBitmap(blob); } catch (_) {}
+            const canvas = document.createElement("canvas");
+            let w, h;
+            if (bmp) {
+                w = bmp.width; h = bmp.height;
+                const scale = Math.max(w, h) > maxDim ? maxDim / Math.max(w, h) : 1;
+                w = Math.round(w * scale); h = Math.round(h * scale);
+                canvas.width = w; canvas.height = h;
+                canvas.getContext("2d").drawImage(bmp, 0, 0, w, h);
+                bmp.close?.();
+            } else {
+                const img = await new Promise((res, rej) => {
+                    const im = new Image();
+                    const u = URL.createObjectURL(blob);
+                    im.onload = () => { URL.revokeObjectURL(u); res(im); };
+                    im.onerror = (e) => { URL.revokeObjectURL(u); rej(e); };
+                    im.src = u;
+                });
+                w = img.naturalWidth || img.width; h = img.naturalHeight || img.height;
+                const scale = Math.max(w, h) > maxDim ? maxDim / Math.max(w, h) : 1;
+                w = Math.round(w * scale); h = Math.round(h * scale);
+                canvas.width = w; canvas.height = h;
+                canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+            }
+            const dataUrl = canvas.toDataURL("image/jpeg", 0.88);
+            return dataUrl.split(",")[1];
+        }
+
+        async function runAiVisionWorkerOcr(blob, lang) {
+            if (!YUGA_OCR_WORKER_URL) return null;
+            const imageBase64 = await blobToCompressedJpegBase64(blob, 1600);
+            const ctrl = new AbortController();
+            const timer = setTimeout(() => ctrl.abort(), 25000);
+            try {
+                const resp = await fetch(YUGA_OCR_WORKER_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ imageBase64, mimeType: "image/jpeg", lang }),
+                    signal: ctrl.signal
+                });
+                clearTimeout(timer);
+                const data = await resp.json();
+                if (resp.ok && data?.ok && data.text) return data.text;
+                throw new Error(data?.error || `HTTP ${resp.status}`);
+            } catch (err) {
+                clearTimeout(timer);
+                throw err;
+            }
+        }
+
         async function preprocessOcrBlob(blob) {
             let bmp = null;
             try {
@@ -9292,7 +9348,6 @@ YouTube AI SEO &amp; Thumbnail - 800</textarea>
             }
             const mean = sum / Math.max(total, 1);
             const darkBg = mean < 110;
-            // Soft grayscale contrast stretch (preserves anti-aliased Tamil curves & cleans paper background)
             for (let i = 0; i < total; i++) {
                 let v = darkBg ? (255 - gray[i]) : gray[i];
                 if (v > 210) v = 255;
@@ -9305,6 +9360,21 @@ YouTube AI SEO &amp; Thumbnail - 800</textarea>
             return await new Promise((res) => srcCanvas.toBlob(res, "image/png", 1.0));
         }
 
+        function cleanExtractedOcrText(rawText, lang) {
+            if (!rawText) return "";
+            const isTamOnly = lang === "tam";
+            const cleanedLines = rawText.split(/\r?\n/).map((line) => {
+                let s = line.replace(/[|~`^_=<>\[\]{}\\]+/g, " ").replace(/\s{2,}/g, " ").trim();
+                if (isTamOnly) {
+                    s = s.replace(/[A-Za-z£€¥§©®™]+/g, " ").replace(/\s{2,}/g, " ").trim();
+                    const tamChars = (s.match(/[\u0B80-\u0BFF]/g) || []).length;
+                    if (tamChars < 2) return "";
+                }
+                return s;
+            }).filter(Boolean);
+            return cleanedLines.join("\n").trim();
+        }
+
         async function recognizeWithBestModel(blob, lang, onProg) {
             const langs = lang.includes("+") ? lang.split("+") : lang;
             const opts = {
@@ -9313,28 +9383,48 @@ YouTube AI SEO &amp; Thumbnail - 800</textarea>
             let worker = null;
             try {
                 worker = await window.Tesseract.createWorker(langs, 1, opts);
-                await worker.setParameters({ preserve_interword_spaces: "1" });
+                await worker.setParameters({
+                    tessedit_pageseg_mode: "6",
+                    preserve_interword_spaces: "0"
+                });
                 const res = await worker.recognize(blob);
                 await worker.terminate();
-                return (res.data?.text || "").trim();
+                return cleanExtractedOcrText(res.data?.text || "", lang);
             } catch (e) {
                 try { await worker?.terminate(); } catch (_) {}
                 const res = await window.Tesseract.recognize(blob, lang, opts);
-                return (res.data?.text || "").trim();
+                return cleanExtractedOcrText(res.data?.text || "", lang);
             }
         }
 
+        async function extractSingleBlobOcr(blob, lang, enhance, onStatus) {
+            if (YUGA_OCR_WORKER_URL) {
+                try {
+                    onStatus("⚡ AI Vision OCR reading...");
+                    const aiText = await runAiVisionWorkerOcr(blob, lang);
+                    if (aiText) return { text: aiText, engine: "AI Vision" };
+                } catch (e) {
+                    console.warn("AI Vision OCR fallback to browser:", e.message);
+                }
+            }
+            if (!window.Tesseract) throw new Error("OCR engine loading, wait 2s");
+            const target = enhance ? await preprocessOcrBlob(blob) : blob;
+            const txt = await recognizeWithBestModel(target, lang, (pct) => onStatus(`⏳ Offline OCR (${pct}%)...`));
+            return { text: txt, engine: "Offline OCR" };
+        }
+
         async function runBrowserOcrNow() {
-            if (!window.Tesseract) return showToast("⚠️ OCR engine loading, wait 2s...", "info");
             const f = document.getElementById("ocrFileInput").files?.[0];
             if (!f) return showToast("⚠️ Select an image or scanned PDF!", "error");
             const btn = document.getElementById("btnRunOcrNow");
             const out = document.getElementById("ocrOutputText");
+            const badge = document.getElementById("ocrEngineBadge");
             const enhance = document.getElementById("ocrEnhanceCheck")?.checked !== false;
-            btn.disabled = true; btn.textContent = "⏳ Cleaning & Scanning Text...";
+            btn.disabled = true; btn.textContent = "⏳ Scanning Text...";
             out.value = "";
             try {
                 const lang = document.getElementById("ocrLangSelect").value || "tam+eng";
+                let usedEngine = "Offline OCR";
                 if (f.name.toLowerCase().endsWith(".pdf")) {
                     if (!ensurePdfJsWorker()) throw new Error("PDF reader loading");
                     const pdf = await window.pdfjsLib.getDocument({ data: await f.arrayBuffer() }).promise;
@@ -9343,21 +9433,19 @@ YouTube AI SEO &amp; Thumbnail - 800</textarea>
                     for (let i = 1; i <= maxP; i++) {
                         btn.textContent = `⏳ OCR Page ${i}/${maxP}...`;
                         const page = await pdf.getPage(i);
-                        let blob = await renderPdfPageToBlob(page, 2.2, "image/png", 1.0);
-                        if (enhance) blob = await preprocessOcrBlob(blob);
-                        const pageText = await recognizeWithBestModel(blob, lang, (pct) => {
-                            btn.textContent = `⏳ Page ${i}/${maxP} (${pct}%)...`;
-                        });
-                        fullText += `--- Page ${i} ---\n${pageText}\n\n`;
+                        const blob = await renderPdfPageToBlob(page, 2.0, "image/png", 1.0);
+                        const r = await extractSingleBlobOcr(blob, lang, enhance, (msg) => { btn.textContent = `Page ${i}/${maxP}: ${msg}`; });
+                        usedEngine = r.engine;
+                        fullText += `--- Page ${i} ---\n${r.text}\n\n`;
                     }
                     out.value = fullText.trim();
                 } else {
-                    const targetBlob = enhance ? await preprocessOcrBlob(f) : f;
-                    out.value = await recognizeWithBestModel(targetBlob, lang, (pct) => {
-                        btn.textContent = `⏳ Reading Text (${pct}%)...`;
-                    });
+                    const r = await extractSingleBlobOcr(f, lang, enhance, (msg) => { btn.textContent = msg; });
+                    usedEngine = r.engine;
+                    out.value = r.text;
                 }
-                showToast("🔍 Clean OCR Text Extracted!", "success");
+                if (badge) badge.textContent = usedEngine === "AI Vision" ? "✅ Extracted via AI Vision OCR (High Accuracy)" : "ℹ️ Extracted via Offline Browser OCR (Add Cloudflare Worker URL for AI Vision)";
+                showToast(`🔍 Text Extracted (${usedEngine})!`, "success");
             } catch (err) {
                 console.error(err);
                 showToast("⚠️ OCR failed: " + (err.message || "Check image"), "error");
