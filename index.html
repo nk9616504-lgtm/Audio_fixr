@@ -291,7 +291,7 @@
             border-color: rgba(56, 189, 248, 0.22) !important;
         }
     </style>
-</head>
+<script src="/_aistudio-iframe.js?v=b4dec409"></script></head>
 <body class="bg-gradient-to-br from-[#070913] via-[#10132e] to-[#070913] min-h-screen text-slate-100 flex flex-col justify-between">
     <!-- TOP SCROLL PROGRESS GLOW LINE -->
     <div id="topScrollProgressBar" class="fixed top-0 left-0 h-[3px] w-0 z-50 bg-gradient-to-r from-amber-400 via-purple-500 to-cyan-400 shadow-[0_0_10px_rgba(168,85,247,0.8)] transition-[width] duration-75"></div>
@@ -691,8 +691,6 @@
                 </button>
             </div>
             </div>
-
-        </div>
 
         <!-- =====================================================================
              MODULE 1: YUGAMUGESH SMART AUDIO & VOICE AI STUDIO (5 USER-FRIENDLY TABS)
@@ -1755,7 +1753,7 @@
                     <div class="bg-[#070914] p-4 rounded-2xl border border-slate-800 space-y-3">
                         <label class="block font-bold text-indigo-300">1. Select File(s) (PDF, Word .docx, TXT, MD, HTML, or Images):</label>
                         <input type="file" id="epubSourceFilesInput" accept=".pdf,.docx,.txt,.md,.html,.htm,.csv,.json,image/*" multiple class="w-full text-slate-300" />
-                        <div class="hidden grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                             <input type="text" id="epubBookTitleInput" placeholder="Book Title (Optional)" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-white" />
                             <input type="text" id="epubAuthorInput" placeholder="Author Name (Optional)" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-white" />
                             <select id="epubLangSelect" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-white">
@@ -2864,7 +2862,7 @@ YouTube AI SEO &amp; Thumbnail - 800</textarea>
                             <i class="fa-solid fa-file-word"></i> <span>Download .DOC</span>
                         </button>
                         <button type="button" onclick="downloadSrtFile()" class="btn-pro-secondary py-3 px-3 rounded-xl text-violet-300 flex items-center justify-center gap-1.5">
-                            <i class="fa-solid fa-Closed-Captioning"></i> <span>Subtitles .SRT</span>
+                            <i class="fa-solid fa-closed-captioning"></i> <span>Subtitles .SRT</span>
                         </button>
                         <button type="button" onclick="shareOnWhatsApp()" class="col-span-2 sm:col-span-1 btn-pro-emerald py-3 px-3 rounded-xl flex items-center justify-center gap-1.5">
                             <i class="fa-brands fa-whatsapp text-sm"></i> <span>WhatsApp</span>
@@ -3811,10 +3809,6 @@ YouTube AI SEO &amp; Thumbnail - 800</textarea>
                 </div>
             </div>
         </div>
-
-        </div>
-
-
 
         <!-- =====================================================================
              YUGAMUGESH AI ACADEMY (8 FREE COURSES + LOGO PDF CERTIFICATE)
@@ -5008,11 +5002,10 @@ YouTube AI SEO &amp; Thumbnail - 800</textarea>
             const btnSp = document.getElementById("viewBtnSpoken");
             const btnAc = document.getElementById("viewBtnAcademy");
 
-            studio.classList.add("hidden");
-            studio.classList.remove("flex");
+            if (studio) { studio.classList.add("hidden"); studio.classList.remove("flex"); }
             const qConvHide = document.getElementById("mainLandingQuickConverter");
             if (qConvHide) qConvHide.classList.add("hidden");
-            yt.classList.add("hidden");
+            if (yt) yt.classList.add("hidden");
             if (dir) { dir.classList.add("hidden"); dir.classList.remove("flex"); }
             if (books) { books.classList.add("hidden"); books.classList.remove("flex"); }
             if (astro) { astro.classList.add("hidden"); astro.classList.remove("flex"); }
@@ -5020,17 +5013,17 @@ YouTube AI SEO &amp; Thumbnail - 800</textarea>
             if (parks) { parks.classList.add("hidden"); parks.classList.remove("flex"); }
             if (academy) { academy.classList.add("hidden"); academy.classList.remove("flex"); }
 
-            btnS.className = "btn-pro-secondary py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2";
-            btnY.className = "btn-pro-secondary py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2";
+            if (btnS) btnS.className = "btn-pro-secondary py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2";
+            if (btnY) btnY.className = "btn-pro-secondary py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2";
             if (btnD) btnD.className = "btn-pro-secondary py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 border-amber-500/30 text-amber-300";
             if (btnB) btnB.className = "btn-pro-secondary py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 border-emerald-500/30 text-emerald-300";
             if (btnA) btnA.className = "btn-pro-secondary py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 border-purple-500/30 text-purple-300";
             if (btnSp) btnSp.className = "btn-pro-secondary py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 border-cyan-500/30 text-cyan-300";
             if (btnAc) btnAc.className = "btn-pro-secondary py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 border-emerald-500/30 text-emerald-300";
 
-            if (view === "youtube") {
+            if (view === "youtube" && yt) {
                 yt.classList.remove("hidden");
-                btnY.className = "btn-pro-danger py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2";
+                if (btnY) btnY.className = "btn-pro-danger py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2";
             } else if (view === "director" && dir) {
                 dir.classList.remove("hidden");
                 dir.classList.add("flex");
@@ -5063,16 +5056,45 @@ YouTube AI SEO &amp; Thumbnail - 800</textarea>
                 const mapId = { youtube: "moduleYoutube", director: "moduleDirector", books: "moduleBooks", astro: "moduleAstro", spoken: "moduleSpoken", parks: "moduleParks", academy: "moduleAcademy" };
                 const tEl = document.getElementById(mapId[view]);
                 if (tEl) setTimeout(() => tEl.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
-            } else {
+            } else if (studio) {
                 studio.classList.remove("hidden");
                 studio.classList.add("flex");
                 const qConv = document.getElementById("mainLandingQuickConverter");
                 if (qConv) qConv.classList.add("hidden");
                 backToStudioToolGrid();
                 backToStudioCategories();
-                btnS.className = "btn-pro-primary py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2";
+                if (btnS) btnS.className = "btn-pro-primary py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2";
             }
         }
+
+        function yugaEscHtml(str) {
+            return String(str == null ? "" : str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+        function yugaEscJsAttr(str) {
+            return String(str == null ? "" : str)
+                .replace(/\\/g, "\\\\")
+                .replace(/'/g, "\\'")
+                .replace(/"/g, "&quot;")
+                .replace(/\r?\n/g, " ");
+        }
+        function safeJsonParseStorage(key, fallback) {
+            try {
+                const raw = localStorage.getItem(key);
+                if (!raw) return fallback;
+                const parsed = JSON.parse(raw);
+                return parsed == null ? fallback : parsed;
+            } catch (_) {
+                return fallback;
+            }
+        }
+        window.yugaEscHtml = yugaEscHtml;
+        window.yugaEscJsAttr = yugaEscJsAttr;
+        window.safeJsonParseStorage = safeJsonParseStorage;
 
         function capitalize(s) {
             return s.charAt(0).toUpperCase() + s.slice(1);
@@ -5095,23 +5117,26 @@ YouTube AI SEO &amp; Thumbnail - 800</textarea>
             if (!f) return showToast("⚠️ Select an audio or video file first!", "error");
             const btn = document.getElementById("btnLandConvertNow");
             btn.disabled = true; btn.textContent = "⏳ Converting...";
+            let actx = null;
             try {
-                const actx = new (window.AudioContext || window.webkitAudioContext)();
+                actx = new (window.AudioContext || window.webkitAudioContext)();
                 const decoded = await actx.decodeAudioData(await f.arrayBuffer());
                 const kbps = [64, 128, 192, 320][Number(document.getElementById("landBitrateSlider").value)] || 128;
-                let blob, ext;
+                let blob, ext, note = "";
                 if (landingConvFmt === "wav") { blob = audioBufferToWavBlob(decoded); ext = "wav"; }
                 else if (landingConvFmt === "ringtone") {
                     const maxFrames = Math.min(decoded.length, decoded.sampleRate * 30);
                     const ringBuf = actx.createBuffer(1, maxFrames, decoded.sampleRate);
                     ringBuf.getChannelData(0).set(decoded.getChannelData(0).subarray(0, maxFrames));
                     blob = encodeBufferWithBitrateToMp3(ringBuf, kbps); ext = "mp3";
-                } else { blob = encodeBufferWithBitrateToMp3(decoded, kbps); ext = landingConvFmt === "ogg" ? "ogg" : "mp3"; }
+                } else if (landingConvFmt === "ogg") {
+                    blob = encodeBufferWithBitrateToMp3(decoded, kbps); ext = "mp3";
+                    note = " (universal MP3)";
+                } else { blob = encodeBufferWithBitrateToMp3(decoded, kbps); ext = "mp3"; }
                 triggerBlobDownload(blob, `yugamugesh-${Date.now()}.${ext}`);
-                actx.close().catch(() => {});
-                showToast(`✅ Converted & Downloaded (.${ext.toUpperCase()})!`, "success");
+                showToast(`✅ Converted & Downloaded (.${ext.toUpperCase()})${note}!`, "success");
             } catch (_) { showToast("⚠️ Conversion failed. Try MP3/WAV/M4A/MP4.", "error"); }
-            finally { btn.disabled = false; btn.textContent = "🔄 Convert & Download"; }
+            finally { if (actx) actx.close().catch(() => {}); btn.disabled = false; btn.textContent = "🔄 Convert & Download"; }
         }
 
         function openMediaStudioCategoryHub() {
@@ -5144,18 +5169,30 @@ YouTube AI SEO &amp; Thumbnail - 800</textarea>
         }
 
         function backToStudioCategories() {
-            document.getElementById("studioCategoriesPrompt").classList.remove("hidden");
-            document.getElementById("studioCategoryBackRow").classList.add("hidden");
-            document.getElementById("studioToolCardsContainer").classList.add("hidden");
+            document.getElementById("studioCategoriesPrompt")?.classList.remove("hidden");
+            document.getElementById("studioCategoryBackRow")?.classList.add("hidden");
+            document.getElementById("studioToolCardsContainer")?.classList.add("hidden");
         }
 
         function filterStudioCategory(cat) {
-            const titles = { audio: "🎵 Audio Tools", video: "🎬 Video Tools", pdf: "📄 PDF Tools", converter: "🔄 Converters", utility: "🧮 Daily Utility & Photo Studio", kdp: "📚 KDP & Author Tools" };
-            document.getElementById("studioCategoriesPrompt").classList.add("hidden");
+            const titles = {
+                audio: "🎵 Audio Tools",
+                musicfx: "🎹 Music & Voice FX",
+                video: "🎬 Video Tools",
+                pdf: "📄 PDF Tools",
+                converter: "🔄 Converters",
+                design: "🎨 Design & Photo Studio",
+                utility: "🧮 Daily Utility & Photo Studio",
+                safety: "🛡️ Safety & Security Tools",
+                life: "🧭 Life, Vastu & Fun Tools",
+                kdp: "📚 KDP & Author Tools"
+            };
+            document.getElementById("studioCategoriesPrompt")?.classList.add("hidden");
             const backRow = document.getElementById("studioCategoryBackRow");
-            backRow.classList.remove("hidden"); backRow.classList.add("flex");
-            document.getElementById("studioActiveCategoryTitle").textContent = titles[cat] || cat;
-            document.getElementById("studioToolCardsContainer").classList.remove("hidden");
+            if (backRow) { backRow.classList.remove("hidden"); backRow.classList.add("flex"); }
+            const titleEl = document.getElementById("studioActiveCategoryTitle");
+            if (titleEl) titleEl.textContent = titles[cat] || cat;
+            document.getElementById("studioToolCardsContainer")?.classList.remove("hidden");
             document.querySelectorAll(".studio-tool-card").forEach(card => {
                 card.classList.toggle("hidden", card.dataset.toolCat !== cat);
             });
@@ -5309,84 +5346,7 @@ YouTube AI SEO &amp; Thumbnail - 800</textarea>
             if (activeBtn) activeBtn.className = "btn-pro-primary px-4 py-2 rounded-xl font-bold";
         }
 
-        function togglePageLanguage() {
-            currentUiLang = currentUiLang === "ta" ? "en" : "ta";
-            const isEn = (currentUiLang === "en");
-            const btn = document.getElementById("pageLangSwitcher");
-            btn.innerHTML = `<i class="fa-solid fa-globe text-indigo-400"></i> <span>${isEn ? "English" : "தமிழ்"}</span>`;
-
-            // Top Nav & Workspace Switcher
-            const vStudio = document.querySelector("#viewBtnStudio span");
-            const vYt = document.querySelector("#viewBtnYoutube span");
-            const vDir = document.querySelector("#viewBtnDirector span");
-            if (vStudio) vStudio.textContent = isEn ? "AI Audio Studio" : "AI ஆடியோ ஸ்டுடியோ";
-            if (vYt) vYt.textContent = isEn ? "YouTube & AI SEO" : "யூடியூப் & AI SEO";
-            if (vDir) vDir.textContent = isEn ? "🎬 Music Director Hub" : "🎬 மியூசிக் டைரக்டர் ஹப்";
-
-            // Hero & Tool Menu Header
-            const heroTitle = document.getElementById("heroTitle");
-            const heroSubtitle = document.getElementById("heroSubtitle");
-            if (heroTitle) heroTitle.textContent = isEn ? "Smart Audio & Voice AI Studio" : "ஸ்மார்ட் ஆடியோ & வாய்ஸ் AI ஸ்டுடியோ";
-            if (heroSubtitle) heroSubtitle.textContent = isEn
-                ? "Translate, Transcribe, Generate Realistic AI Voices (.MP3), Cut, and Export audio in Tamil, English, Hindi, Telugu & Malayalam."
-                : "தமிழ், ஆங்கிலம், இந்தி, தெலுங்கு மற்றும் மலையாள ஆடியோவை பிழையற்ற எழுத்துக்களாகவும் இயற்கையான ஏஐ குரலாகவும் (.MP3) மாற்றும் தளம்.";
-
-            // Studio Tool Grid Cards
-            const toolCardsMap = {
-                tabUpload: isEn ? ["Transcribe", "Audio/Video to Text & SRT"] : ["எழுத்தாக மாற்று", "ஆடியோ/வீடியோ → தமிழ்/ஆங்கிலம்"],
-                tabCutter: isEn ? ["Audio Cutter", "Waveform MP3 & WAV Trim"] : ["ஆடியோ கட்டர்", "MP3 & WAV கட் செய்ய"],
-                tabTts: isEn ? ["AI Voice", "Neural Voiceover (.MP3)"] : ["AI குரல்", "இயற்கையான வாய்ஸ்ஓவர் (.MP3)"],
-                tabVisualizer: isEn ? ["Visualizer", "Lyrical Reels Video Maker"] : ["விஷுவலைசர்", "வரிகளுடன் Reels வீடியோ"],
-                tabRecord: isEn ? ["Live Record", "Speak & Transcribe Live"] : ["நேரடி ரெக்கார்ட்", "பேசி உடனே எழுத்தாக மாற்ற"],
-                tabHookfinder: isEn ? ["🔥 Viral 30s Hook", "Auto Reels Hook Finder"] : ["🔥 30s ஹூக் கண்டறி", "சிறந்த Reels பகுதி தேர்வு"],
-                tabAutoduck: isEn ? ["🎙️ Auto-Duck Mixer", "Voiceover + BGM Mixer"] : ["🎙️ Auto-Duck மிக்சர்", "குரல் + BGM தானாக கலக்க"]
-            };
-            Object.entries(toolCardsMap).forEach(([id, texts]) => {
-                const el = document.getElementById(id);
-                if (!el) return;
-                const spans = el.querySelectorAll("span");
-                if (spans[0]) spans[0].textContent = texts[0];
-                if (spans[1]) spans[1].textContent = texts[1];
-            });
-
-            // How It Works, FAQ & Video Ads Contact Banner
-            const howH2 = document.querySelector("#howItWorks h2");
-            const howP = document.querySelector("#howItWorks p");
-            if (howH2) howH2.textContent = isEn
-                ? "How to Convert Audio to Tamil & Multi-Language Text?"
-                : "ஆடியோவைத் தமிழ் மற்றும் பிற மொழி எழுத்துக்களாக மாற்றுவது எப்படி?";
-            if (howP) howP.textContent = isEn
-                ? "Convert your audio or voice recording into accurate text and AI voiceovers in 3 simple steps."
-                : "வெறும் 3 எளிய படிகளில் உங்கள் ஆடியோ அல்லது குரல் பதிவை உரையாகவும் ஏஐ குரலாகவும் மாற்றலாம்.";
-
-            const faqH2 = document.querySelector("#faqSection h2");
-            if (faqH2) faqH2.textContent = isEn ? "Frequently Asked Questions (FAQ)" : "அடிக்கடி கேட்கப்படும் கேள்விகள் (FAQ)";
-
-            const adsH3 = document.querySelector("#videoAdsContactSection h3");
-            if (adsH3) adsH3.textContent = isEn
-                ? "Want Custom AI Video Ads & Songs for Your Business?"
-                : "உங்கள் பிராண்ட் / பிசினஸுக்கு இதுபோன்ற AI Video Ads & Songs உருவாக்க வேண்டுமா?";
-
-            const admTitle = document.querySelector("#adminApprovalSection span");
-            if (admTitle) admTitle.textContent = isEn
-                ? "🛡️ Studio Admin Panel (User Approvals)"
-                : "🛡️ ஸ்டுடியோ அட்மின் பேனல் (பயனர் அனுமதி)";
-
-            const vBooks = document.querySelector("#viewBtnBooks span");
-            if (vBooks) vBooks.textContent = isEn ? "📚 Kindle Books & Audio" : "📚 கிண்டில் புத்தகங்கள்";
-            const bTitle = document.getElementById("booksSectionTitle");
-            const bSub = document.getElementById("booksSectionSub");
-            if (bTitle) bTitle.textContent = isEn ? "📚 Yugamugesh Kindle Books & Audio Previews" : "📚 யுகமுகேஷ் கிண்டில் புத்தகங்கள் & ஆடியோ";
-            if (bSub) bSub.textContent = isEn
-                ? "Listen to a free audio sample of each book and click Read Full Book on Kindle to read on Amazon."
-                : "புத்தகங்களின் சுருக்கத்தைக் கேட்டு (Free Audio Sample), பிடித்திருந்தால் நேரடியாக Amazon Kindle-ல் முழுப் புத்தகத்தையும் படிக்கலாம்.";
-            const adsSub = document.querySelector("#videoAdsContactSection p");
-            if (adsSub) adsSub.textContent = isEn
-                ? "Need custom AI Video Ads, Tamil/English Voiceovers, or Brand Jingles? Contact us directly!"
-                : "உங்கள் தொழிலுக்கு தனிப்பட்ட AI விளம்பர வீடியோக்கள் & பாடல்கள் செய்ய எங்களைத் தொடர்பு கொள்ளுங்கள்!";
-
-            showToast(isEn ? "🌐 Full page switched to English" : "🌐 முழுப் பக்கமும் தமிழுக்கு மாற்றப்பட்டது", "info");
-        }
+        // Language switcher handled by unified 3-language engine (setPageLanguage / togglePageLanguage)
 
         function openApiKeyModal() {
             const modal = document.getElementById("apiKeyModal");
@@ -5539,10 +5499,11 @@ YouTube AI SEO &amp; Thumbnail - 800</textarea>
                 return [{ blob: fileOrBlob, fileName: fileOrBlob.name || "audio.mp3", offsetSec: 0 }];
             }
 
+            let ctx = null;
             try {
                 const arrayBuf = await fileOrBlob.arrayBuffer();
                 const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                const ctx = new AudioCtx();
+                ctx = new AudioCtx();
                 const decoded = await ctx.decodeAudioData(arrayBuf);
                 const targetRate = 16000;
                 const totalDuration = decoded.duration || 0;
@@ -5605,7 +5566,7 @@ YouTube AI SEO &amp; Thumbnail - 800</textarea>
 
                 source.start(0);
                 const rendered = await offlineCtx.startRendering();
-                ctx.close().catch(() => {});
+                if (ctx) { ctx.close().catch(() => {}); ctx = null; }
 
                 // Split into 28-second chunks so long songs never trigger Whisper repetition loops or timeouts
                 const chunkSec = 28;
@@ -5646,6 +5607,7 @@ YouTube AI SEO &amp; Thumbnail - 800</textarea>
 
                 return chunks.length ? chunks : [{ blob: audioBufferToWavBlob(rendered), fileName: "studio_vocal_16khz.wav", offsetSec: 0 }];
             } catch (e) {
+                if (ctx) { ctx.close().catch(() => {}); ctx = null; }
                 return [{ blob: fileOrBlob, fileName: fileOrBlob.name || "audio.wav", offsetSec: 0 }];
             }
         }
@@ -5723,7 +5685,10 @@ YouTube AI SEO &amp; Thumbnail - 800</textarea>
         }
 
         async function callGroqWhisperWithRotation(audioObj, langCode) {
-            const res = await transcribeSingleChunkWithCompare(audioObj, langCode, false);
+            const normalized = (audioObj && audioObj.blob)
+                ? audioObj
+                : { blob: audioObj, fileName: (audioObj && audioObj.name) || "audio.webm" };
+            const res = await transcribeSingleChunkWithCompare(normalized, langCode, false);
             lastWhisperSegments = res.segments || [];
             return res.text;
         }
@@ -6406,10 +6371,11 @@ YouTube AI SEO &amp; Thumbnail - 800</textarea>
             document.getElementById("cutterWorkspace").classList.remove("hidden");
             document.getElementById("trimmedOutputBox").classList.add("hidden");
 
+            let ctx = null;
             try {
                 const arrayBuf = await file.arrayBuffer();
                 const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                const ctx = new AudioCtx();
+                ctx = new AudioCtx();
                 currentCutterAudioBuffer = await ctx.decodeAudioData(arrayBuf);
                 const dur = Number(currentCutterAudioBuffer.duration.toFixed(1));
                 document.getElementById("startSecInput").value = "0";
@@ -6419,6 +6385,8 @@ YouTube AI SEO &amp; Thumbnail - 800</textarea>
                 showToast(`✅ Loaded waveform (${formatSeconds(dur)})`, "success");
             } catch (err) {
                 showToast("⚠️ Could not decode audio waveform. Please try another MP3/WAV file.", "error");
+            } finally {
+                if (ctx) ctx.close().catch(() => {});
             }
         }
 
@@ -6582,6 +6550,7 @@ YouTube AI SEO &amp; Thumbnail - 800</textarea>
                 const channelSlice = currentCutterAudioBuffer.getChannelData(ch).subarray(startFrame, endFrame);
                 trimmedBuffer.copyToChannel(channelSlice, ch);
             }
+            ctx.close().catch(() => {});
 
             currentTrimmedAudioBuffer = trimmedBuffer;
             currentTrimmedWavBlob = audioBufferToWavBlob(trimmedBuffer);
@@ -6696,6 +6665,7 @@ YouTube AI SEO &amp; Thumbnail - 800</textarea>
                 const fade = Math.min(1, t / 0.08, (durationSec - t) / 0.12);
                 channel[i] = (h1 + h2 + h3 + h4) * 0.25 * syllableEnv * phraseEnv * fade;
             }
+            ctx.close().catch(() => {});
             return encodeAudioBufferToMp3Blob(buffer);
         }
 
@@ -7781,12 +7751,13 @@ YouTube AI SEO &amp; Thumbnail - 800</textarea>
             if (!f) return showToast("⚠️ Select an audio or video file!", "error");
             const btn = document.getElementById("btnConvertAudioNow");
             btn.disabled = true; btn.textContent = "⏳ Converting...";
+            let actx = null;
             try {
-                const actx = new (window.AudioContext || window.webkitAudioContext)();
+                actx = new (window.AudioContext || window.webkitAudioContext)();
                 const decoded = await actx.decodeAudioData(await f.arrayBuffer());
                 const kbpsArr = [64, 128, 192, 320];
                 const kbps = kbpsArr[Number(document.getElementById("convBitrateSlider").value)] || 128;
-                let blob, ext;
+                let blob, ext, note = "";
                 if (selectedConvFormat === "wav") {
                     blob = audioBufferToWavBlob(decoded); ext = "wav";
                 } else if (selectedConvFormat === "ringtone") {
@@ -7795,15 +7766,15 @@ YouTube AI SEO &amp; Thumbnail - 800</textarea>
                     ringBuf.getChannelData(0).set(decoded.getChannelData(0).subarray(0, maxFrames));
                     blob = encodeBufferWithBitrateToMp3(ringBuf, kbps); ext = "mp3";
                 } else if (selectedConvFormat === "ogg") {
-                    blob = encodeBufferWithBitrateToMp3(decoded, kbps); ext = "ogg";
+                    blob = encodeBufferWithBitrateToMp3(decoded, kbps); ext = "mp3";
+                    note = " (universal MP3)";
                 } else {
                     blob = encodeBufferWithBitrateToMp3(decoded, kbps); ext = "mp3";
                 }
                 triggerBlobDownload(blob, `yugamugesh-converted-${Date.now()}.${ext}`);
-                actx.close().catch(() => {});
-                showToast(`✅ Converted & Downloaded (.${ext.toUpperCase()})!`, "success");
+                showToast(`✅ Converted & Downloaded (.${ext.toUpperCase()})${note}!`, "success");
             } catch (_) { showToast("⚠️ Conversion failed. Try MP3/WAV/M4A/MP4.", "error"); }
-            finally { btn.disabled = false; btn.textContent = "🔄 Convert & Download"; }
+            finally { if (actx) actx.close().catch(() => {}); btn.disabled = false; btn.textContent = "🔄 Convert & Download"; }
         }
 
         function convertImageFormatNow() {
@@ -8260,12 +8231,10 @@ YouTube AI SEO &amp; Thumbnail - 800</textarea>
 <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"></Relationships>`);
                 zip.file("word/document.xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
-  <w:body>${paragraphsXml.join("")}<w:sectPr/></w:sectPr>
+  <w:body>${paragraphsXml.join("")}<w:sectPr/></w:body>
 </w:document>`);
 
-                // Fix self-closing sectPr
-                const fixedDoc = (await zip.file("word/document.xml").async("string")).replace("<w:sectPr/></w:sectPr>", "<w:sectPr/>");
-                zip.file("word/document.xml", fixedDoc);
+                // Valid OOXML document body already closed cleanly above
 
                 const docxBlob = await zip.generateAsync({
                     type: "blob",
@@ -10917,6 +10886,9 @@ YouTube AI SEO &amp; Thumbnail - 800</textarea>
           });
         }
 
+        let mdWorkspaceEventsBound = false;
+        let mdSfxNodes = {};
+        let mdReactionLogs = [];
         function enterMdWorkspace(u) {
           mdCurrentUser = u;
           try { localStorage.setItem('yuga_md_active_uid', u.id); } catch (e) {}
@@ -10926,6 +10898,8 @@ YouTube AI SEO &amp; Thumbnail - 800</textarea>
           if (u.approved === false) {
             showToast('✅ Login வெற்றி! உங்கள் கணக்கு Admin Approval-க்காக காத்திருக்கிறது.', 'info');
           }
+          if (!mdWorkspaceEventsBound) {
+            mdWorkspaceEventsBound = true;
           // 4. Song Structure Map Jumps
         document.querySelectorAll('.md-struct-btn').forEach(btn => {
           btn.addEventListener('click', () => {
@@ -10941,7 +10915,6 @@ YouTube AI SEO &amp; Thumbnail - 800</textarea>
         });
 
         // 5. Built-in Web Audio Scene Ambience SFX Mixer (Rain / Ocean / Wind)
-        let mdSfxNodes = {};
         document.getElementById('mdToggleAmbienceBtn').addEventListener('click', () => {
           document.getElementById('mdAmbienceDrawer').classList.toggle('hidden');
         });
@@ -10984,7 +10957,6 @@ YouTube AI SEO &amp; Thumbnail - 800</textarea>
         });
 
         // 6. Director Live Timestamp Reaction Logger
-        let mdReactionLogs = [];
         function logDirectorReaction(tag) {
           const a = document.getElementById('mdHiddenHtmlAudio');
           const sec = (a && a.currentTime) ? Math.floor(a.currentTime) : mdSynthElapsed;
@@ -11068,6 +11040,7 @@ YouTube AI SEO &amp; Thumbnail - 800</textarea>
           });
         });
 
+          }
         loadMdState(); renderMdCategories(); renderMdSongs(); applyMdApprovalState(mdCurrentUser);
         }
 
@@ -11747,7 +11720,7 @@ YouTube AI SEO &amp; Thumbnail - 800</textarea>
         }
         function logAdminActivity(msg) {
           try {
-            const logs = JSON.parse(localStorage.getItem('yuga_admin_logs') || '[]');
+            const logs = safeJsonParseStorage('yuga_admin_logs', []);
             logs.unshift(`[${new Date().toLocaleTimeString()}] ${msg}`);
             localStorage.setItem('yuga_admin_logs', JSON.stringify(logs.slice(0, 20)));
             renderAdminActivityLog();
@@ -11756,7 +11729,7 @@ YouTube AI SEO &amp; Thumbnail - 800</textarea>
         function renderAdminActivityLog() {
           const box = document.getElementById('admActivityLogBox');
           if (!box) return;
-          const logs = JSON.parse(localStorage.getItem('yuga_admin_logs') || '[]');
+          const logs = safeJsonParseStorage('yuga_admin_logs', []);
           box.innerHTML = logs.length ? logs.map(l => `<div>${l}</div>`).join('') : '<div>No recent admin actions yet.</div>';
         }
         function changeAdminPinNow() {
@@ -11870,7 +11843,7 @@ YouTube AI SEO &amp; Thumbnail - 800</textarea>
           const uStat = document.getElementById('admStatUsers');
           if (uStat) uStat.textContent = String(mdUsers.length);
           const bStat = document.getElementById('admStatBooks');
-          if (bStat && typeof kindleBooks !== 'undefined') bStat.textContent = String(kindleBooks.length);
+          if (bStat && typeof mdKindleBooks !== 'undefined') bStat.textContent = String(mdKindleBooks.length);
           renderAdminActivityLog();
           try {
             const cfg = JSON.parse(localStorage.getItem('yuga_site_config') || 'null');
@@ -12956,9 +12929,9 @@ Practice gratitude, meditation, and charity on days ruled by ${rasi.lord}.`;
           <div class="p-2.5 rounded-xl ${m.role === 'ai' ? 'bg-indigo-950/60 border border-indigo-500/30 text-slate-100' : 'bg-emerald-950/50 border border-emerald-500/30 text-emerald-200 ml-6'}">
             <div class="flex items-center justify-between gap-2 mb-0.5">
               <span class="text-[10px] font-extrabold ${m.role === 'ai' ? 'text-cyan-300' : 'text-emerald-300'}">${m.role === 'ai' ? '🤖 AI Coach' : '🧑 You'}</span>
-              ${m.role === 'ai' ? `<button type="button" onclick="speakEnglishPhrase('${m.text.replace(/'/g, "\\'")}', 0.95)" class="text-[10px] text-amber-300 font-bold">🔊 Listen</button>` : ''}
+              ${m.role === 'ai' ? `<button type="button" onclick="speakEnglishPhrase('${yugaEscJsAttr(m.text)}', 0.95)" class="text-[10px] text-amber-300 font-bold">🔊 Listen</button>` : ''}
             </div>
-            <div class="whitespace-pre-wrap">${m.text}</div>
+            <div class="whitespace-pre-wrap">${yugaEscHtml(m.text)}</div>
           </div>
         `).join("");
         box.scrollTop = box.scrollHeight;
@@ -13064,7 +13037,7 @@ Practice gratitude, meditation, and charity on days ruled by ${rasi.lord}.`;
               if (btn) btn.textContent = "⏳ Transcribing Tamil...";
               try {
                 if (typeof callGroqWhisperWithRotation === "function") {
-                  const text = await callGroqWhisperWithRotation(file, "ta");
+                  const text = await callGroqWhisperWithRotation({ blob: file, fileName: "tamil_speech.webm" }, "ta");
                   if (document.getElementById("spTransInput")) document.getElementById("spTransInput").value = text || "";
                 }
               } catch (e) { showToast("⚠️ Whisper Mic error: " + e.message, "error"); }
@@ -13110,8 +13083,8 @@ Practice gratitude, meditation, and charity on days ruled by ${rasi.lord}.`;
           ].map(([lbl, en, cls]) => `
             <div class="bg-[#0b0f1a] p-3 rounded-xl border ${cls.split(' ')[0]} space-y-2">
               <div class="font-extrabold ${cls.split(' ')[1]}">${lbl}</div>
-              <div class="text-white">${en}</div>
-              <button type="button" onclick="speakEnglishPhrase('${String(en).replace(/'/g, "\\'")}', 0.95)" class="btn-pro-secondary px-2.5 py-1 rounded-lg text-[10px] font-bold">🔊 Listen</button>
+              <div class="text-white">${yugaEscHtml(en)}</div>
+              <button type="button" onclick="speakEnglishPhrase('${yugaEscJsAttr(en)}', 0.95)" class="btn-pro-secondary px-2.5 py-1 rounded-lg text-[10px] font-bold">🔊 Listen</button>
             </div>
           `).join("");
         }
@@ -13126,10 +13099,10 @@ Practice gratitude, meditation, and charity on days ruled by ${rasi.lord}.`;
           box.innerHTML = list.map(([en, ta]) => `
             <div class="bg-[#0b0f1a] p-3 rounded-xl border border-slate-800 flex items-center justify-between gap-2">
               <div>
-                <div class="font-extrabold text-white">${en}</div>
-                <div class="text-[11px] text-amber-300 mt-0.5">${ta}</div>
+                <div class="font-extrabold text-white">${yugaEscHtml(en)}</div>
+                <div class="text-[11px] text-amber-300 mt-0.5">${yugaEscHtml(ta)}</div>
               </div>
-              <button type="button" onclick="speakEnglishPhrase('${en.replace(/'/g, "\\'")}', 0.92)" class="btn-pro-secondary px-3 py-1.5 rounded-lg text-[11px] font-bold shrink-0">🔊 Listen</button>
+              <button type="button" onclick="speakEnglishPhrase('${yugaEscJsAttr(en)}', 0.92)" class="btn-pro-secondary px-3 py-1.5 rounded-lg text-[11px] font-bold shrink-0">🔊 Listen</button>
             </div>
           `).join("");
         }
@@ -13333,28 +13306,28 @@ Practice gratitude, meditation, and charity on days ruled by ${rasi.lord}.`;
       function renderExpiryVaultList() {
         const box = document.getElementById("expVaultList");
         if (!box) return;
-        const items = JSON.parse(localStorage.getItem("yuga_expiry_vault") || "[]");
+        const items = safeJsonParseStorage("yuga_expiry_vault", []);
         if (!items.length) { box.innerHTML = '<div class="text-slate-400">இன்னும் எதுவும் சேர்க்கப்படவில்லை.</div>'; return; }
         const now = new Date();
         box.innerHTML = items.map((it, i) => {
           const d = new Date(it.date + "T00:00:00");
           const days = Math.ceil((d - now) / 86400000);
           const badge = days < 0 ? `<span class="text-rose-300 font-extrabold">🔴 Expired (${Math.abs(days)}d ago)</span>` : days <= 15 ? `<span class="text-amber-300 font-extrabold">🟡 ${days} Days Left</span>` : `<span class="text-emerald-300 font-extrabold">🟢 ${days} Days Left</span>`;
-          return `<div class="bg-[#070914] p-3 rounded-xl border border-slate-800 flex items-center justify-between gap-2"><div><div class="font-bold text-white">${it.name}</div><div class="text-[11px] text-slate-400">Expiry: ${it.date} • ${badge}</div></div><button type="button" onclick="deleteExpiryVaultItem(${i})" class="text-rose-400 font-bold">✕</button></div>`;
+          return `<div class="bg-[#070914] p-3 rounded-xl border border-slate-800 flex items-center justify-between gap-2"><div><div class="font-bold text-white">${yugaEscHtml(it.name)}</div><div class="text-[11px] text-slate-400">Expiry: ${yugaEscHtml(it.date)} • ${badge}</div></div><button type="button" onclick="deleteExpiryVaultItem(${i})" class="text-rose-400 font-bold">✕</button></div>`;
         }).join("");
       }
       function addExpiryVaultItem() {
         const name = (document.getElementById("expItemName")?.value || "").trim();
         const date = document.getElementById("expItemDate")?.value;
         if (!name || !date) return showToast("⚠️ பெயர் & Expiry தேதி உள்ளிடவும்!", "error");
-        const items = JSON.parse(localStorage.getItem("yuga_expiry_vault") || "[]");
+        const items = safeJsonParseStorage("yuga_expiry_vault", []);
         items.push({ name, date });
         localStorage.setItem("yuga_expiry_vault", JSON.stringify(items));
         document.getElementById("expItemName").value = "";
         renderExpiryVaultList();
       }
       function deleteExpiryVaultItem(idx) {
-        const items = JSON.parse(localStorage.getItem("yuga_expiry_vault") || "[]");
+        const items = safeJsonParseStorage("yuga_expiry_vault", []);
         items.splice(idx, 1);
         localStorage.setItem("yuga_expiry_vault", JSON.stringify(items));
         renderExpiryVaultList();
@@ -13510,11 +13483,12 @@ Practice gratitude, meditation, and charity on days ruled by ${rasi.lord}.`;
         g.addColorStop(0, "#311068"); g.addColorStop(1, "#070914");
         ctx.fillStyle = g; ctx.fillRect(0, 0, 1080, 1080);
 
+        let actx = null;
         try {
-          const actx = new (window.AudioContext || window.webkitAudioContext)();
+          actx = new (window.AudioContext || window.webkitAudioContext)();
           const buf = await actx.decodeAudioData(await af.arrayBuffer());
           const data = buf.getChannelData(0);
-          const bars = 120, step = Math.floor(data.length / bars);
+          const bars = 120, step = Math.max(1, Math.floor(data.length / bars));
           for (let i = 0; i < bars; i++) {
             let amp = 0;
             for (let j = 0; j < step; j += 16) amp = Math.max(amp, Math.abs(data[i * step + j] || 0));
@@ -13527,7 +13501,9 @@ Practice gratitude, meditation, and charity on days ruled by ${rasi.lord}.`;
             ctx.lineTo(540 + Math.cos(ang) * r2, 490 + Math.sin(ang) * r2);
             ctx.stroke();
           }
-        } catch (_) {}
+        } catch (_) {} finally {
+          if (actx) actx.close().catch(() => {});
+        }
 
         ctx.fillStyle = "#fde68a"; ctx.font = "bold 44px sans-serif"; ctx.textAlign = "center";
         ctx.fillText(title, 540, 920);
@@ -13557,8 +13533,9 @@ Practice gratitude, meditation, and charity on days ruled by ${rasi.lord}.`;
           imgEl = await new Promise(res => { const im = new Image(); im.onload = () => res(im); im.src = URL.createObjectURL(imf); });
         }
         if (btn) { btn.disabled = true; btn.textContent = "⏳ Rendering Video..."; }
+        let actx = null;
         try {
-          const actx = new (window.AudioContext || window.webkitAudioContext)();
+          actx = new (window.AudioContext || window.webkitAudioContext)();
           const dec = await actx.decodeAudioData(await af.arrayBuffer());
           const src = actx.createBufferSource(); src.buffer = dec;
           const analyser = actx.createAnalyser(); analyser.fftSize = 256;
@@ -13570,6 +13547,7 @@ Practice gratitude, meditation, and charity on days ruled by ${rasi.lord}.`;
           const chunks = [];
           rec.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
           rec.onstop = () => {
+            if (actx) { actx.close().catch(() => {}); actx = null; }
             const url = URL.createObjectURL(new Blob(chunks, { type: "video/webm" }));
             if (dl) { dl.href = url; dl.classList.remove("hidden"); }
             if (btn) { btn.disabled = false; btn.textContent = "🎬 Render Talking Avatar Video"; }
@@ -13619,6 +13597,7 @@ Practice gratitude, meditation, and charity on days ruled by ${rasi.lord}.`;
           };
           draw();
         } catch (e) {
+          if (actx) { actx.close().catch(() => {}); actx = null; }
           if (btn) { btn.disabled = false; btn.textContent = "🎬 Render Talking Avatar Video"; }
           showToast("⚠️ Render error: " + e.message, "error");
         }
@@ -13644,13 +13623,24 @@ Practice gratitude, meditation, and charity on days ruled by ${rasi.lord}.`;
           box.innerHTML = `<div class="text-2xl font-extrabold text-teal-300">${Math.round(d)}° — ${info[1]}</div><div class="text-slate-200 mt-1">🏡 வாஸ்து குறிப்பு: <strong>${info[2]}</strong></div>`;
         }
       }
-      function enableLiveVastuCompass() {
+      let vastuCompassBound = false;
+      async function enableLiveVastuCompass() {
         updateVastuDisplay(45);
-        if (window.DeviceOrientationEvent) {
-          window.addEventListener("deviceorientation", (e) => {
-            if (typeof e.alpha === "number") updateVastuDisplay(360 - e.alpha);
-          });
+        if (!window.DeviceOrientationEvent) return showToast("⚠️ Compass sensor unavailable on this device. Use slider below.", "info");
+        try {
+          if (typeof DeviceOrientationEvent.requestPermission === "function") {
+            const perm = await DeviceOrientationEvent.requestPermission();
+            if (perm !== "granted") return showToast("⚠️ Compass sensor permission denied.", "error");
+          }
+          if (!vastuCompassBound) {
+            vastuCompassBound = true;
+            window.addEventListener("deviceorientation", (e) => {
+              if (typeof e.alpha === "number") updateVastuDisplay(360 - e.alpha);
+            });
+          }
           showToast("🧭 Live Compass Activated!", "success");
+        } catch (_) {
+          showToast("⚠️ Compass sensor unavailable. Use manual degree slider.", "info");
         }
       }
 
@@ -13700,7 +13690,7 @@ Practice gratitude, meditation, and charity on days ruled by ${rasi.lord}.`;
         const d20k = new Date(base + 20000 * 86400000).toDateString();
         const box = document.getElementById("msOutputBox");
         box.classList.remove("hidden");
-        box.innerHTML = `<div class="font-extrabold text-amber-300">🎂 ${name} — Special Life Milestones</div><div>🌟 <strong>10,000th Day:</strong> ${d10k}</div><div>🌟 <strong>15,000th Day:</strong> ${d15k}</div><div>🌟 <strong>20,000th Day:</strong> ${d20k}</div>`;
+        box.innerHTML = `<div class="font-extrabold text-amber-300">🎂 ${yugaEscHtml(name)} — Special Life Milestones</div><div>🌟 <strong>10,000th Day:</strong> ${d10k}</div><div>🌟 <strong>15,000th Day:</strong> ${d15k}</div><div>🌟 <strong>20,000th Day:</strong> ${d20k}</div>`;
       }
 
       // 13. Morse Beep Transmitter & Decoder
@@ -13723,8 +13713,11 @@ Practice gratitude, meditation, and charity on days ruled by ${rasi.lord}.`;
         buf.getChannelData(0).set(samples);
         if (downloadWav && typeof audioBufferToWavBlob === "function") {
           const a = document.createElement("a"); a.href = URL.createObjectURL(audioBufferToWavBlob(buf)); a.download = "Secret_Morse.wav"; a.click();
+          actx.close().catch(() => {});
         } else {
-          const s = actx.createBufferSource(); s.buffer = buf; s.connect(actx.destination); s.start();
+          const s = actx.createBufferSource(); s.buffer = buf; s.connect(actx.destination);
+          s.onended = () => actx.close().catch(() => {});
+          s.start();
         }
       }
       function decodeMorseTextNow() {
@@ -13819,7 +13812,7 @@ Practice gratitude, meditation, and charity on days ruled by ${rasi.lord}.`;
       ];
 
       let pkState = "TN", pkCity = "Chennai", pkArea = "ALL", pkFavOnly = false, pkInitDone = false;
-      let pkCommunityList = JSON.parse(localStorage.getItem("yuga_community_parks") || "[]");
+      let pkCommunityList = safeJsonParseStorage("yuga_community_parks", []);
 
       function getAllParksCombined() {
         return [...pkCommunityList, ...BUILTIN_PARKS_DB];
@@ -13870,7 +13863,7 @@ Practice gratitude, meditation, and charity on days ruled by ${rasi.lord}.`;
       function toggleParksFavFilter() { pkFavOnly = !pkFavOnly; renderParksExplorer(); }
 
       function toggleParkFavorite(name) {
-        const favs = new Set(JSON.parse(localStorage.getItem("yuga_fav_parks") || "[]"));
+        const favs = new Set(safeJsonParseStorage("yuga_fav_parks", []));
         if (favs.has(name)) favs.delete(name); else favs.add(name);
         localStorage.setItem("yuga_fav_parks", JSON.stringify([...favs]));
         renderParksExplorer();
@@ -13878,7 +13871,7 @@ Practice gratitude, meditation, and charity on days ruled by ${rasi.lord}.`;
 
       function renderParksExplorer() {
         const all = getAllParksCombined();
-        const favs = new Set(JSON.parse(localStorage.getItem("yuga_fav_parks") || "[]"));
+        const favs = new Set(safeJsonParseStorage("yuga_fav_parks", []));
         const stateParks = all.filter(p => p.state === pkState);
         const cities = [...new Set(stateParks.map(p => p.city))];
         if (!cities.includes(pkCity)) pkCity = cities[0] || "";
@@ -13887,7 +13880,7 @@ Practice gratitude, meditation, and charity on days ruled by ${rasi.lord}.`;
         if (cBox) {
           cBox.innerHTML = cities.map(c => {
             const cnt = stateParks.filter(p => p.city === c).length;
-            return `<button type="button" onclick="selectParksCity('${c.replace(/'/g, "\\'")}')" class="${c === pkCity && !pkFavOnly ? 'btn-pro-primary' : 'btn-pro-secondary'} px-3 py-1.5 rounded-xl font-bold">${c} (${cnt})</button>`;
+            return `<button type="button" onclick="selectParksCity('${yugaEscJsAttr(c)}')" class="${c === pkCity && !pkFavOnly ? 'btn-pro-primary' : 'btn-pro-secondary'} px-3 py-1.5 rounded-xl font-bold">${yugaEscHtml(c)} (${cnt})</button>`;
           }).join("");
         }
 
@@ -13898,7 +13891,7 @@ Practice gratitude, meditation, and charity on days ruled by ${rasi.lord}.`;
           aBox.innerHTML = `<button type="button" onclick="selectParksArea('ALL')" class="${pkArea === 'ALL' ? 'btn-pro-primary' : 'btn-pro-secondary'} px-3 py-1 rounded-lg font-bold">All (${cityParks.length})</button>` +
             areas.map(a => {
               const cnt = cityParks.filter(p => p.area === a).length;
-              return `<button type="button" onclick="selectParksArea('${a.replace(/'/g, "\\'")}')" class="${pkArea === a ? 'btn-pro-primary' : 'btn-pro-secondary'} px-3 py-1 rounded-lg font-bold">${a} (${cnt})</button>`;
+              return `<button type="button" onclick="selectParksArea('${yugaEscJsAttr(a)}')" class="${pkArea === a ? 'btn-pro-primary' : 'btn-pro-secondary'} px-3 py-1 rounded-lg font-bold">${yugaEscHtml(a)} (${cnt})</button>`;
             }).join("");
         }
 
@@ -13914,12 +13907,12 @@ Practice gratitude, meditation, and charity on days ruled by ${rasi.lord}.`;
               return `<div class="bg-[#070914] p-4 rounded-2xl border border-emerald-500/25 flex flex-col justify-between gap-2.5">
                 <div>
                   <div class="flex items-start justify-between gap-2">
-                    <div class="text-sm font-extrabold text-white">${p.name}</div>
-                    <button type="button" onclick="toggleParkFavorite('${p.name.replace(/'/g, "\\'")}')" class="text-base">${isFav ? '❤️' : '🤍'}</button>
+                    <div class="text-sm font-extrabold text-white">${yugaEscHtml(p.name)}</div>
+                    <button type="button" onclick="toggleParkFavorite('${yugaEscJsAttr(p.name)}')" class="text-base">${isFav ? '❤️' : '🤍'}</button>
                   </div>
-                  <div class="text-[11px] text-emerald-300 font-bold mt-0.5">📍 ${p.area}, ${p.city} • ⭐ ${p.rating}</div>
-                  <div class="text-[11px] text-amber-300 mt-0.5">🕒 ${p.time}</div>
-                  <div class="text-[11px] text-slate-400 mt-1">${p.tags}</div>
+                  <div class="text-[11px] text-emerald-300 font-bold mt-0.5">📍 ${yugaEscHtml(p.area)}, ${yugaEscHtml(p.city)} • ⭐ ${yugaEscHtml(p.rating)}</div>
+                  <div class="text-[11px] text-amber-300 mt-0.5">🕒 ${yugaEscHtml(p.time)}</div>
+                  <div class="text-[11px] text-slate-400 mt-1">${yugaEscHtml(p.tags)}</div>
                 </div>
                 <a href="${mapsUrl}" target="_blank" rel="noopener" class="btn-pro-secondary py-1.5 px-3 rounded-xl text-center font-bold border-emerald-500/30 text-emerald-300">📍 Open in Google Maps</a>
               </div>`;
@@ -14149,17 +14142,17 @@ Practice gratitude, meditation, and charity on days ruled by ${rasi.lord}.`;
         const wrap = document.getElementById("yugaRecentToolsWrap");
         const chips = document.getElementById("yugaRecentToolsChips");
         if (!wrap || !chips) return;
-        const rec = JSON.parse(localStorage.getItem("yuga_recent_tools") || "[]");
+        const rec = safeJsonParseStorage("yuga_recent_tools", []);
         if (!rec.length) { wrap.classList.add("hidden"); return; }
         wrap.classList.remove("hidden");
         wrap.classList.add("flex");
-        chips.innerHTML = rec.map(t => `<button type="button" onclick="openStudioTool('${t}')" class="px-2.5 py-1 rounded-lg bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 font-bold hover:bg-indigo-500/35">${t.toUpperCase()}</button>`).join("");
+        chips.innerHTML = rec.map(t => `<button type="button" onclick="openStudioTool('${yugaEscJsAttr(t)}')" class="px-2.5 py-1 rounded-lg bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 font-bold hover:bg-indigo-500/35">${yugaEscHtml(String(t).toUpperCase())}</button>`).join("");
       }
       const _prevOpenStudio2 = window.openStudioTool;
       window.openStudioTool = function(tool) {
         if (typeof _prevOpenStudio2 === "function") _prevOpenStudio2(tool);
         if (tool) {
-          let rec = JSON.parse(localStorage.getItem("yuga_recent_tools") || "[]").filter(x => x !== tool);
+          let rec = safeJsonParseStorage("yuga_recent_tools", []).filter(x => x !== tool);
           rec.unshift(tool);
           localStorage.setItem("yuga_recent_tools", JSON.stringify(rec.slice(0, 4)));
           renderRecentToolsChips();
@@ -15612,7 +15605,7 @@ Practice gratitude, meditation, and charity on days ruled by ${rasi.lord}.`;
         const earned = Object.values(getEarnedCerts()).find(c => c.code === code);
         if (earned) {
             resEl.className = "p-3 rounded-xl border border-emerald-500/40 bg-emerald-500/10 text-emerald-200 font-bold";
-            resEl.innerHTML = `✅ Verified on this device: <strong>${earned.studentName}</strong> — ${earned.courseTitle} (${earned.scorePct}%, ${earned.dateStr})`;
+            resEl.innerHTML = `✅ Verified on this device: <strong>${yugaEscHtml(earned.studentName)}</strong> — ${yugaEscHtml(earned.courseTitle)} (${yugaEscHtml(earned.scorePct)}%, ${yugaEscHtml(earned.dateStr)})`;
         } else if (/^YM-ACAD-2026-[A-Z0-9]{6}$/.test(code)) {
             resEl.className = "p-3 rounded-xl border border-cyan-500/40 bg-cyan-500/10 text-cyan-200 font-bold";
             resEl.innerHTML = `✅ Valid YugaMugesh AI Academy Certificate Format (${code}). Issued by YugaMugesh AI Academy (audio.fixrservice.in).`;
@@ -15684,7 +15677,10 @@ Practice gratitude, meditation, and charity on days ruled by ${rasi.lord}.`;
                 const txt = (card.textContent || "").toLowerCase();
                 card.style.display = (!q || txt.includes(q)) ? "" : "none";
             });
+            const studio = document.getElementById("moduleStudio");
             if (q) {
+                if (studio) { studio.classList.remove("hidden"); studio.classList.add("flex"); }
+                if (typeof backToStudioToolGrid === "function") backToStudioToolGrid();
                 if (typeof searchStudioToolsNow === "function") searchStudioToolsNow(q);
             } else {
                 if (typeof backToStudioCategories === "function") backToStudioCategories();
@@ -16116,28 +16112,7 @@ Practice gratitude, meditation, and charity on days ruled by ${rasi.lord}.`;
 
     <script id="yugaSmartSupportAndPromptScript">
     (function () {
-        // Smart Universal AI Prompt Generator (works directly from natural Tamil / Tanglish / English / Hindi text)
-        window.generateAiPromptNow = function () {
-            const raw = (document.getElementById("pgTopicInput")?.value || "").trim();
-            const out = document.getElementById("pgOutputBox");
-            if (!raw) {
-                if (typeof showToast === "function") showToast("⚠️ முதலில் உங்கள் Idea-வை டைப் பண்ணுங்க!", "error");
-                return;
-            }
-            const low = raw.toLowerCase();
-            let result = "";
-            if (/video|reel|short|film|cinema|ad|promo|வீடியோ|ரீல்ஸ்|படம்|ஷார்ட்/.test(low)) {
-                result = `🎬 READY-TO-USE AI VIDEO / REEL PROMPT:\n\nCreate a realistic vertical 9:16 video based on this concept: "${raw}". Maintain natural lighting, crisp 4K focus, smooth cinematic camera motion, expressive natural acting/lip-sync, and clean modern pacing. Display subtle, readable visual overlays matching each key moment.\n\n🎙️ VOICEOVER / HOOK IDEA:\nOpen with a strong 3-second hook addressing the viewer directly, explain the core benefit clearly in simple conversational Tamil/English, and end with a Save & Share call-to-action.`;
-            } else if (/image|photo|poster|avatar|logo|thumbnail|dp|போட்டோ|போஸ்டர்|படம்|அவதார்/.test(low)) {
-                result = `🖼️ READY-TO-USE AI IMAGE / POSTER PROMPT:\n\nHigh-resolution, clean modern visual design for: "${raw}". Crisp composition, balanced lighting, sharp subject focus, rich natural colors, professional typography if text is requested, zero clutter or distortion, studio-grade 4K quality.`;
-            } else if (/song|music|lyrics|bgm|tune|பாடல்|இசை|மியூசிக்/.test(low)) {
-                result = `🎵 READY-TO-USE AI MUSIC / LYRICS PROMPT:\n\nCompose an original melodic track inspired by: "${raw}". Include warm acoustic/synth instrumentation, emotional verse build-up, catchy chorus hook, clean studio mix, and balanced tempo suitable for vocals and short-form video.`;
-            } else {
-                result = `✨ UNIVERSAL SMART AI PROMPT:\n\nAct as an expert creative director and strategist. Based on my idea: "${raw}" — generate a complete, clear, high-impact output tailored to my exact audience. Keep the language natural, practical, well-structured, and ready to use immediately with a strong opening hook and clear takeaway.`;
-            }
-            if (out) out.value = result;
-            if (typeof showToast === "function") showToast("✨ Pro Prompt Ready!", "success");
-        };
+        // Unified AI Prompt Generator is defined above (uses Category, Tone, Language + Groq AI with smart offline templates)
 
         window.toggleYugaAiSupport = function (open) {
             const m = document.getElementById("yugaAiSupportModal");
