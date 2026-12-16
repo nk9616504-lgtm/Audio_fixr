@@ -6666,11 +6666,16 @@ YouTube AI SEO &amp; Thumbnail - 800</textarea>
                     player.play().catch(() => {});
                     if (autoDownload) triggerBlobDownload(currentGeneratedTtsMp3Blob, `yugamugesh-studio-${Date.now()}.mp3`);
                     return showToast("✅ Studio Neural Voice (.MP3) Ready!", "success");
+                } else {
+                    let errMsg = `HTTP ${pRes.status}`;
+                    try { const ej = await pRes.json(); if (ej?.error) errMsg = ej.error; } catch (_) {}
+                    showToast("⚠️ TTS Server: " + errMsg.slice(0, 120), "error");
                 }
-            } catch (_) {}
+            } catch (err) {
+                showToast("⚠️ TTS Network: " + (err?.message || "Failed"), "error");
+            }
 
             // Graceful fallback to Browser Neural SpeechSynthesis (zero fake sine-wave!)
-            showToast("🗣️ Playing Browser Neural Voice! Add ELEVEN_KEY in Cloudflare or ⚡ AI Keys for .MP3 download.", "info");
             speakTtsLive();
             currentGeneratedTtsMp3Blob = null;
         }
@@ -15889,7 +15894,7 @@ Practice gratitude, meditation, and charity on days ruled by ${rasi.lord}.`;
                 bass.type = "peaking";
                 bass.frequency.value = 155;
                 bass.Q.value = 1.1;
-                bass.gain.value = depthAmt * 7.0;
+                bass.gain.value = depthAmt * 3.0;
 
                 const antiNasal = offCtx.createBiquadFilter();
                 antiNasal.type = "peaking";
@@ -15901,7 +15906,7 @@ Practice gratitude, meditation, and charity on days ruled by ${rasi.lord}.`;
                 presence.type = "peaking";
                 presence.frequency.value = 3200;
                 presence.Q.value = 1.0;
-                presence.gain.value = clarityAmt * 4.5;
+                presence.gain.value = clarityAmt * 5.0;
 
                 const comp = offCtx.createDynamicsCompressor();
                 comp.threshold.value = -22;
