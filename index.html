@@ -16263,5 +16263,178 @@ Practice gratitude, meditation, and charity on days ruled by ${rasi.lord}.`;
 })();
 </script>
 
+
+<!-- GPay-Style Download Reward Gift Box (Cuelinks cid=340884) -->
+<style>
+  @keyframes ymGiftBounce { 0%,100%{transform:translateY(0) scale(1)} 50%{transform:translateY(-8px) scale(1.04)} }
+  @keyframes ymPopIn { from{opacity:0;transform:scale(0.88)} to{opacity:1;transform:scale(1)} }
+  #ymRewardOverlay {
+    display:none; position:fixed; inset:0; z-index:99999;
+    background:rgba(15,23,42,0.82); backdrop-filter:blur(6px);
+    align-items:center; justify-content:center; padding:16px;
+    font-family:system-ui,-apple-system,sans-serif;
+  }
+  #ymRewardOverlay.open { display:flex; }
+  .ym-rw-card {
+    position:relative; width:100%; max-width:340px; border-radius:24px;
+    overflow:hidden; animation:ymPopIn 0.28s ease-out;
+    box-shadow:0 24px 60px rgba(0,0,0,0.5);
+  }
+  .ym-rw-close {
+    position:absolute; top:12px; right:12px; z-index:5;
+    width:32px; height:32px; border-radius:50%; border:none;
+    background:rgba(15,23,42,0.65); color:#fff; font-size:18px;
+    font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:center;
+  }
+  .ym-gift-stage {
+    background:linear-gradient(145deg,#4f46e5 0%,#7c3aed 55%,#ec4899 100%);
+    color:#fff; text-align:center; padding:34px 22px 28px; cursor:pointer;
+  }
+  .ym-gift-box {
+    font-size:74px; line-height:1; display:inline-block;
+    animation:ymGiftBounce 1.4s ease-in-out infinite;
+    filter:drop-shadow(0 12px 20px rgba(0,0,0,0.35));
+  }
+  .ym-offer-stage {
+    display:none; background:#fff; color:#0f172a; text-align:center;
+  }
+  .ym-offer-banner {
+    padding:26px 20px 22px; color:#fff;
+    background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);
+  }
+  .ym-offer-brand {
+    display:inline-block; background:#fff; color:#4f46e5;
+    font-size:12px; font-weight:800; padding:4px 14px; border-radius:999px;
+    margin-top:-14px; box-shadow:0 4px 12px rgba(0,0,0,0.12);
+  }
+  .ym-offer-body { padding:16px 22px 24px; }
+  .ym-offer-title { font-size:18px; font-weight:800; line-height:1.3; margin:8px 0 12px; }
+  .ym-offer-exp {
+    font-size:12px; font-weight:700; color:#dc2626;
+    border-top:2px dashed #e2e8f0; padding-top:12px; margin-bottom:14px;
+  }
+  .ym-redeem-btn {
+    display:block; width:100%; background:#4f46e5; color:#fff;
+    text-decoration:none; font-weight:800; font-size:15px;
+    padding:12px; border-radius:14px; transition:0.15s;
+  }
+  .ym-redeem-btn:hover { background:#4338ca; }
+</style>
+
+<div id="ymRewardOverlay">
+  <div class="ym-rw-card">
+    <button type="button" class="ym-rw-close" onclick="ymCloseReward()" aria-label="Close">&times;</button>
+
+    <div id="ymGiftStage" class="ym-gift-stage" onclick="ymOpenGift()">
+      <div style="font-size:12px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;opacity:0.9;margin-bottom:12px;">Download Complete!</div>
+      <div class="ym-gift-box">&#127873;</div>
+      <div style="font-size:20px;font-weight:800;margin-top:14px;">You Unlocked a Bonus Deal!</div>
+      <div style="font-size:13px;opacity:0.9;margin-top:6px;">Tap the gift box to reveal your reward</div>
+      <div style="margin-top:18px;display:inline-block;background:rgba(255,255,255,0.22);border:1px solid rgba(255,255,255,0.4);padding:8px 18px;border-radius:999px;font-size:12px;font-weight:800;">Tap to Open &#10024;</div>
+    </div>
+
+    <div id="ymOfferStage" class="ym-offer-stage">
+      <div id="ymOfferBanner" class="ym-offer-banner">
+        <div id="ymOfferEmoji" style="font-size:44px;margin-bottom:6px;">&#127911;</div>
+        <div id="ymOfferTag" style="font-size:13px;font-weight:800;color:#fde047;">EXCLUSIVE CREATOR OFFER</div>
+      </div>
+      <div id="ymOfferBrand" class="ym-offer-brand">Realme India</div>
+      <div class="ym-offer-body">
+        <div id="ymOfferTitle" class="ym-offer-title">Save Big on Creator 5G Phones &amp; Earbuds!</div>
+        <div class="ym-offer-exp">Limited Time Offer &bull; Verified Partner</div>
+        <a id="ymOfferLink" class="ym-redeem-btn" href="#" target="_blank" rel="noopener">Redeem Now &rarr;</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const YM_OFFERS = [
+    {
+      brand: "Realme India Store",
+      emoji: "\uD83C\uDFA7",
+      tag: "CREATOR 5G & EARBUDS",
+      title: "Grab Creator 5G Smartphones & Earbuds at Launch Deals!",
+      url: "https://linksredirect.com/?cid=340884&source=linkkit&url=https%3A%2F%2Fwww.realme.com%2Fin%2F"
+    },
+    {
+      brand: "OPPO India Store",
+      emoji: "\uD83D\uDCF8",
+      tag: "AI CAMERA PHONES",
+      title: "Extra Savings on OPPO Reno & AI 5G Smartphones!",
+      url: "https://linksredirect.com/?cid=340884&source=linkkit&url=https%3A%2F%2Fwww.oppo.com%2Fin%2Fstore"
+    },
+    {
+      brand: "AJIO Gram Fashion",
+      emoji: "\uD83D\uDC55",
+      tag: "TRENDING STYLES",
+      title: "Unlock Exclusive Deals on AJIO Ethnic & Casual Styles!",
+      url: "https://linksredirect.com/?cid=340884&source=linkkit&url=https%3A%2F%2Fajiogram.ajio.com%2F"
+    },
+    {
+      brand: "AliExpress Creator Gear",
+      emoji: "\uD83C\uDF99\uFE0F",
+      tag: "MICS & STUDIO LIGHTS",
+      title: "Studio Mics, Ring Lights & Tripods at Special Prices!",
+      url: "https://linksredirect.com/?cid=340884&source=linkkit&url=https%3A%2F%2Fbest.aliexpress.com%2F"
+    },
+    {
+      brand: "BigRock Domains",
+      emoji: "\uD83C\uDF10",
+      tag: "LAUNCH YOUR WEBSITE",
+      title: "Get .in / .com Domains & Cloud Hosting Discounts!",
+      url: "https://linksredirect.com/?cid=340884&source=linkkit&url=https%3A%2F%2Fwww.bigrock.in"
+    },
+    {
+      brand: "Udacity AI Academy",
+      emoji: "\uD83C\uDF93",
+      tag: "AI & CODING SKILLS",
+      title: "Explore Job-Ready AI & Tech Nanodegree Offers!",
+      url: "https://linksredirect.com/?cid=340884&source=linkkit&url=https%3A%2F%2Fwww.udacity.com%2F"
+    }
+  ];
+
+  let ymLastShown = 0;
+  function showGiftModal() {
+    const now = Date.now();
+    if (now - ymLastShown < 8000) return;
+    ymLastShown = now;
+    const o = YM_OFFERS[Math.floor(Math.random() * YM_OFFERS.length)];
+    document.getElementById("ymOfferEmoji").textContent = o.emoji;
+    document.getElementById("ymOfferTag").textContent = o.tag;
+    document.getElementById("ymOfferBrand").textContent = o.brand;
+    document.getElementById("ymOfferTitle").textContent = o.title;
+    document.getElementById("ymOfferLink").href = o.url;
+    document.getElementById("ymGiftStage").style.display = "block";
+    document.getElementById("ymOfferStage").style.display = "none";
+    document.getElementById("ymRewardOverlay").classList.add("open");
+  }
+
+  window.ymOpenGift = function () {
+    document.getElementById("ymGiftStage").style.display = "none";
+    document.getElementById("ymOfferStage").style.display = "block";
+  };
+
+  window.ymCloseReward = function () {
+    document.getElementById("ymRewardOverlay").classList.remove("open");
+  };
+
+  const origAnchorClick = HTMLAnchorElement.prototype.click;
+  HTMLAnchorElement.prototype.click = function () {
+    const res = origAnchorClick.apply(this, arguments);
+    if (this.hasAttribute("download") || this.download) {
+      setTimeout(showGiftModal, 550);
+    }
+    return res;
+  };
+
+  document.addEventListener("click", function (e) {
+    const a = e.target && e.target.closest ? e.target.closest("a[download]") : null;
+    if (a) setTimeout(showGiftModal, 550);
+  });
+})();
+</script>
+
 </body>
 </html>
