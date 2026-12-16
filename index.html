@@ -188,17 +188,62 @@
         transition: background 0.35s ease, color 0.25s ease;
       }
       body.yuga-theme-light {
-        background-color: #f8fafc !important;
-        background-image: radial-gradient(ellipse 70% 45% at 20% 10%, rgba(99,102,241,0.09), transparent 60%) !important;
+        background-color: #f1f5f9 !important;
+        background-image: radial-gradient(ellipse 70% 45% at 20% 10%, rgba(99,102,241,0.08), transparent 60%) !important;
         color: #0f172a !important;
       }
-      body.yuga-theme-light .glass-card {
-        background: rgba(255, 255, 255, 0.88) !important;
+      body.yuga-theme-light header,
+      body.yuga-theme-light aside,
+      body.yuga-theme-light #l2LeftRail {
+        background: rgba(255, 255, 255, 0.96) !important;
+        border-color: #cbd5e1 !important;
         color: #0f172a !important;
-        border-color: rgba(99, 102, 241, 0.22) !important;
+      }
+      body.yuga-theme-light .glass-card,
+      body.yuga-theme-light .bg-\[\#161b22\],
+      body.yuga-theme-light .bg-\[\#0f172a\],
+      body.yuga-theme-light .bg-\[\#0b0e20\],
+      body.yuga-theme-light .bg-\[\#121417\],
+      body.yuga-theme-light .bg-\[\#1c1f24\],
+      body.yuga-theme-light .bg-\[\#111829\],
+      body.yuga-theme-light .bg-\[\#090d16\],
+      body.yuga-theme-light .bg-slate-900,
+      body.yuga-theme-light .bg-slate-950,
+      body.yuga-theme-light .bg-slate-800 {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        border-color: #cbd5e1 !important;
+        box-shadow: 0 4px 16px -6px rgba(15, 23, 42, 0.08) !important;
+      }
+      body.yuga-theme-light .btn-pro-secondary {
+        background: #f1f5f9 !important;
+        color: #0f172a !important;
+        border-color: #cbd5e1 !important;
+      }
+      body.yuga-theme-light .btn-pro-primary,
+      body.yuga-theme-light .bg-indigo-600,
+      body.yuga-theme-light .bg-emerald-600 {
+        color: #ffffff !important;
+      }
+      body.yuga-theme-light #ymCreditsBtn {
+        background: #fef3c7 !important;
+        color: #92400e !important;
+        border-color: #f59e0b !important;
+      }
+      body.yuga-theme-light input,
+      body.yuga-theme-light textarea,
+      body.yuga-theme-light select {
+        background: #f8fafc !important;
+        color: #0f172a !important;
+        border-color: #cbd5e1 !important;
       }
       body.yuga-theme-light .text-white { color: #0f172a !important; }
-      body.yuga-theme-light .text-slate-300, body.yuga-theme-light .text-slate-400 { color: #475569 !important; }
+      body.yuga-theme-light .btn-pro-primary.text-white,
+      body.yuga-theme-light .bg-indigo-600.text-white,
+      body.yuga-theme-light .bg-emerald-600.text-white { color: #ffffff !important; }
+      body.yuga-theme-light .text-slate-200,
+      body.yuga-theme-light .text-slate-300,
+      body.yuga-theme-light .text-slate-400 { color: #475569 !important; }
       body.yuga-theme-gold {
         background-color: #0b0704 !important;
         background-image:
@@ -335,12 +380,8 @@
             <button type="button" onclick="l2RailSelect(this);switchView('academy')" class="l2-rail-btn w-full py-2 rounded-xl text-slate-400 hover:bg-slate-800/60 hover:text-white flex flex-col items-center gap-1 text-[10px] font-semibold transition">
                 <i class="fa-solid fa-graduation-cap text-sm"></i><span>Courses</span>
             </button>
-            <button type="button" onclick="l2RailSelect(this);switchView('books')" class="l2-rail-btn w-full py-2 rounded-xl text-slate-400 hover:bg-slate-800/60 hover:text-white flex flex-col items-center gap-1 text-[10px] font-semibold transition">
-                <i class="fa-solid fa-book-open text-sm"></i><span>Books</span>
-            </button>
-            <button type="button" onclick="l2RailSelect(this);switchView('astro')" class="l2-rail-btn w-full py-2 rounded-xl text-slate-400 hover:bg-slate-800/60 hover:text-white flex flex-col items-center gap-1 text-[10px] font-semibold transition">
-                <i class="fa-solid fa-star-and-crescent text-sm"></i><span>Astro</span>
-            </button>
+            
+            
             <button type="button" onclick="l2RailSelect(this);switchView('spoken')" class="l2-rail-btn w-full py-2 rounded-xl text-slate-400 hover:bg-slate-800/60 hover:text-white flex flex-col items-center gap-1 text-[10px] font-semibold transition">
                 <i class="fa-solid fa-comments text-sm"></i><span>Spoken</span>
             </button>
@@ -380,8 +421,8 @@
                 <a href="#uploadSection" onclick="switchView('studio')" class="hover:text-indigo-400 transition">Studio Tool</a>
                 <a href="#youtubeSection" onclick="switchView('youtube')" class="hover:text-red-400 transition">YouTube &amp; SEO</a>
                 <a href="#musicDirectorSection" onclick="switchView('director')" class="hover:text-amber-400 transition font-bold text-amber-300">🎬 Director Hub</a>
-                <a href="#booksSection" onclick="switchView('books')" class="hover:text-emerald-400 transition font-bold text-emerald-300">📚 Books</a>
-                <a href="#astroSection" onclick="switchView('astro')" class="hover:text-purple-400 transition font-bold text-purple-300">🔮 Astro</a>
+                
+                
                 <a href="#spokenSection" onclick="switchView('spoken')" class="hover:text-cyan-400 transition font-bold text-cyan-300">🗣️ Spoken English</a>
                 <a href="#moduleAcademy" onclick="switchView('academy')" class="hover:text-emerald-400 transition font-bold text-emerald-300">🎓 Free AI Courses</a>
                 <a href="#howItWorks" class="hover:text-indigo-400 transition">How It Works</a>
@@ -393,7 +434,8 @@
             <!-- Action Buttons (What's New Bell, Language, PWA App) -->
             <div class="flex flex-wrap items-center gap-1.5">
                 <button type="button" onclick="openQuickJumpSearch()" id="quickJumpBtn" title="Quick Search" class="btn-pro-secondary px-2.5 py-2 rounded-xl text-xs font-bold">🔍</button>
-                <button type="button" onclick="cyclePremierTheme()" id="themeCycleBtn" title="Switch Theme" class="btn-pro-secondary px-2.5 py-2 rounded-xl text-xs font-bold">🎨</button>
+                <button type="button" onclick="cyclePremierTheme()" id="themeCycleBtn" title="Switch Light / Dark View" class="btn-pro-secondary px-2.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1"><span id="themeCycleIcon">🌙</span><span class="hidden sm:inline" id="themeCycleText">Dark</span></button>
+                <button type="button" onclick="openCreditsModal()" id="ymCreditsBtn" title="Studio Credits & Pro Pass" class="px-2.5 py-2 rounded-xl text-xs font-extrabold bg-amber-500/15 border border-amber-400/40 text-amber-300 hover:bg-amber-500/25 flex items-center gap-1 whitespace-nowrap">⚡ <span id="ymCreditsBadge">10</span></button>
                 <button type="button" onclick="toggleFocusMode()" id="focusModeBtn" title="Focus Mode" class="btn-pro-secondary px-2.5 py-2 rounded-xl text-xs font-bold hidden sm:inline-flex">⛶</button>
                 <button type="button" onclick="openWhatsNewModal()" id="whatsNewBtn" title="What's New" class="relative btn-pro-secondary px-2.5 py-2 rounded-xl text-xs font-bold flex items-center">
                     <span>🔔</span>
@@ -408,9 +450,7 @@
                 <button type="button" onclick="installPwaApp()" id="pwaInstallBtn" class="btn-pro-primary px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
                     <i class="fa-solid fa-mobile-screen-button"></i> <span>App</span>
                 </button>
-                <button type="button" onclick="switchView('parks')" id="viewBtnParks" class="btn-pro-secondary px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold flex items-center gap-1 whitespace-nowrap border-emerald-500/40 text-emerald-300 hover:border-emerald-400">
-                    <span>🌳</span> <span>Parks &amp; Trips</span>
-                </button>
+                
             </div>
         </div>
     </header>
@@ -431,12 +471,12 @@
                 <button type="button" onclick="toggleFlowSidebar(false);switchView('director')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-[#1c1f24] text-left"><span>🎬</span><span>Music Director Hub</span></button>
                 <button type="button" onclick="toggleFlowSidebar(false);switchView('studio');openStudioTool('tts')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-[#1c1f24] text-left"><span>🗣️</span><span>AI Voice Studio</span></button>
                 <button type="button" onclick="toggleFlowSidebar(false);switchView('spoken')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-[#1c1f24] text-left"><span>💬</span><span>AI Spoken English</span></button>
-                <button type="button" onclick="toggleFlowSidebar(false);switchView('astro')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-[#1c1f24] text-left"><span>🔮</span><span>Tamil Astro &amp; Jathagam</span></button>
+                
                 <button type="button" onclick="toggleFlowSidebar(false);switchView('academy')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-[#1c1f24] text-left"><span>🎓</span><span>Student AI Courses (8 Free)</span></button>
-                <button type="button" onclick="toggleFlowSidebar(false);switchView('books')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-[#1c1f24] text-left"><span>📚</span><span>Kindle Books Showcase</span></button>
+                
                 <button type="button" onclick="toggleFlowSidebar(false);switchView('studio');openStudioTool('pdfunlock')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-[#1c1f24] text-left"><span>🔓</span><span>Unlock PDF &amp; KDP Tools</span></button>
                 <button type="button" onclick="toggleFlowSidebar(false);switchView('youtube')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-[#1c1f24] text-left"><span>▶️</span><span>YouTube &amp; AI SEO</span></button>
-                <button type="button" onclick="toggleFlowSidebar(false);switchView('parks')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-[#1c1f24] text-left"><span>🌳</span><span>TN &amp; Mumbai Parks</span></button>
+                
                 <div class="border-t border-slate-800 my-2 pt-2 text-[10px] uppercase tracking-wider text-slate-500 px-3">Info &amp; Policy</div>
                 <a href="#howItWorks" onclick="toggleFlowSidebar(false)" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-[#1c1f24] text-left"><span>💡</span><span>How It Works</span></a>
                 <a href="#faqSection" onclick="toggleFlowSidebar(false)" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-[#1c1f24] text-left"><span>❓</span><span>FAQ</span></a>
@@ -491,7 +531,7 @@
                 <button type="button" onclick="l2PillFilter('all', this)" class="l2-pill shrink-0 px-3.5 py-1.5 rounded-full bg-sky-500/20 border border-sky-400/60 text-sky-200 transition">All</button>
                 <button type="button" onclick="l2PillFilter('voice', this)" class="l2-pill shrink-0 px-3.5 py-1.5 rounded-full bg-[#161b22] border border-slate-700/70 text-slate-300 hover:border-sky-400/50 transition">🎙️ Creator Voice</button>
                 <button type="button" onclick="l2PillFilter('tts', this)" class="l2-pill shrink-0 px-3.5 py-1.5 rounded-full bg-[#161b22] border border-slate-700/70 text-slate-300 hover:border-sky-400/50 transition">🗣️ AI Voiceover</button>
-                <button type="button" onclick="l2PillFilter('books', this)" class="l2-pill shrink-0 px-3.5 py-1.5 rounded-full bg-[#161b22] border border-slate-700/70 text-slate-300 hover:border-sky-400/50 transition">📚 eBooks &amp; Kindle</button>
+                
                 <button type="button" onclick="l2PillFilter('academy', this)" class="l2-pill shrink-0 px-3.5 py-1.5 rounded-full bg-[#161b22] border border-slate-700/70 text-slate-300 hover:border-sky-400/50 transition">🎓 Free Courses</button>
                 <button type="button" onclick="l2PillFilter('spoken', this)" class="l2-pill shrink-0 px-3.5 py-1.5 rounded-full bg-[#161b22] border border-slate-700/70 text-slate-300 hover:border-sky-400/50 transition">💬 Spoken English</button>
                 <button type="button" onclick="l2PillFilter('astro', this)" class="l2-pill shrink-0 px-3.5 py-1.5 rounded-full bg-[#161b22] border border-slate-700/70 text-slate-300 hover:border-sky-400/50 transition">🔮 Astrology</button>
@@ -533,14 +573,7 @@
                     <button type="button" onclick="switchView('studio');openStudioTool('tts')" class="btn-pro-primary w-full py-2 rounded-xl text-xs font-extrabold">Generate</button>
                 </div>
 
-                <div class="bg-[#161b22] border border-slate-700/70 rounded-2xl p-3.5 flex flex-col justify-between gap-2.5">
-                    <div class="space-y-1.5">
-                        <span class="w-9 h-9 rounded-xl bg-sky-500/15 text-sky-300 flex items-center justify-center text-base">🔮</span>
-                        <h3 class="text-sm font-extrabold text-white">Tamil Astro &amp; Jathagam</h3>
-                        <p class="text-[11px] text-slate-400 leading-relaxed">Free horoscope, 10 Porutham &amp; Live Vastu Compass.</p>
-                    </div>
-                    <button type="button" onclick="switchView('astro')" class="btn-pro-primary w-full py-2 rounded-xl text-xs font-extrabold">Analyze</button>
-                </div>
+
 
                 <div class="bg-[#161b22] border border-slate-700/70 rounded-2xl p-3.5 flex flex-col justify-between gap-2.5">
                     <div class="space-y-1.5">
@@ -581,23 +614,9 @@
                     <button type="button" onclick="switchView('youtube')" class="btn-pro-primary w-full py-2 rounded-xl text-xs font-extrabold">Open SEO</button>
                 </div>
 
-                <div class="bg-[#161b22] border border-slate-700/70 rounded-2xl p-3.5 flex flex-col justify-between gap-2.5">
-                    <div class="space-y-1.5">
-                        <span class="w-9 h-9 rounded-xl bg-teal-500/15 text-teal-300 flex items-center justify-center text-base">📚</span>
-                        <h3 class="text-sm font-extrabold text-white">Kindle Books &amp; Audio</h3>
-                        <p class="text-[11px] text-slate-400 leading-relaxed">Published Tamil &amp; English Kindle books with audio preview.</p>
-                    </div>
-                    <button type="button" onclick="switchView('books')" class="btn-pro-primary w-full py-2 rounded-xl text-xs font-extrabold">Read Books</button>
-                </div>
 
-                <div class="bg-[#161b22] border border-slate-700/70 rounded-2xl p-3.5 flex flex-col justify-between gap-2.5">
-                    <div class="space-y-1.5">
-                        <span class="w-9 h-9 rounded-xl bg-teal-500/15 text-teal-300 flex items-center justify-center text-base">🌳</span>
-                        <h3 class="text-sm font-extrabold text-white">TN &amp; Mumbai Parks</h3>
-                        <p class="text-[11px] text-slate-400 leading-relaxed">Find city parks, timings &amp; 1-click Google Maps directions.</p>
-                    </div>
-                    <button type="button" onclick="switchView('parks')" class="btn-pro-primary w-full py-2 rounded-xl text-xs font-extrabold">Find Parks</button>
-                </div>
+
+
 
                 <div class="bg-[#161b22] border border-slate-700/70 rounded-2xl p-3.5 flex flex-col justify-between gap-2.5">
                     <div class="space-y-1.5">
@@ -641,14 +660,8 @@
                     <span class="w-11 h-11 rounded-2xl bg-amber-500/15 text-amber-400 border border-amber-500/25 flex items-center justify-center text-xl"><i class="fa-solid fa-compact-disc"></i></span>
                     <span>🎬 Music Director Hub</span>
                 </button>
-                <button type="button" onclick="switchView('books')" id="viewBtnBooks" class="yuga-hub-btn-shine btn-pro-secondary py-4 px-3 rounded-2xl text-xs font-extrabold flex flex-col items-center justify-center text-center gap-2 min-h-[104px]">
-                    <span class="w-11 h-11 rounded-2xl bg-emerald-500/15 text-emerald-400 border border-emerald-500/25 flex items-center justify-center text-xl"><i class="fa-solid fa-book-open"></i></span>
-                    <span>📚 Kindle Books &amp; Audio</span>
-                </button>
-                <button type="button" onclick="switchView('astro')" id="viewBtnAstro" class="yuga-hub-btn-shine btn-pro-secondary py-4 px-3 rounded-2xl text-xs font-extrabold flex flex-col items-center justify-center text-center gap-2 min-h-[104px]">
-                    <span class="w-11 h-11 rounded-2xl bg-purple-500/15 text-purple-300 border border-purple-500/25 flex items-center justify-center text-xl"><i class="fa-solid fa-moon"></i></span>
-                    <span>🔮 Tamil Astro &amp; Jothidam</span>
-                </button>
+                
+                
                 <button type="button" onclick="switchView('spoken')" id="viewBtnSpoken" class="yuga-hub-btn-shine btn-pro-secondary py-4 px-3 rounded-2xl text-xs font-extrabold flex flex-col items-center justify-center text-center gap-2 min-h-[104px]">
                     <span class="w-11 h-11 rounded-2xl bg-cyan-500/15 text-cyan-300 border border-cyan-500/25 flex items-center justify-center text-xl"><i class="fa-solid fa-comments"></i></span>
                     <span>🗣️ AI Spoken English</span>
@@ -844,11 +857,7 @@
                             <span class="font-extrabold text-white">📝 Transcript → Summary</span>
                             <span class="text-[10px] text-slate-400">Bullet Points (.PDF / .TXT)</span>
                         </button>
-                        <button type="button" data-tool-cat="musicfx" onclick="openStudioTool('soundtoart')" id="tabSoundtoart" class="studio-tool-card btn-pro-secondary p-4 rounded-2xl flex flex-col items-center text-center gap-2 hover:border-pink-400">
-                            <div class="w-10 h-10 rounded-xl bg-pink-500/20 text-pink-400 flex items-center justify-center text-lg"><i class="fa-solid fa-wand-sparkles"></i></div>
-                            <span class="font-extrabold text-white">🌈 Sound-to-Art Poster</span>
-                            <span class="text-[10px] text-slate-400">Audio → Unique HD Art</span>
-                        </button>
+                        
 
                         <!-- VIDEO TOOLS -->
                         <button type="button" data-tool-cat="video" onclick="openStudioTool('visualizer')" id="tabVisualizer" class="studio-tool-card btn-pro-secondary p-4 rounded-2xl flex flex-col items-center text-center gap-2 hover:border-emerald-400">
@@ -871,11 +880,7 @@
                             <span class="font-extrabold text-white">🎬 Video Size Compressor</span>
                             <span class="text-[10px] text-slate-400">WhatsApp / Upload Ready</span>
                         </button>
-                        <button type="button" data-tool-cat="video" onclick="openStudioTool('booktoreel')" id="tabBooktoreel" class="studio-tool-card btn-pro-secondary p-4 rounded-2xl flex flex-col items-center text-center gap-2 hover:border-amber-400">
-                            <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-lg"><i class="fa-solid fa-clapperboard"></i></div>
-                            <span class="font-extrabold text-white">🎬 Book-to-Reel Studio</span>
-                            <span class="text-[10px] text-slate-400">Story + Voice + BGM Video</span>
-                        </button>
+                        
 
                         <!-- PDF TOOLS -->
                         <button type="button" data-tool-cat="pdf" onclick="openStudioTool('pdfmerge')" id="tabPdfmerge" class="studio-tool-card btn-pro-secondary p-4 rounded-2xl flex flex-col items-center text-center gap-2 hover:border-amber-400">
@@ -893,11 +898,7 @@
                             <span class="font-extrabold text-white">🔓 Unlock PDF</span>
                             <span class="text-[10px] text-slate-400">Remove Known PDF Password</span>
                         </button>
-                        <button type="button" data-tool-cat="kdp" onclick="openStudioTool('epubconv')" id="tabEpubconv" class="studio-tool-card btn-pro-secondary p-4 rounded-2xl flex flex-col items-center text-center gap-2 hover:border-emerald-400">
-                            <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-lg"><i class="fa-solid fa-book-open"></i></div>
-                            <span class="font-extrabold text-white">📚 Any File → EPUB</span>
-                            <span class="text-[10px] text-slate-400">PDF, Word, TXT, Images to EPUB</span>
-                        </button>
+                        
                         <button type="button" data-tool-cat="pdf" onclick="openStudioTool('anytopdf')" id="tabAnytopdf" class="studio-tool-card btn-pro-secondary p-4 rounded-2xl flex flex-col items-center text-center gap-2 hover:border-rose-400">
                             <div class="w-10 h-10 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center text-lg"><i class="fa-solid fa-file-arrow-up"></i></div>
                             <span class="font-extrabold text-white">📄 Any File → PDF</span>
@@ -913,16 +914,8 @@
                             <span class="font-extrabold text-white">📝 Word ↔ PDF</span>
                             <span class="text-[10px] text-slate-400">DOCX → PDF &amp; PDF → DOCX</span>
                         </button>
-                        <button type="button" data-tool-cat="kdp" onclick="openStudioTool('kdpcover')" id="tabKdpcover" class="studio-tool-card btn-pro-secondary p-4 rounded-2xl flex flex-col items-center text-center gap-2 hover:border-amber-400">
-                            <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-lg"><i class="fa-solid fa-ruler-combined"></i></div>
-                            <span class="font-extrabold text-white">📐 KDP Print Cover</span>
-                            <span class="text-[10px] text-slate-400">Cover Calculator + JPG &amp; Print PDF</span>
-                        </button>
-                        <button type="button" data-tool-cat="kdp" onclick="openStudioTool('kdpinterior')" id="tabKdpinterior" class="studio-tool-card btn-pro-secondary p-4 rounded-2xl flex flex-col items-center text-center gap-2 hover:border-emerald-400">
-                            <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-lg"><i class="fa-solid fa-book"></i></div>
-                            <span class="font-extrabold text-white">📖 KDP Book Interior</span>
-                            <span class="text-[10px] text-slate-400">DOCX / TXT → KDP Trim Interior PDF</span>
-                        </button>
+                        
+                        
                         <button type="button" data-tool-cat="pdf" onclick="openStudioTool('ocrtool')" id="tabOcrtool" class="studio-tool-card btn-pro-secondary p-4 rounded-2xl flex flex-col items-center text-center gap-2 hover:border-sky-400">
                             <div class="w-10 h-10 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center text-lg"><i class="fa-solid fa-magnifying-glass"></i></div>
                             <span class="font-extrabold text-white">🔍 Photo / PDF → Text (OCR)</span>
@@ -945,157 +938,53 @@
                             <span class="font-extrabold text-white">📦 ZIP Maker &amp; Extract</span>
                             <span class="text-[10px] text-slate-400">Create or Unzip Archives</span>
                         </button>
-                        <button type="button" data-tool-cat="design" onclick="openStudioTool('quotecard')" id="tabQuotecard" class="studio-tool-card btn-pro-secondary p-4 rounded-2xl flex flex-col items-center text-center gap-2 hover:border-pink-400">
-                            <div class="w-10 h-10 rounded-xl bg-pink-500/20 text-pink-400 flex items-center justify-center text-lg"><i class="fa-solid fa-quote-left"></i></div>
-                            <span class="font-extrabold text-white">✨ Quote &amp; Status Card</span>
-                            <span class="text-[10px] text-slate-400">Instagram / WhatsApp HD Card</span>
-                        </button>
-                        <button type="button" data-tool-cat="design" onclick="openStudioTool('invoicecard')" id="tabInvoicecard" class="studio-tool-card btn-pro-secondary p-4 rounded-2xl flex flex-col items-center text-center gap-2 hover:border-emerald-400">
-                            <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-lg"><i class="fa-solid fa-file-invoice-dollar"></i></div>
-                            <span class="font-extrabold text-white">🧾 Invoice &amp; Visiting Card</span>
-                            <span class="text-[10px] text-slate-400">Creator Bill PDF &amp; ID Card</span>
-                        </button>
-                        <button type="button" data-tool-cat="converter" onclick="openStudioTool('colorpalette')" id="tabColorpalette" class="studio-tool-card btn-pro-secondary p-4 rounded-2xl flex flex-col items-center text-center gap-2 hover:border-amber-400">
-                            <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-lg"><i class="fa-solid fa-palette"></i></div>
-                            <span class="font-extrabold text-white">🎨 Color Palette Extractor</span>
-                            <span class="text-[10px] text-slate-400">Extract #HEX from Image</span>
-                        </button>
-                        <button type="button" data-tool-cat="converter" onclick="openStudioTool('photocollage')" id="tabPhotocollage" class="studio-tool-card btn-pro-secondary p-4 rounded-2xl flex flex-col items-center text-center gap-2 hover:border-pink-400">
-                            <div class="w-10 h-10 rounded-xl bg-pink-500/20 text-pink-400 flex items-center justify-center text-lg"><i class="fa-solid fa-table-cells-large"></i></div>
-                            <span class="font-extrabold text-white">🖼️ Photo Collage &amp; Grid</span>
-                            <span class="text-[10px] text-slate-400">2–4 Photos → HD PNG Grid</span>
-                        </button>
-                        <button type="button" data-tool-cat="design" onclick="openStudioTool('stylishfont')" id="tabStylishfont" class="studio-tool-card btn-pro-secondary p-4 rounded-2xl flex flex-col items-center text-center gap-2 hover:border-violet-400">
-                            <div class="w-10 h-10 rounded-xl bg-violet-500/20 text-violet-400 flex items-center justify-center text-lg"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
-                            <span class="font-extrabold text-white">✨ Stylish Fonts &amp; Bio</span>
-                            <span class="text-[10px] text-slate-400">Fancy Text &amp; Symbols Copy</span>
-                        </button>
+                        
+                        
+                        
+                        
+                        
                         <button type="button" data-tool-cat="safety" onclick="openStudioTool('lyricsvault')" id="tabLyricsvault" class="studio-tool-card btn-pro-secondary p-4 rounded-2xl flex flex-col items-center text-center gap-2 hover:border-emerald-400">
                             <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-lg"><i class="fa-solid fa-lock"></i></div>
                             <span class="font-extrabold text-white">🔐 Lyrics Password Locker</span>
                             <span class="text-[10px] text-slate-400">Encrypt &amp; Unlock Scripts</span>
                         </button>
-                        <button type="button" data-tool-cat="converter" onclick="openStudioTool('photoblur')" id="tabPhotoblur" class="studio-tool-card btn-pro-secondary p-4 rounded-2xl flex flex-col items-center text-center gap-2 hover:border-cyan-400">
-                            <div class="w-10 h-10 rounded-xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center text-lg"><i class="fa-solid fa-eye-slash"></i></div>
-                            <span class="font-extrabold text-white">📸 Blur &amp; Pixelate Photo</span>
-                            <span class="text-[10px] text-slate-400">Hide Faces / Watermarks</span>
-                        </button>
-                        <button type="button" data-tool-cat="life" onclick="openStudioTool('photostego')" id="tabPhotostego" class="studio-tool-card btn-pro-secondary p-4 rounded-2xl flex flex-col items-center text-center gap-2 hover:border-emerald-400">
-                            <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-lg"><i class="fa-solid fa-user-secret"></i></div>
-                            <span class="font-extrabold text-white">🕵️ Secret Inside Photo</span>
-                            <span class="text-[10px] text-slate-400">Hide &amp; Unlock with Password</span>
-                        </button>
+                        
+                        
                         
                         <!-- 13 NEW TOOLS (CLEANLY DISTRIBUTED 4-6 PER CATEGORY) -->
-                        <button type="button" data-tool-cat="video" onclick="openStudioTool('talkingphoto')" id="tabTalkingphoto" class="studio-tool-card btn-pro-secondary p-4 rounded-2xl flex flex-col items-center text-center gap-2 hover:border-emerald-400">
-                            <span class="text-2xl">🗣️</span>
-                            <span class="font-extrabold text-emerald-300">Talking Photo Video</span>
-                            <span class="text-[10px] text-slate-400">Lip-Sync Avatar (.WEBM)</span>
-                        </button>
+                        
                         <button type="button" data-tool-cat="design" onclick="openStudioTool('voiceposter')" id="tabVoiceposter" class="studio-tool-card btn-pro-secondary p-4 rounded-2xl flex flex-col items-center text-center gap-2 hover:border-amber-400">
                             <span class="text-2xl">🌌</span>
                             <span class="font-extrabold text-amber-300">Voiceprint QR Poster</span>
                             <span class="text-[10px] text-slate-400">Soundwave + Audio QR Art</span>
                         </button>
-                        <button type="button" data-tool-cat="design" onclick="openStudioTool('thirukkural')" id="tabThirukkural" class="studio-tool-card btn-pro-secondary p-4 rounded-2xl flex flex-col items-center text-center gap-2 hover:border-amber-400">
-                            <span class="text-2xl">📜</span>
-                            <span class="font-extrabold text-amber-300">Thirukkural Poster</span>
-                            <span class="text-[10px] text-slate-400">Tamil Kural + Status PNG</span>
-                        </button>
-                        <button type="button" data-tool-cat="design" onclick="openStudioTool('signaturepad')" id="tabSignaturepad" class="studio-tool-card btn-pro-secondary p-4 rounded-2xl flex flex-col items-center text-center gap-2 hover:border-pink-400">
-                            <span class="text-2xl">✍️</span>
-                            <span class="font-extrabold text-pink-300">Touch Signature Pad</span>
-                            <span class="text-[10px] text-slate-400">Transparent PNG Sign</span>
-                        </button>
-                        <button type="button" data-tool-cat="design" onclick="openStudioTool('opticaltext')" id="tabOpticaltext" class="studio-tool-card btn-pro-secondary p-4 rounded-2xl flex flex-col items-center text-center gap-2 hover:border-purple-400">
-                            <span class="text-2xl">🪞</span>
-                            <span class="font-extrabold text-purple-300">Optical Tilt Text</span>
-                            <span class="text-[10px] text-slate-400">Secret Tilt Illusion PNG</span>
-                        </button>
-                        <button type="button" data-tool-cat="safety" onclick="openStudioTool('scamcheck')" id="tabScamcheck" class="studio-tool-card btn-pro-secondary p-4 rounded-2xl flex flex-col items-center text-center gap-2 hover:border-rose-400">
-                            <span class="text-2xl">🛡️</span>
-                            <span class="font-extrabold text-rose-300">Scam Link Checker</span>
-                            <span class="text-[10px] text-slate-400">WhatsApp Forward Scan</span>
-                        </button>
-                        <button type="button" data-tool-cat="safety" onclick="openStudioTool('passcheck')" id="tabPasscheck" class="studio-tool-card btn-pro-secondary p-4 rounded-2xl flex flex-col items-center text-center gap-2 hover:border-cyan-400">
-                            <span class="text-2xl">🔑</span>
-                            <span class="font-extrabold text-cyan-300">Password Checker</span>
-                            <span class="text-[10px] text-slate-400">Hack-Time &amp; Generator</span>
-                        </button>
-                        <button type="button" data-tool-cat="safety" onclick="openStudioTool('expiryvault')" id="tabExpiryvault" class="studio-tool-card btn-pro-secondary p-4 rounded-2xl flex flex-col items-center text-center gap-2 hover:border-emerald-400">
-                            <span class="text-2xl">💊</span>
-                            <span class="font-extrabold text-emerald-300">Expiry Alert Vault</span>
-                            <span class="text-[10px] text-slate-400">Medicine &amp; Doc Tracker</span>
-                        </button>
-                        <button type="button" data-tool-cat="safety" onclick="openStudioTool('medicalid')" id="tabMedicalid" class="studio-tool-card btn-pro-secondary p-4 rounded-2xl flex flex-col items-center text-center gap-2 hover:border-rose-400">
-                            <span class="text-2xl">🆘</span>
-                            <span class="font-extrabold text-rose-300">Medical SOS Card</span>
-                            <span class="text-[10px] text-slate-400">Wallet Emergency QR Card</span>
-                        </button>
-                        <button type="button" data-tool-cat="life" onclick="switchView('parks')" id="tabParks" class="studio-tool-card btn-pro-secondary p-4 rounded-2xl flex flex-col items-center text-center gap-2 hover:border-emerald-400">
-                            <span class="text-2xl">🌳</span>
-                            <span class="font-extrabold text-emerald-300">TN &amp; Mumbai Parks</span>
-                            <span class="text-[10px] text-slate-400">Gardens, Areas &amp; Trips</span>
-                        </button>
-                        <button type="button" data-tool-cat="life" onclick="openStudioTool('vastu')" id="tabVastu" class="studio-tool-card btn-pro-secondary p-4 rounded-2xl flex flex-col items-center text-center gap-2 hover:border-teal-400">
-                            <span class="text-2xl">🧭</span>
-                            <span class="font-extrabold text-teal-300">Live Vastu Compass</span>
-                            <span class="text-[10px] text-slate-400">8-Direction Home Guide</span>
-                        </button>
-                        <button type="button" data-tool-cat="life" onclick="openStudioTool('lifemirror')" id="tabLifemirror" class="studio-tool-card btn-pro-secondary p-4 rounded-2xl flex flex-col items-center text-center gap-2 hover:border-indigo-400">
-                            <span class="text-2xl">🕰️</span>
-                            <span class="font-extrabold text-indigo-300">Life-in-Numbers</span>
-                            <span class="text-[10px] text-slate-400">Heartbeats &amp; Future Mirror</span>
-                        </button>
-                        <button type="button" data-tool-cat="life" onclick="openStudioTool('milestone')" id="tabMilestone" class="studio-tool-card btn-pro-secondary p-4 rounded-2xl flex flex-col items-center text-center gap-2 hover:border-amber-400">
-                            <span class="text-2xl">🎂</span>
-                            <span class="font-extrabold text-amber-300">10,000th Day Card</span>
-                            <span class="text-[10px] text-slate-400">Birthday Milestone Poster</span>
-                        </button>
-                        <button type="button" data-tool-cat="life" onclick="openStudioTool('morsebeep')" id="tabMorsebeep" class="studio-tool-card btn-pro-secondary p-4 rounded-2xl flex flex-col items-center text-center gap-2 hover:border-purple-400">
-                            <span class="text-2xl">📡</span>
-                            <span class="font-extrabold text-purple-300">Audio Beep Morse</span>
-                            <span class="text-[10px] text-slate-400">Secret Beep WAV &amp; Decode</span>
-                        </button>
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
 <button type="button" data-tool-cat="utility" onclick="openStudioTool('promptgen')" id="tabPromptgen" class="studio-tool-card btn-pro-secondary p-4 rounded-2xl flex flex-col items-center text-center gap-2 hover:border-purple-400">
                             <span class="text-2xl">🤖</span>
                             <span class="text-xs font-extrabold text-purple-300">AI Prompt Generator</span>
                             <span class="text-[10px] text-slate-400">ChatGPT/Gemini/Image Prompts</span>
                         </button>
-                        <button type="button" data-tool-cat="safety" onclick="openStudioTool('timecapsule')" id="tabTimecapsule" class="studio-tool-card btn-pro-secondary p-4 rounded-2xl flex flex-col items-center text-center gap-2 hover:border-indigo-400">
-                            <div class="w-10 h-10 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center text-lg"><i class="fa-solid fa-hourglass-half"></i></div>
-                            <span class="font-extrabold text-white">⏳ Digital Time Capsule</span>
-                            <span class="text-[10px] text-slate-400">Future Date-Locked Message</span>
-                        </button>
+                        
 
                         <!-- 5. DAILY UTILITY & PHOTO STUDIO -->
-                        <button type="button" data-tool-cat="utility" onclick="openStudioTool('passportphoto')" id="tabPassportphoto" class="studio-tool-card btn-pro-secondary p-4 rounded-2xl flex flex-col items-center text-center gap-2 hover:border-pink-400">
-                            <div class="w-10 h-10 rounded-xl bg-pink-500/20 text-pink-400 flex items-center justify-center text-lg"><i class="fa-solid fa-id-card"></i></div>
-                            <span class="font-extrabold text-white">📸 Passport Photo Sheet</span>
-                            <span class="text-[10px] text-slate-400">4×6 / A4 300 DPI JPG &amp; PDF</span>
-                        </button>
-                        <button type="button" data-tool-cat="utility" onclick="openStudioTool('smartcalc')" id="tabSmartcalc" class="studio-tool-card btn-pro-secondary p-4 rounded-2xl flex flex-col items-center text-center gap-2 hover:border-indigo-400">
-                            <div class="w-10 h-10 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center text-lg"><i class="fa-solid fa-calculator"></i></div>
-                            <span class="font-extrabold text-white">🧮 EMI, GST &amp; Age Calc</span>
-                            <span class="text-[10px] text-slate-400">Loan, Tax, Age, Discount %</span>
-                        </button>
-                        <button type="button" data-tool-cat="utility" onclick="openStudioTool('landcalc')" id="tabLandcalc" class="studio-tool-card btn-pro-secondary p-4 rounded-2xl flex flex-col items-center text-center gap-2 hover:border-emerald-400">
-                            <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-lg"><i class="fa-solid fa-ruler"></i></div>
-                            <span class="font-extrabold text-white">📐 Land Area &amp; Units</span>
-                            <span class="text-[10px] text-slate-400">Cent, Sq.ft, Ground, Acre</span>
-                        </button>
-                        <button type="button" data-tool-cat="utility" onclick="openStudioTool('typingtest')" id="tabTypingtest" class="studio-tool-card btn-pro-secondary p-4 rounded-2xl flex flex-col items-center text-center gap-2 hover:border-amber-400">
-                            <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-lg"><i class="fa-solid fa-keyboard"></i></div>
-                            <span class="font-extrabold text-white">⌨️ Typing Speed Test</span>
-                            <span class="text-[10px] text-slate-400">1-Min WPM &amp; Accuracy %</span>
-                        </button>
+                        
+                        
+                        
+                        
 
                         <!-- 6. KDP & AUTHOR TOOLS (Extra Royalty Tool) -->
-                        <button type="button" data-tool-cat="kdp" onclick="openStudioTool('kdproyalty')" id="tabKdproyalty" class="studio-tool-card btn-pro-secondary p-4 rounded-2xl flex flex-col items-center text-center gap-2 hover:border-amber-400">
-                            <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-lg"><i class="fa-solid fa-coins"></i></div>
-                            <span class="font-extrabold text-white">💰 KDP Royalty Calculator</span>
-                            <span class="text-[10px] text-slate-400">eBook &amp; Paperback Profit</span>
-                        </button>
+                        
                         <button type="button" data-tool-cat="kdp" onclick="openStudioTool('copyrightshield')" id="tabCopyrightshield" class="studio-tool-card btn-pro-secondary p-4 rounded-2xl flex flex-col items-center text-center gap-2 hover:border-cyan-400">
                             <div class="w-10 h-10 rounded-xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center text-lg"><i class="fa-solid fa-shield-halved"></i></div>
                             <span class="font-extrabold text-white">🛡️ Copyright Shield</span>
@@ -6760,21 +6649,30 @@ YouTube AI SEO &amp; Thumbnail - 800</textarea>
                 } catch (_) {}
             }
 
-            // Otherwise use crystal-clear Browser Neural SpeechSynthesis with Male/Female voice & sentence chunking
-            showToast("🗣️ Speaking clearly with Neural Male/Female Voice...", "info");
+            // Try Secure Cloudflare Worker Proxy (/api/tts) so ElevenLabs Key stays 100% hidden
+            try {
+                showToast("🎙️ Generating Studio Voice (.MP3)...", "info");
+                const pRes = await fetch("https://fixr-bot-1.fixrservice2026.workers.dev/api/tts", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ text: text.slice(0, 1200), persona })
+                });
+                if (pRes.ok) {
+                    currentGeneratedTtsMp3Blob = await pRes.blob();
+                    const url = URL.createObjectURL(currentGeneratedTtsMp3Blob);
+                    const player = document.getElementById("ttsAudioPlayer");
+                    player.src = url;
+                    document.getElementById("ttsGeneratedBox").classList.remove("hidden");
+                    player.play().catch(() => {});
+                    if (autoDownload) triggerBlobDownload(currentGeneratedTtsMp3Blob, `yugamugesh-studio-${Date.now()}.mp3`);
+                    return showToast("✅ Studio Neural Voice (.MP3) Ready!", "success");
+                }
+            } catch (_) {}
+
+            // Graceful fallback to Browser Neural SpeechSynthesis (zero fake sine-wave!)
+            showToast("🗣️ Playing Browser Neural Voice! Add ELEVEN_KEY in Cloudflare or ⚡ AI Keys for .MP3 download.", "info");
             speakTtsLive();
-
-            currentGeneratedTtsMp3Blob = buildSynthesizedVoiceMp3Blob(text, persona, speed, pitch);
-            const url = URL.createObjectURL(currentGeneratedTtsMp3Blob);
-            const player = document.getElementById("ttsAudioPlayer");
-            player.src = url;
-            document.getElementById("ttsGeneratedBox").classList.remove("hidden");
-            uploadAudioToAWS(currentGeneratedTtsMp3Blob, `ai_voiceover_${Date.now()}.mp3`);
-
-            if (autoDownload) {
-                triggerBlobDownload(currentGeneratedTtsMp3Blob, `yugamugesh-voiceover-${Date.now()}.mp3`);
-                showToast("⬇️ Downloaded Voiceover (.MP3)!", "success");
-            }
+            currentGeneratedTtsMp3Blob = null;
         }
 
         function downloadGeneratedTtsMp3() {
@@ -14099,15 +13997,17 @@ Practice gratitude, meditation, and charity on days ruled by ${rasi.lord}.`;
       function applyPremierTheme(t) {
         document.body.classList.remove("yuga-theme-light", "yuga-theme-gold");
         if (t === "light") document.body.classList.add("yuga-theme-light");
-        if (t === "gold") document.body.classList.add("yuga-theme-gold");
         localStorage.setItem("yuga_premier_theme", t);
+        const ic = document.getElementById("themeCycleIcon");
+        const tx = document.getElementById("themeCycleText");
+        if (ic) ic.textContent = t === "light" ? "☀️" : "🌙";
+        if (tx) tx.textContent = t === "light" ? "Light" : "Dark";
       }
       function cyclePremierTheme() {
         const cur = localStorage.getItem("yuga_premier_theme") || "dark";
-        const next = PREMIER_THEMES[(PREMIER_THEMES.indexOf(cur) + 1) % PREMIER_THEMES.length];
+        const next = cur === "light" ? "dark" : "light";
         applyPremierTheme(next);
-        const labels = { dark: "🌙 Dark Neon", light: "☀️ Clean White", gold: "👑 Royal Gold" };
-        if (typeof showToast === "function") showToast("Theme: " + labels[next], "success");
+        if (typeof showToast === "function") showToast(next === "light" ? "☀️ Light View Active" : "🌙 Dark View Active", "success");
       }
 
       // Focus Mode
@@ -14168,18 +14068,18 @@ Practice gratitude, meditation, and charity on days ruled by ${rasi.lord}.`;
 
       // Quick-Jump Search Modal
       const QUICK_JUMP_ITEMS = [
-        { lbl: "🔮 Tamil Astro & Jothidam Hub", act: "switchView('astro')" },
+        
         { lbl: "🗣️ AI Spoken English Hub", act: "switchView('spoken')" },
-        { lbl: "🌳 TN & Mumbai Parks & Trips", act: "switchView('parks')" },
+        
         { lbl: "🎬 Music Director Hub", act: "switchView('director')" },
         { lbl: "▶️ YouTube & AI SEO", act: "switchView('youtube')" },
-        { lbl: "📚 Kindle Books & Audio", act: "switchView('books')" },
+        
         { lbl: "🌌 Talking Voiceprint Poster", act: "switchView('studio');openStudioTool('voiceposter')" },
-        { lbl: "🛡️ Scam Link Checker", act: "switchView('studio');openStudioTool('scamcheck')" },
-        { lbl: "🧭 Live Vastu Compass", act: "switchView('studio');openStudioTool('vastu')" },
+        
+        
         { lbl: "🤖 AI Prompt Generator", act: "switchView('studio');openStudioTool('promptgen')" },
         { lbl: "✂️ Audio Cutter / MP3", act: "switchView('studio');openStudioTool('cutter')" },
-        { lbl: "📚 KDP Cover Calculator", act: "switchView('studio');openStudioTool('kdpcover')" }
+        
       ];
       function openQuickJumpSearch() {
         document.getElementById("quickJumpModal")?.classList.remove("hidden");
@@ -16481,6 +16381,160 @@ Practice gratitude, meditation, and charity on days ruled by ${rasi.lord}.`;
   document.addEventListener("click", function (e) {
     const a = e.target && e.target.closest ? e.target.closest("a[download]") : null;
     if (a) setTimeout(showGiftModal, 550);
+  });
+})();
+</script>
+
+
+<!-- ==================== ADSENSE-SAFE CREDITS & PRO PASS MODAL ==================== -->
+<div id="ymCreditsModal" class="fixed inset-0 z-[99998] hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+  <div class="w-full max-w-md rounded-2xl bg-[#0f172a] border border-slate-700 text-slate-100 shadow-2xl overflow-hidden">
+    <div class="flex items-center justify-between px-5 py-4 border-b border-slate-800 bg-slate-900/80">
+      <div class="flex items-center gap-2">
+        <span class="text-xl">⚡</span>
+        <div>
+          <h3 class="font-extrabold text-base text-white">Studio Credits &amp; Pro Pass</h3>
+          <p class="text-[11px] text-slate-400">10 Free Credits + Daily +3 Refill • Zero Login Needed</p>
+        </div>
+      </div>
+      <button type="button" onclick="closeCreditsModal()" class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 hover:text-white font-bold">✕</button>
+    </div>
+    <div class="p-5 space-y-4">
+      <div class="flex items-center justify-between p-3.5 rounded-xl bg-slate-800/70 border border-slate-700">
+        <div>
+          <div class="text-xs text-slate-400">Available Balance</div>
+          <div id="ymModalBalanceText" class="text-2xl font-black text-amber-400">10 Credits</div>
+        </div>
+        <button type="button" onclick="claimShareBonusCredits()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">
+          📤 Share (+5 Free)
+        </button>
+      </div>
+
+      <div class="p-4 rounded-xl bg-gradient-to-br from-indigo-950/90 to-slate-900 border border-indigo-500/40 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-300">👑 Unlimited Pro Pass</span>
+          <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300">₹99/mo • ₹199 Lifetime</span>
+        </div>
+        <p class="text-xs text-slate-300">Unlock unlimited Audio Exports, AI Voice Studio, Transcription &amp; Video Compression with zero credit limits.</p>
+        <a href="https://wa.me/919360304086?text=Hi%20YugaMugesh%20Studio!%20I%20want%20to%20unlock%20Unlimited%20Pro%20Pass%20(%E2%82%B999%20%2F%20%E2%82%B9199)." target="_blank" rel="noopener" class="block w-full text-center py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs">
+          💬 Pay via UPI &amp; Get Pro Code on WhatsApp
+        </a>
+        <div class="flex gap-2 pt-1">
+          <input id="ymProCodeInput" type="text" placeholder="Enter Pro Code (e.g. YUGA-PRO-2026)" class="flex-1 px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white outline-none focus:border-indigo-400">
+          <button type="button" onclick="activateProPassCode()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold">Unlock</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const CREDITS_KEY = "ym_studio_credits_v1";
+  const DAILY_KEY = "ym_studio_last_daily_v1";
+  const SHARE_KEY = "ym_studio_last_share_v1";
+  const PRO_KEY = "ym_studio_pro_active_v1";
+  const VALID_PRO_CODES = ["YUGA-PRO-2026", "FIXR-PRO-99", "YUGAMUGESH-VIP"];
+
+  function isPro() {
+    return localStorage.getItem(PRO_KEY) === "1";
+  }
+  function getCredits() {
+    let v = localStorage.getItem(CREDITS_KEY);
+    if (v === null) {
+      localStorage.setItem(CREDITS_KEY, "10");
+      return 10;
+    }
+    return Math.max(0, parseInt(v, 10) || 0);
+  }
+  function setCredits(n) {
+    localStorage.setItem(CREDITS_KEY, String(Math.max(0, n)));
+    syncCreditsUI();
+  }
+  function syncCreditsUI() {
+    const pro = isPro();
+    const c = getCredits();
+    const badge = document.getElementById("ymCreditsBadge");
+    const modalTxt = document.getElementById("ymModalBalanceText");
+    if (badge) badge.textContent = pro ? "PRO ∞" : String(c);
+    if (modalTxt) modalTxt.textContent = pro ? "👑 Unlimited PRO" : (c + " Credits");
+  }
+
+  function checkDailyRefill() {
+    if (isPro()) return;
+    const now = Date.now();
+    const last = parseInt(localStorage.getItem(DAILY_KEY) || "0", 10);
+    if (!last) {
+      localStorage.setItem(DAILY_KEY, String(now));
+      return;
+    }
+    if (now - last >= 86400000) {
+      localStorage.setItem(DAILY_KEY, String(now));
+      const cur = getCredits();
+      if (cur < 10) {
+        const next = Math.min(10, cur + 3);
+        setCredits(next);
+        if (typeof showToast === "function") showToast("🎁 Daily Bonus: +3 Free Studio Credits added!", "success");
+      }
+    }
+  }
+
+  window.openCreditsModal = function () {
+    syncCreditsUI();
+    const m = document.getElementById("ymCreditsModal");
+    if (m) { m.classList.remove("hidden"); m.classList.add("flex"); }
+  };
+  window.closeCreditsModal = function () {
+    const m = document.getElementById("ymCreditsModal");
+    if (m) { m.classList.add("hidden"); m.classList.remove("flex"); }
+  };
+  window.claimShareBonusCredits = function () {
+    const now = Date.now();
+    const lastShare = parseInt(localStorage.getItem(SHARE_KEY) || "0", 10);
+    const txt = "🎙️ YugaMugesh AI Audio Studio — Free Audio Cutter, AI Transcription, Voice Studio & Creator Tools! Try free: https://audio.fixrservice.in";
+    window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank", "noopener");
+    if (now - lastShare >= 86400000) {
+      localStorage.setItem(SHARE_KEY, String(now));
+      setCredits(getCredits() + 5);
+      if (typeof showToast === "function") showToast("🎉 +5 Bonus Credits unlocked for sharing!", "success");
+    } else {
+      if (typeof showToast === "function") showToast("ℹ️ Share bonus already claimed today! Come back tomorrow.", "info");
+    }
+  };
+  window.activateProPassCode = function () {
+    const code = (document.getElementById("ymProCodeInput")?.value || "").trim().toUpperCase();
+    if (VALID_PRO_CODES.includes(code)) {
+      localStorage.setItem(PRO_KEY, "1");
+      syncCreditsUI();
+      closeCreditsModal();
+      if (typeof showToast === "function") showToast("👑 Unlimited Pro Pass Activated!", "success");
+    } else {
+      if (typeof showToast === "function") showToast("❌ Invalid Pro Code! Tap WhatsApp button to get your code.", "error");
+    }
+  };
+  window.consumeStudioCredit = function () {
+    if (isPro()) return true;
+    const c = getCredits();
+    if (c <= 0) {
+      openCreditsModal();
+      if (typeof showToast === "function") showToast("⚡ Free credits used! Share for +5 Free or unlock Pro Pass.", "info");
+      return false;
+    }
+    setCredits(c - 1);
+    return true;
+  };
+
+  const origTrigger = window.triggerBlobDownload;
+  if (typeof origTrigger === "function") {
+    window.triggerBlobDownload = function () {
+      if (!window.consumeStudioCredit()) return;
+      return origTrigger.apply(this, arguments);
+    };
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    checkDailyRefill();
+    syncCreditsUI();
   });
 })();
 </script>
