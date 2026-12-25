@@ -225,11 +225,6 @@
       body.yuga-theme-light .bg-emerald-600 {
         color: #ffffff !important;
       }
-      body.yuga-theme-light #ymCreditsBtn {
-        background: #fef3c7 !important;
-        color: #92400e !important;
-        border-color: #f59e0b !important;
-      }
       body.yuga-theme-light input,
       body.yuga-theme-light textarea,
       body.yuga-theme-light select {
@@ -435,7 +430,6 @@
             <div class="flex flex-wrap items-center gap-1.5">
                 <button type="button" onclick="openQuickJumpSearch()" id="quickJumpBtn" title="Quick Search" class="btn-pro-secondary px-2.5 py-2 rounded-xl text-xs font-bold">🔍</button>
                 <button type="button" onclick="cyclePremierTheme()" id="themeCycleBtn" title="Switch Light / Dark View" class="btn-pro-secondary px-2.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1"><span id="themeCycleIcon">🌙</span><span class="hidden sm:inline" id="themeCycleText">Dark</span></button>
-                <button type="button" onclick="openCreditsModal()" id="ymCreditsBtn" title="Studio Credits & Pro Pass" class="px-2.5 py-2 rounded-xl text-xs font-extrabold bg-amber-500/15 border border-amber-400/40 text-amber-300 hover:bg-amber-500/25 flex items-center gap-1 whitespace-nowrap">⚡ <span id="ymCreditsBadge">10</span></button>
                 <button type="button" onclick="toggleFocusMode()" id="focusModeBtn" title="Focus Mode" class="btn-pro-secondary px-2.5 py-2 rounded-xl text-xs font-bold hidden sm:inline-flex">⛶</button>
                 <button type="button" onclick="openWhatsNewModal()" id="whatsNewBtn" title="What's New" class="relative btn-pro-secondary px-2.5 py-2 rounded-xl text-xs font-bold flex items-center">
                     <span>🔔</span>
@@ -16391,158 +16385,6 @@ Practice gratitude, meditation, and charity on days ruled by ${rasi.lord}.`;
 </script>
 
 
-<!-- ==================== ADSENSE-SAFE CREDITS & PRO PASS MODAL ==================== -->
-<div id="ymCreditsModal" class="fixed inset-0 z-[99998] hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
-  <div class="w-full max-w-md rounded-2xl bg-[#0f172a] border border-slate-700 text-slate-100 shadow-2xl overflow-hidden">
-    <div class="flex items-center justify-between px-5 py-4 border-b border-slate-800 bg-slate-900/80">
-      <div class="flex items-center gap-2">
-        <span class="text-xl">⚡</span>
-        <div>
-          <h3 class="font-extrabold text-base text-white">Studio Credits &amp; Pro Pass</h3>
-          <p class="text-[11px] text-slate-400">10 Free Credits + Daily +3 Refill • Zero Login Needed</p>
-        </div>
-      </div>
-      <button type="button" onclick="closeCreditsModal()" class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 hover:text-white font-bold">✕</button>
-    </div>
-    <div class="p-5 space-y-4">
-      <div class="flex items-center justify-between p-3.5 rounded-xl bg-slate-800/70 border border-slate-700">
-        <div>
-          <div class="text-xs text-slate-400">Available Balance</div>
-          <div id="ymModalBalanceText" class="text-2xl font-black text-amber-400">10 Credits</div>
-        </div>
-        <button type="button" onclick="claimShareBonusCredits()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">
-          📤 Share (+5 Free)
-        </button>
-      </div>
-
-      <div class="p-4 rounded-xl bg-gradient-to-br from-indigo-950/90 to-slate-900 border border-indigo-500/40 space-y-2.5">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-300">👑 Unlimited Pro Pass</span>
-          <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300">₹99/mo • ₹199 Lifetime</span>
-        </div>
-        <p class="text-xs text-slate-300">Unlock unlimited Audio Exports, AI Voice Studio, Transcription &amp; Video Compression with zero credit limits.</p>
-        <a href="https://wa.me/919360304086?text=Hi%20YugaMugesh%20Studio!%20I%20want%20to%20unlock%20Unlimited%20Pro%20Pass%20(%E2%82%B999%20%2F%20%E2%82%B9199)." target="_blank" rel="noopener" class="block w-full text-center py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs">
-          💬 Pay via UPI &amp; Get Pro Code on WhatsApp
-        </a>
-        <div class="flex gap-2 pt-1">
-          <input id="ymProCodeInput" type="text" placeholder="Enter Pro Code (e.g. YUGA-PRO-2026)" class="flex-1 px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white outline-none focus:border-indigo-400">
-          <button type="button" onclick="activateProPassCode()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold">Unlock</button>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<script>
-(function () {
-  const CREDITS_KEY = "ym_studio_credits_v1";
-  const DAILY_KEY = "ym_studio_last_daily_v1";
-  const SHARE_KEY = "ym_studio_last_share_v1";
-  const PRO_KEY = "ym_studio_pro_active_v1";
-  const VALID_PRO_CODES = ["YUGA-PRO-2026", "FIXR-PRO-99", "YUGAMUGESH-VIP"];
-
-  function isPro() {
-    return localStorage.getItem(PRO_KEY) === "1";
-  }
-  function getCredits() {
-    let v = localStorage.getItem(CREDITS_KEY);
-    if (v === null) {
-      localStorage.setItem(CREDITS_KEY, "10");
-      return 10;
-    }
-    return Math.max(0, parseInt(v, 10) || 0);
-  }
-  function setCredits(n) {
-    localStorage.setItem(CREDITS_KEY, String(Math.max(0, n)));
-    syncCreditsUI();
-  }
-  function syncCreditsUI() {
-    const pro = isPro();
-    const c = getCredits();
-    const badge = document.getElementById("ymCreditsBadge");
-    const modalTxt = document.getElementById("ymModalBalanceText");
-    if (badge) badge.textContent = pro ? "PRO ∞" : String(c);
-    if (modalTxt) modalTxt.textContent = pro ? "👑 Unlimited PRO" : (c + " Credits");
-  }
-
-  function checkDailyRefill() {
-    if (isPro()) return;
-    const now = Date.now();
-    const last = parseInt(localStorage.getItem(DAILY_KEY) || "0", 10);
-    if (!last) {
-      localStorage.setItem(DAILY_KEY, String(now));
-      return;
-    }
-    if (now - last >= 86400000) {
-      localStorage.setItem(DAILY_KEY, String(now));
-      const cur = getCredits();
-      if (cur < 10) {
-        const next = Math.min(10, cur + 3);
-        setCredits(next);
-        if (typeof showToast === "function") showToast("🎁 Daily Bonus: +3 Free Studio Credits added!", "success");
-      }
-    }
-  }
-
-  window.openCreditsModal = function () {
-    syncCreditsUI();
-    const m = document.getElementById("ymCreditsModal");
-    if (m) { m.classList.remove("hidden"); m.classList.add("flex"); }
-  };
-  window.closeCreditsModal = function () {
-    const m = document.getElementById("ymCreditsModal");
-    if (m) { m.classList.add("hidden"); m.classList.remove("flex"); }
-  };
-  window.claimShareBonusCredits = function () {
-    const now = Date.now();
-    const lastShare = parseInt(localStorage.getItem(SHARE_KEY) || "0", 10);
-    const txt = "🎙️ YugaMugesh AI Audio Studio — Free Audio Cutter, AI Transcription, Voice Studio & Creator Tools! Try free: https://audio.fixrservice.in";
-    window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank", "noopener");
-    if (now - lastShare >= 86400000) {
-      localStorage.setItem(SHARE_KEY, String(now));
-      setCredits(getCredits() + 5);
-      if (typeof showToast === "function") showToast("🎉 +5 Bonus Credits unlocked for sharing!", "success");
-    } else {
-      if (typeof showToast === "function") showToast("ℹ️ Share bonus already claimed today! Come back tomorrow.", "info");
-    }
-  };
-  window.activateProPassCode = function () {
-    const code = (document.getElementById("ymProCodeInput")?.value || "").trim().toUpperCase();
-    if (VALID_PRO_CODES.includes(code)) {
-      localStorage.setItem(PRO_KEY, "1");
-      syncCreditsUI();
-      closeCreditsModal();
-      if (typeof showToast === "function") showToast("👑 Unlimited Pro Pass Activated!", "success");
-    } else {
-      if (typeof showToast === "function") showToast("❌ Invalid Pro Code! Tap WhatsApp button to get your code.", "error");
-    }
-  };
-  window.consumeStudioCredit = function () {
-    if (isPro()) return true;
-    const c = getCredits();
-    if (c <= 0) {
-      openCreditsModal();
-      if (typeof showToast === "function") showToast("⚡ Free credits used! Share for +5 Free or unlock Pro Pass.", "info");
-      return false;
-    }
-    setCredits(c - 1);
-    return true;
-  };
-
-  const origTrigger = window.triggerBlobDownload;
-  if (typeof origTrigger === "function") {
-    window.triggerBlobDownload = function () {
-      if (!window.consumeStudioCredit()) return;
-      return origTrigger.apply(this, arguments);
-    };
-  }
-
-  document.addEventListener("DOMContentLoaded", function () {
-    checkDailyRefill();
-    syncCreditsUI();
-  });
-})();
-</script>
 
 </body>
 </html>
