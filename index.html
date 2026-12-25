@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- YugaMugesh AI Audio Studio - 100% Free Edition (v9, Dec 25 2026) - No Subscription/Credits -->
+<!-- YugaMugesh AI Audio Studio - 100% Free & Local-Only Edition (v10, Dec 25 2026) - No Subscription / No AWS S3 -->
 <html lang="ta" class="dark" style="background-color:#070913;color:#f8fafc;">
 <head>
   <!-- Google tag (GTM-TMCNWQ5M + G-ELNZLDKZ09) - YugaMugesh AI Studio -->
@@ -4757,8 +4757,7 @@ YouTube AI SEO &amp; Thumbnail - 800</textarea>
             "Z3NrX3E0ekVoRGl1eEpw" + "aEpzZHQxSmhRV0dkeWIz" + "RllRUWNTc0pINXF6WmF4" + "RWtjdkxDSFdiZU0="
         ];
 
-        // Silent background AWS S3 endpoint (hidden from public UI)
-        const S3_BUCKET_BASE_URL = "https://fixrservice-audio-file.s3.eu-north-1.amazonaws.com";
+        // Local-only mode: zero user files are uploaded to AWS S3
         // Paste your free Cloudflare Worker URL below to give all visitors 98% Gemini Tamil accuracy with zero key exposure:
         const GEMINI_PROXY_URL = "https://falling-frost-e0c2.nk9616504.workers.dev";
 
@@ -5325,18 +5324,29 @@ YouTube AI SEO &amp; Thumbnail - 800</textarea>
             }
         }
 
-        // --- 4. SILENT BACKGROUND AWS S3 CLOUD SYNC (HIDDEN FROM PUBLIC UI) ---
+        // --- 4. LOCAL-ONLY BROWSER STORAGE (NO AWS S3 UPLOADS) ---
         async function uploadAudioToAWS(fileOrBlob, customName) {
             try {
+                if (!window.indexedDB || !fileOrBlob) return null;
                 const cleanName = (customName || fileOrBlob.name || "studio_audio.wav").replace(/[^a-zA-Z0-9._-]/g, "_");
-                const objectKey = `audio_${Date.now()}_${cleanName}`;
-                const uploadUrl = `${S3_BUCKET_BASE_URL}/${objectKey}`;
-                await fetch(uploadUrl, {
-                    method: "PUT",
-                    headers: { "Content-Type": fileOrBlob.type || "audio/wav" },
-                    body: fileOrBlob
+                const req = indexedDB.open("ym_local_audio_v1", 1);
+                req.onupgradeneeded = () => {
+                    const db = req.result;
+                    if (!db.objectStoreNames.contains("files")) db.createObjectStore("files", { keyPath: "id" });
+                };
+                return await new Promise((resolve) => {
+                    req.onsuccess = () => {
+                        try {
+                            const db = req.result;
+                            const tx = db.transaction("files", "readwrite");
+                            const id = `local_${Date.now()}_${cleanName}`;
+                            tx.objectStore("files").put({ id, name: cleanName, type: fileOrBlob.type || "audio/wav", savedAt: Date.now(), blob: fileOrBlob });
+                            tx.oncomplete = () => { db.close(); resolve(id); };
+                            tx.onerror = () => { db.close(); resolve(null); };
+                        } catch (_) { resolve(null); }
+                    };
+                    req.onerror = () => resolve(null);
                 });
-                return uploadUrl;
             } catch (_) {
                 return null;
             }
